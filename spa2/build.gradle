@@ -4,15 +4,16 @@ plugins {
 
 android {
     namespace 'cz.absolutno.sifry'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId 'cz.absolutno.sifry'
         minSdk 21
-        targetSdk 35
+        targetSdk 36
         externalNativeBuild {
             cmake {
-                arguments '-DANDROID_STL=c++_shared'
+                // 16 KB page size support (Google Play requires it for updates targeting Android 15+)
+                arguments '-DANDROID_STL=c++_shared', '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
             }
         }
     }
@@ -39,4 +40,5 @@ android {
 dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.preference:preference:1.2.1'
+    testImplementation 'junit:junit:4.13.2'
 }
