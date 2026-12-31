@@ -8,4 +8,16 @@
         android:entryValues="@array/saREDictionaryFilenames"
         android:defaultValue="@string/pref_re_dictionary_default" />
 
+    <!-- The Czech dictionary is downloaded on request: its state, download and deletion -->
+    <cz.absolutno.sifry.regexp.DictionaryPreference
+        android:key="pref_re_cs_dictionary"
+        android:title="@string/tDictCsTitle"
+        android:persistent="false" />
+
+    <Preference
+        android:key="pref_re_cs_dictionary_note"
+        android:summary="@string/tDictLicenseNote"
+        android:selectable="false"
+        android:persistent="false" />
+
 </PreferenceScreen>

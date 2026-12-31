@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A paper plane: processes the input -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:pathData="M3,20.5 L22,12 L3,3.5 L3,10.2 L15,12 L3,13.8 Z"
+        android:fillColor="@color/mainColor" />
+
+</vector>

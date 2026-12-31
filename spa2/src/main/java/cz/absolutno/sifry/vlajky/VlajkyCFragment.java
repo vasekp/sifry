@@ -5,9 +5,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-
-import com.larvalabs.svgandroid.SVG;
 
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
@@ -19,7 +16,6 @@ import cz.absolutno.sifry.common.widget.FixedGridLayout;
 
 public final class VlajkyCFragment extends AbstractCFragment {
 
-    private VlajkySVGs svgs;
     private FixedGridLayout fgl;
     private String vstup;
 
@@ -27,7 +23,6 @@ public final class VlajkyCFragment extends AbstractCFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.vlajkyc_layout, container, false);
         fgl = v.findViewById(R.id.fglVCVystup);
-        svgs = VlajkySVGs.getInstance();
         fgl.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
                 copyImage(fgl);
@@ -40,7 +35,7 @@ public final class VlajkyCFragment extends AbstractCFragment {
     public boolean encode(String input) {
         StringBuilder sb = new StringBuilder();
         fgl.removeAllViews();
-        LayoutInflater inflater = App.getInflater();
+        LayoutInflater inflater = LayoutInflater.from(fgl.getContext());
         DigitsExtendedAlphabet<?> abc = new DigitsExtendedAlphabet<>(new PlainEnglishAlphabet());
         StringParser sp = abc.getStringParser(input);
         int ord;
@@ -50,14 +45,18 @@ public final class VlajkyCFragment extends AbstractCFragment {
                 err = true;
                 continue;
             }
-            SVG svg = svgs.getChar(abc.chr(ord).charAt(0));
-            ImageView v = (ImageView) inflater.inflate(R.layout.vlajkyc_item, fgl, false);
-            v.setImageDrawable(svg.getDrawable());
+            FlagImageView v = (FlagImageView) inflater.inflate(R.layout.vlajkyc_item, fgl, false);
+            v.setFlag(abc.chr(ord).charAt(0));
             fgl.addView(v);
             sb.append(abc.chr(ord));
         }
         vstup = sb.toString();
         return err;
+    }
+
+    @Override
+    protected String pictureName() {
+        return getString(R.string.cptVlajky);
     }
 
     @Override

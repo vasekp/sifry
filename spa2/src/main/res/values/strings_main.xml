@@ -17,8 +17,23 @@
     <string name="tRef">Reference</string>
     <string name="tVar">Variants</string>
     <string name="tClose">Close</string>
+    <string name="tSave">Save</string>
+    <string name="tSaveTitle">Save to a checkpoint</string>
+    <string name="tSaveTextHint">The text is added to the note of the checkpoint.</string>
+    <string name="tSaveImageHint">The picture is added to the files of the checkpoint.</string>
+    <string name="tSaved">Saved to the checkpoint.</string>
+    <string name="tSavedTo">Saved: %1$s</string>
+    <string name="tErrCopyPicture">The picture could not be copied.</string>
+    <string name="tSharePNG">Picture (PNG)</string>
+    <string name="tShareSVG">Vector (SVG)</string>
     <string name="tGo">Go</string>
 
+
+    <string name="tHistorySetting">Show history</string>
+    <string name="tHistorySummary">A cleared solution stays in grey below the new one until you close the component.</string>
+    <string name="tHistorySummaryAll">A cleared solution stays in grey below the new one until you close the component. Shared by all the components with a history.</string>
+    <string name="tHistoryClear">Clear history</string>
+    <string name="tHistoryRow">Earlier solution: %1$s</string>
 
     <string name="patCopyCap">Text: \"%s\"</string>
     <string name="patBitmapCap">Bitmap: %1$d × %2$d, %3$d B</string>
@@ -77,19 +92,17 @@ The tabs can be switched by a fling or a tap.</p>
 even when using the <i>Back</i> button. However, passive tabs like <i>Reference</i> never alter
 or lose your previously entered data.</p>
 
-<p>Each of the components has a separate specific Help topic which can be opened just like this,
-using action bar or the the <i>Menu</i> button (Android 2.3 – Gingerbread).
-The menu / action bar also links to the Preferences screen for the active component where
+<p>Each of the components has a separate specific Help topic which can be opened just like this, from the menu at the top right. The menu also links to the Preferences screen for the active component where
 there is one. All the settings can also be reached from the main screen.</p>
 
-<p>The recycle bin action button, or the <i>Clear all</i> menu item, re-initializes the component:
+<p>The <i>Clear all</i> command in the menu re-initializes the component:
 any input and user-made changes are reverted to their state when the component was opened.
 Finally, the menu provides shortcuts to Copy and Paste commands.</p> 
 
 <p>Any obtained piece of plaintext or list entry can also be copied by clicking it (a menu
 appears which also offers sharing the text with another app). Where a problems results into
-the generation of a picture, this can be shared with another app or saved in PNG format the
-same way.</p>
+the generation of a picture, this can be shared with another app or saved the same way, as a PNG
+picture or as an SVG vector file, which can be enlarged without blurring.</p>
 
 
 <h3>Preferences</h3>
@@ -124,6 +137,21 @@ more general header where they may not seem perfectly intuitive to look for at f
 looking for a <i>Multi-tap</i>, <i>Bifid</i>, and <i>Trifid</i> ciphers under <i>Grid Ciphers</i>
 and for <i>1:1 substitution</i> under <i>Frequency Analysis</i>.</p>
 
+<h5>History of solutions</h5> <p>When <i>Show history</i> is on (in the settings of the app or of the component), a solution you clear with the circled cross or with <i>Clear all</i> does not vanish without a trace: it stays in grey below the new solution, and later cleared solutions are lined up below it. Tapping a row of the history lets you copy it. History is kept by the components that have the circled cross at the solution: Morse Code (all four variants are kept), Braille, Letter Numbers, Semaphore, Pigpen &amp; Grid Ciphers (where a solution is also saved when changing the table clears it) and Signal Flags. The history lives in memory only and lasts until you close the component; the <i>Clear history</i> command in the menu removes it sooner.</p>
+<h5>Two panes</h5>
+
+<p>The app has two independent panes, <i>A</i> and <i>B</i>, so that two different components can be open at
+the same time. Both panes stay alive: when you hide one of them, everything in it stays as you left it and you
+can carry on after coming back. On a small display (phone) only one pane is visible and you switch between them
+with the <i>A | B</i> button in the top bar; press and hold the button to see what is open in each pane. On a
+large display (tablet) the panes can be shown side by side with the button next to the switch. The button in
+the bar of each pane then hides just that pane and the other one fills the screen, the <i>Swap panes</i>
+command in the menu at the top right exchanges the left and the right pane, and the divider between them can be
+dragged (a double tap on it puts it back in the middle). The same component cannot be open in both panes at
+once: its tile in the main menu is dimmed and a letter shows which pane it is open in. When only one pane is
+visible, tapping such a tile switches straight to that pane. The <i>Back</i> button always acts on the pane you
+used last.</p>
+
 <h5>Small displays</h5>
 
 <p>The app has been designed with displays of many sizes in mind. Sometimes the amount of information
@@ -145,7 +173,7 @@ app. (In case you find some inconsistencies please contact the author, see below
 
 <h3>Like the app? Have something to say?</h3>
 
-<p>Do you appreciate help the Puzzlehunt Assistant has given? Care to give some help back? I always
+<p>Do you appreciate the help Puzzlehunt Assistant has given? Care to give some help back? I always
 deeply appreciate thorough tests of the app, its behaviour in unpredicted situations, notices of errors
 or petty annoying behaviour, or just general enhancement ideas (respecting the overall concept of the
 app). Rating and comments in Google Play are also most welcome. If you were willing to offer a more
@@ -181,6 +209,8 @@ component directly.</p>
 
 
     <string name="tLicDict">English word list (from aspell-en v7.1)</string>
+    <!-- The word list of the other language: the Czech one is downloaded, but can be chosen with any interface language. -->
+    <string name="tLicDictOther">Czech word list (from aspell-cs v0.60)</string>
 
     <string-array name="saLicence" translatable="false">
         <item>%1$s v%2$s</item>
@@ -226,7 +256,7 @@ component directly.</p>
 – <i>Substitution Ciphers</i>: many new cipher types<br/>
 – <i>Frequency Analysis</i>: new statistics, Empirical Substitution<br/>
 – <i>Calendar</i>: more calendar information, extended possibilities<br/>
-– <i>Checkpoint Logbook</i>: export<br/>
+– <i>Logbook</i>: export<br/>
 – Better mirror for downloading dictionary data<br/>
 – Error fixes<br/>
 

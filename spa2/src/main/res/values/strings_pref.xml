@@ -21,8 +21,8 @@
     <string name="prefAbcChTitle"></string>
     <string name="prefAbcChSummary"></string>
 
-    <string name="prefBGestureTitle">Swipe input</string>
-    <string name="prefBGestureSummary">Enter the Braille letter by swiping over the positions</string>
+    <string name="prefBGestureTitle">Confirm after a swipe</string>
+    <string name="prefBGestureSummary">The character is accepted as soon as you lift the finger</string>
 
     <string name="prefBSpaceTitle">Accept space</string>
     <string name="prefBSpaceSummary">Allow inserting a space in the output by tapping on the empty thumbnail</string>
@@ -60,6 +60,8 @@
 
     <string name="prefZAutoTitle">Automatic numbering</string>
     <string name="prefZAutoSummary">New entries will have preset title "Checkpoint 1, 2, …"</string>
+    <string name="prefZGpsTitle">Fill in GPS automatically</string>
+    <string name="prefZGpsSummary">A new checkpoint looks up the current location as soon as it is created</string>
 
     <string name="prefREDictionaryTitle">Dictionary data</string>
 

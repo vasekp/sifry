@@ -1,120 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<!--
+  The month and the year, the calendar, the name and the day of the year below each other; on a phone on its side the
+  calendar is on the left and the fields on the right. The places: KalendarDFragment.
+-->
+<cz.absolutno.sifry.common.widget.PlacedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:gravity="fill">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <cz.absolutno.sifry.common.widget.PlacedLayout
+        android:id="@+id/plMain"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tKDMesicRok" />
+        android:layout_height="wrap_content">
 
         <LinearLayout
+            android:id="@+id/llKDMesicRok"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical">
+            android:orientation="vertical">
 
-            <androidx.legacy.widget.Space
-                android:layout_width="0dp"
+            <TextView
+                style="@style/Caption"
+                android:text="@string/tKDMesicRok" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.3" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/btKDMesicMinus"
-                style="?android:attr/buttonStyleSmall"
-                android:layout_width="@dimen/butSizeSmaller"
-                android:layout_height="@dimen/butSize"
-                android:background="@android:color/transparent"
-                android:text="@string/tSipkaL"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:textColor="@color/priColor" />
+                <androidx.legacy.widget.Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
 
-            <EditText
-                android:id="@+id/etKDMesic"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ems="2"
-                android:gravity="center"
-                android:inputType="number"
-                android:maxLength="2"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
+                <TextView
+                    android:id="@+id/btKDMesicMinus"
+                    android:layout_width="36dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/press_bg"
+                    android:clickable="true"
+                    android:gravity="center"
+                    android:text="@string/tSipkaL"
+                    android:textColor="@color/priColor"
+                    android:textSize="22sp" />
 
-            <Button
-                android:id="@+id/btKDMesicPlus"
-                style="?android:attr/buttonStyleSmall"
-                android:layout_width="@dimen/butSizeSmaller"
-                android:layout_height="@dimen/butSize"
-                android:background="@android:color/transparent"
-                android:text="@string/tSipkaP"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:textColor="@color/priColor" />
+                <EditText
+                    android:id="@+id/etKDMesic"
+                    android:layout_width="52dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:imeOptions="flagNoExtractUi|actionDone"
+                    android:inputType="number"
+                    android:maxLength="2"
+                    android:textSize="17sp" />
 
-            <androidx.legacy.widget.Space
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.4" />
+                <TextView
+                    android:id="@+id/btKDMesicPlus"
+                    android:layout_width="36dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/press_bg"
+                    android:clickable="true"
+                    android:gravity="center"
+                    android:text="@string/tSipkaP"
+                    android:textColor="@color/priColor"
+                    android:textSize="22sp" />
 
-            <Button
-                android:id="@+id/btKDRokMinus"
-                style="?android:attr/buttonStyleSmall"
-                android:layout_width="@dimen/butSizeSmaller"
-                android:layout_height="@dimen/butSize"
-                android:background="@android:color/transparent"
-                android:text="@string/tSipkaL"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:textColor="@color/priColor" />
+                <androidx.legacy.widget.Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
 
-            <EditText
-                android:id="@+id/etKDRok"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ems="4"
-                android:gravity="center"
-                android:inputType="number"
-                android:maxLength="4"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
+                <TextView
+                    android:id="@+id/btKDRokMinus"
+                    android:layout_width="36dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/press_bg"
+                    android:clickable="true"
+                    android:gravity="center"
+                    android:text="@string/tSipkaL"
+                    android:textColor="@color/priColor"
+                    android:textSize="22sp" />
 
-            <Button
-                android:id="@+id/btKDRokPlus"
-                style="?android:attr/buttonStyleSmall"
-                android:layout_width="@dimen/butSizeSmaller"
-                android:layout_height="@dimen/butSize"
-                android:background="@android:color/transparent"
-                android:text="@string/tSipkaP"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:textColor="@color/priColor" />
+                <EditText
+                    android:id="@+id/etKDRok"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:imeOptions="flagNoExtractUi|actionDone"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:textSize="17sp" />
 
-            <androidx.legacy.widget.Space
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.3" />
+                <TextView
+                    android:id="@+id/btKDRokPlus"
+                    android:layout_width="36dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/press_bg"
+                    android:clickable="true"
+                    android:gravity="center"
+                    android:text="@string/tSipkaP"
+                    android:textColor="@color/priColor"
+                    android:textSize="22sp" />
+
+                <androidx.legacy.widget.Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tKDDny" />
-
-        <cz.absolutno.sifry.kalendar.KalendarView
-            android:id="@+id/kalKDMain"
+        <LinearLayout
+            android:id="@+id/llKDKalendar"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:longClickable="true"
-            android:focusable="true"
-            android:focusableInTouchMode="true">
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-            <requestFocus />
+            <TextView
+                style="@style/Caption"
+                android:text="@string/tKDDny" />
 
-        </cz.absolutno.sifry.kalendar.KalendarView>
+            <TextView
+                android:id="@+id/tvKDNadpis"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/priColor"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <cz.absolutno.sifry.kalendar.KalendarView
+                android:id="@+id/kalKDMain"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                android:focusable="true"
+                android:defaultFocusHighlightEnabled="false"
+                android:focusableInTouchMode="true"
+                android:longClickable="true">
+
+                <requestFocus />
+
+            </cz.absolutno.sifry.kalendar.KalendarView>
+
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/llKDSvatky"
@@ -125,12 +158,13 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
+                    style="@style/Caption"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1.0"
+                    android:layout_weight="1"
                     android:text="@string/tKDJmeno" />
 
                 <ProgressBar
@@ -147,67 +181,66 @@
                 android:id="@+id/etKDJmeno"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:imeOptions="flagNoExtractUi|actionSearch"
                 android:inputType="textCapWords|textNoSuggestions"
-                android:singleLine="true" />
+                android:singleLine="true"
+                android:textSize="17sp" />
 
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TableLayout
+            android:id="@+id/tlKDDny"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
+            <TableRow android:gravity="center_vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="0dp"
-                    android:layout_weight="0.5"
-                    android:gravity="center_vertical"
-                    android:text="@string/tKDDenRoku" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="@string/tKDDenRoku"
+                    android:textColor="@color/priColor"
+                    android:textSize="17sp" />
+
+                <EditText
+                    android:id="@+id/etKDDenRoku"
+                    android:layout_width="76dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="right|center_vertical"
+                    android:imeOptions="flagNoExtractUi|actionDone"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:textSize="17sp" />
+
+            </TableRow>
+
+            <TableRow android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
 
                 <TextView
                     android:id="@+id/tvKDDniOd"
                     android:layout_width="wrap_content"
-                    android:layout_height="0dp"
-                    android:layout_weight="0.5"
-                    android:gravity="center_vertical"
-                    android:text="@string/patKDDniOd" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-                <EditText
-                    android:id="@+id/etKDDenRoku"
-                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="5dp"
-                    android:ems="3"
-                    android:gravity="right"
-                    android:inputType="number"
-                    android:maxLength="3"
-                    android:textAppearance="?android:attr/textAppearanceMedium" />
+                    android:layout_marginRight="8dp"
+                    android:text="@string/patKDDniOd"
+                    android:textColor="@color/priColor"
+                    android:textSize="17sp" />
 
                 <EditText
                     android:id="@+id/etKDDniOd"
-                    android:layout_width="wrap_content"
+                    android:layout_width="110dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="5dp"
-                    android:ems="5"
-                    android:gravity="right"
-                    android:inputType="number"
-                    android:textAppearance="?android:attr/textAppearanceMedium" />
+                    android:gravity="right|center_vertical"
+                    android:imeOptions="flagNoExtractUi|actionDone"
+                    android:inputType="numberSigned"
+                    android:textSize="17sp" />
 
-            </LinearLayout>
+            </TableRow>
 
-        </LinearLayout>
+        </TableLayout>
 
-    </LinearLayout>
+    </cz.absolutno.sifry.common.widget.PlacedLayout>
 
-</ScrollView>
+</cz.absolutno.sifry.common.widget.PlacedScrollView>

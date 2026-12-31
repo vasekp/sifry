@@ -154,7 +154,7 @@ public final class FrekvRFragment extends AbstractRFragment {
 
         public View getGroupView(int groupPosition, boolean isExpanded, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.gen_group_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_group_item, parent, false);
             ((TextView) convertView).setText(getGroup(groupPosition));
             return convertView;
         }
@@ -173,7 +173,7 @@ public final class FrekvRFragment extends AbstractRFragment {
 
         public View getChildView(int groupPosition, int childPosition, boolean isLastChild, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.frekvr_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.frekvr_item, parent, false);
             ((TextView) convertView.findViewById(R.id.pism)).setText(getChild(groupPosition, childPosition).str);
             if (groupIDs[groupPosition] == R.array.saFRFrekvenceBi || groupIDs[groupPosition] == R.array.saFRFrekvenceTri)
                 ((TextView) convertView.findViewById(R.id.frekv)).setText(String.format(patRel, getChild(groupPosition, childPosition).frekv));

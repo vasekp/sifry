@@ -1,18 +1,18 @@
 package cz.absolutno.sifry.mainscreen;
 
-import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
+import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
 
 import cz.absolutno.sifry.App;
+import cz.absolutno.sifry.regexp.Dictionaries;
 
+/** The first screen of the app: it opens {@link MainActivity} and stays below it; the result of the app closes it. */
 public final class SplashActivity extends Activity {
 
     @Override
-    @TargetApi(Build.VERSION_CODES.JELLY_BEAN_MR1)
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(App.localizedContext(newBase));
     }
@@ -21,8 +21,27 @@ public final class SplashActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         App.updateLocale();
-        Intent intent = new Intent(this, MainActivity.class);
-        startActivityForResult(intent, 0);
+        // Debug builds only: "am start ... --es SifryDictionaryURL <url>" downloads the Czech dictionary from there.
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            String url = getIntent().getStringExtra("SifryDictionaryURL");
+            if (url != null)
+                Dictionaries.setDebugSourceUrl(url);
+        }
+
+        // The app is open already and something started it once more ("Open" of an installer): what is
+        // below stays as it is, without another window.
+        if (savedInstanceState == null && !isTaskRoot() && Intent.ACTION_MAIN.equals(getIntent().getAction())) {
+            finish();
+            return;
+        }
+        // Created again after the process was gone: this is the screen below the app, and the way back from the app leads
+        // out of it.
+        if (savedInstanceState != null) {
+            finish();
+            return;
+        }
+
+        startActivityForResult(new Intent(this, MainActivity.class), 0);
     }
 
     @Override
@@ -30,5 +49,4 @@ public final class SplashActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         finish();
     }
-
 }

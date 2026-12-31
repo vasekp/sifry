@@ -5,7 +5,6 @@
     <string name="tTTitle">Zadejte šifru:</string>
     <string name="tTTvar">Uspořádání:</string>
     <string name="tTTab">Pracovní prostor (manipulujte jedním až třemi prsty):</string>
-    <string name="tTClearSol">Smazat řešení</string>
     <string name="tTClearTrf">Vrátit pohled</string>
 
     <string-array name="saTTvary">
@@ -67,9 +66,7 @@ a sledovat, která písmena už byla použita.</p>
 zmizí při výběru nového znaku). To je vhodné u šifer, které ve skutečnosti nejsou transpoziční, ale
 grafické, a ve vhodném uspořádání polohy stejných písmen vykreslí nějaký tvar. </p>
 
-<p>V současné verzi aplikace není možné písmeno zaznamenané omylem smazat. Kliknutí na tlačítko
-<i>BackSpace</i> vymaže celé řešení a obarví všechna písmena v tabulce zpět na bílo (nepoužité).
-Tvar rozložení zůstane zachovaný.</p>
+<p>Písmeno zaznamenané omylem lze vzít zpět klepnutím na tlačítko <i>BackSpace</i> vedle řešení: odebere se poslední písmeno a v tabulce se obarví zpět jako nepoužité. Dlouhé stisknutí tlačítka vymaže celé řešení a obarví všechna písmena v tabulce zpět jako nepoužitá. Tvar rozložení zůstane zachovaný.</p>
 
 
 <h3>Příklad použití</h3>

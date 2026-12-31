@@ -1,235 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<!--
+  The choice of the table and the solution on top, the board and the digits of the coordinates at the bottom; it scrolls
+  only when not even the smallest board fits. The places: TabulkyDFragment.
+-->
+<cz.absolutno.sifry.common.widget.PlacedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:sifry="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:gravity="fill">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <cz.absolutno.sifry.common.widget.PlacedLayout
+        android:id="@+id/plMain"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="wrap_content">
 
         <LinearLayout
+            android:id="@+id/llOptions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.6"
-                android:text="@string/tTDTab" />
-
-            <TextView
-                android:id="@+id/tvTDVar"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.4"
-                android:text="@string/tTDVar" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical">
-
-            <Spinner
-                android:id="@+id/spTDTab"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.6"
-                android:entries="@array/saTDTabulky"
-                tools:listitem="@android:layout/simple_spinner_item" />
-
-            <Spinner
-                android:id="@+id/spTDVPVar"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.4"
-                android:entries="@array/saTDVPVar" />
-
-            <Spinner
-                android:id="@+id/spTDMPVar"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.4"
-                android:entries="@array/saTDMPVar"
-                android:visibility="gone" />
-
-            <Spinner
-                android:id="@+id/spTDCtvAbeceda"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.4"
-                android:entries="@array/saTDCtvVar"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tTDVstup" />
-
-        <cz.absolutno.sifry.common.widget.AspectLayout
-            android:id="@+id/alTDPolskyKlas"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:visibility="gone"
-            sifry:relHeight="1.0"
-            sifry:relWidth="3.0">
-
-            <cz.absolutno.sifry.tabulky.polsky.PolskyKlasView
-                android:id="@+id/avTDPolskyKlas"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layerType="software"
-                tools:ignore="UnusedAttribute" />
-
-        </cz.absolutno.sifry.common.widget.AspectLayout>
-
-        <cz.absolutno.sifry.common.widget.AspectLayout
-            android:id="@+id/alTDPolskyTrans"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:visibility="visible"
-            sifry:relHeight="2.0"
-            sifry:relWidth="5.0">
-
-            <cz.absolutno.sifry.tabulky.polsky.PolskyTransView
-                android:id="@+id/avTDPolskyTrans"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layerType="software"
-                android:minHeight="140dp"
-                tools:ignore="UnusedAttribute" />
-
-        </cz.absolutno.sifry.common.widget.AspectLayout>
-
-        <cz.absolutno.sifry.common.widget.AspectLayout
-            android:id="@+id/alTDMobil"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:visibility="gone"
-            sifry:relHeight="2.0"
-            sifry:relWidth="5.0">
-
-            <cz.absolutno.sifry.tabulky.mobil.MobilView
-                android:id="@+id/avTDMobil"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-
-        </cz.absolutno.sifry.common.widget.AspectLayout>
-
-        <cz.absolutno.sifry.common.widget.AspectLayout
-            android:id="@+id/alTDMaly"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:visibility="gone"
-            sifry:relHeight="1.0"
-            sifry:relWidth="1.0">
-
-            <cz.absolutno.sifry.tabulky.malypolsky.MalyPolskyView
-                android:id="@+id/avTDMaly"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layerType="software"
-                android:minHeight="200dp"
-                tools:ignore="UnusedAttribute" />
-
-        </cz.absolutno.sifry.common.widget.AspectLayout>
-
-        <cz.absolutno.sifry.common.widget.AspectLayout
-            android:id="@+id/alTDCtverec"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:visibility="gone"
-            sifry:relHeight="1.0"
-            sifry:relWidth="1.0">
-
-            <cz.absolutno.sifry.tabulky.ctverec.CtverecView
-                android:id="@+id/avTDCtverec"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:minHeight="200dp" />
-
-        </cz.absolutno.sifry.common.widget.AspectLayout>
-
-        <LinearLayout
-            android:id="@+id/llTVSour"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/tTDSour" />
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:paddingBottom="5dp"
-                android:paddingTop="5dp">
-
-                <cz.absolutno.sifry.common.widget.ButtonView
-                    android:id="@+id/bvTDSour"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                android:layout_weight="0.6"
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvTDSour"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.0"
-                    android:clickable="true"
-                    android:gravity="right|center_vertical"
-                    android:paddingRight="5dp"
-                    android:textAppearance="?android:attr/textAppearanceLarge" />
+                    style="@style/Caption"
+                    android:text="@string/tTDTab" />
+
+                <Spinner
+                    android:id="@+id/spTDTab"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:entries="@array/saTDTabulky"
+                    tools:listitem="@android:layout/simple_spinner_item" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llTDVar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.4"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTDVar"
+                    style="@style/Caption"
+                    android:text="@string/tTDVar" />
+
+                <Spinner
+                    android:id="@+id/spTDVPVar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:entries="@array/saTDVPVar"
+                    tools:listitem="@android:layout/simple_spinner_item" />
+                <Spinner
+                    android:id="@+id/spTDMPVar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:entries="@array/saTDMPVar"
+                    tools:listitem="@android:layout/simple_spinner_item"
+                    android:visibility="gone" />
+                <Spinner
+                    android:id="@+id/spTDCtvAbeceda"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:entries="@array/saTDCtvVar"
+                    tools:listitem="@android:layout/simple_spinner_item"
+                    android:visibility="gone" />
 
             </LinearLayout>
 
         </LinearLayout>
 
+        <include layout="@layout/inc_solution" />
+
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tRes" />
+            android:id="@+id/tvTDVstup"
+            style="@style/Caption"
+            android:text="@string/tTDVstup" />
 
-        <LinearLayout
+        <cz.absolutno.sifry.tabulky.polsky.PolskyKlasView
+            android:id="@+id/avTDPolskyKlas"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            tools:ignore="UseCompoundDrawables">
+            android:layout_height="match_parent"
+            android:layerType="software"
+            android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/tvRes"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.0"
-                android:padding="10dp"
-                android:textAppearance="?android:attr/textAppearanceLarge" />
+        <cz.absolutno.sifry.tabulky.polsky.PolskyTransView
+            android:id="@+id/avTDPolskyTrans"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layerType="software"
+            android:visibility="gone" />
 
-            <ImageView
-                android:id="@+id/ivBsp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:contentDescription="@string/tBsp"
-                android:src="@drawable/ic_input_delete" />
+        <cz.absolutno.sifry.tabulky.mobil.MobilView
+            android:id="@+id/avTDMobil"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
-        </LinearLayout>
+        <cz.absolutno.sifry.tabulky.malypolsky.MalyPolskyView
+            android:id="@+id/avTDMaly"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layerType="software"
+            android:visibility="gone" />
 
-    </LinearLayout>
+        <cz.absolutno.sifry.tabulky.ctverec.CtverecView
+            android:id="@+id/avTDCtverec"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
-</ScrollView>
+        <TextView
+            android:id="@+id/tvTDSourCaption"
+            style="@style/Caption"
+            android:text="@string/tTDSour" />
+
+        <cz.absolutno.sifry.common.widget.ButtonView
+            android:id="@+id/bvTDSour"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:alignLeft="true" />
+
+        <TextView
+            android:id="@+id/tvTDSour"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/press_bg"
+            android:clickable="true"
+            android:gravity="left|center_vertical"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp"
+            android:textColor="@color/priColor"
+            android:textSize="@dimen/defTextSize" />
+
+        <cz.absolutno.sifry.common.widget.EntryDeleteButton
+            android:id="@+id/btDelete"
+            style="@style/DeleteKey" />
+
+    </cz.absolutno.sifry.common.widget.PlacedLayout>
+
+</cz.absolutno.sifry.common.widget.PlacedScrollView>

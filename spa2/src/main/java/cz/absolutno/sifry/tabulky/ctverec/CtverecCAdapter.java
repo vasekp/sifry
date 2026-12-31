@@ -92,7 +92,7 @@ public final class CtverecCAdapter extends TabulkyCListAdapter {
         if (graf) {
             boolean alt = (getItemId(position) == R.id.idTCCtv3x3);
             FixedGridLayout fgl = v.findViewById(R.id.cont);
-            LayoutInflater inflater = App.getInflater();
+            LayoutInflater inflater = LayoutInflater.from(parent.getContext());
             for (int[] s : sour) {
                 CtverecTView t = (CtverecTView) inflater.inflate(R.layout.ctverecc_item, fgl, false);
                 t.setIn(s[0], s[1], alt);

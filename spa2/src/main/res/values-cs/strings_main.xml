@@ -17,7 +17,22 @@
     <string name="tRef">Reference</string>
     <string name="tVar">Varianty</string>
     <string name="tClose">Zavřít</string>
+    <string name="tSave">Uložit</string>
+    <string name="tSaveTitle">Uložit ke stanovišti</string>
+    <string name="tSaveTextHint">Text se připíše do poznámky stanoviště.</string>
+    <string name="tSaveImageHint">Obrázek se přidá k souborům stanoviště.</string>
+    <string name="tSaved">Uloženo ke stanovišti.</string>
+    <string name="tSavedTo">Uloženo: %1$s</string>
+    <string name="tErrCopyPicture">Obrázek se nepodařilo zkopírovat.</string>
+    <string name="tSharePNG">Obrázek (PNG)</string>
+    <string name="tShareSVG">Vektor (SVG)</string>
     <string name="tGo">Zpracovat</string>
+
+    <string name="tHistorySetting">Zobrazovat historii</string>
+    <string name="tHistorySummary">Smazané řešení zůstane šedě pod novým, dokud komponentu nezavřete.</string>
+    <string name="tHistorySummaryAll">Smazané řešení zůstane šedě pod novým, dokud komponentu nezavřete. Platí pro všechny komponenty s historií.</string>
+    <string name="tHistoryClear">Vymazat historii</string>
+    <string name="tHistoryRow">Dřívější řešení: %1$s</string>
 
     <string name="patCopyCap">Text: \"%s\"</string>
     <string name="patBitmapCap">Obrázek: %1$d × %2$d, %3$d B</string>
@@ -40,15 +55,15 @@
 
 
 <string name="tHelpMain"><![CDATA[
-<h1>Šifrovací pomůcky </i>Absolutno</i></h1>
+<h1>Šifrovací pomůcky <i>Absolutno</i></h1>
 
 <p>Tato aplikace slouží k urychlení rutinní práce při řešení textů zašifrovaných mnoha obvyklými
 způsoby. Díky snadnému zadávání a automatickému vyhodnocení různých druhů vstupů a přehlednému
 prozkoumání množství variant zbývá více času na vlastní přemýšlení a invenci. Mějte na paměti,
-že účelem Šifrovacích pomůcek není a ani nebude nahrazovat vymýšlení správného postupu, pouze
+že účelem aplikace není a ani nebude nahrazovat vymýšlení správného postupu, pouze
 zdlouhavou technickou práci.</p>
 
-<p>Od verze 2.0 nabízejí Šifrovací pomůcky možnost text libovolným z dostupných šifrovacích
+<p>Od verze 2.0 aplikace nabízí možnost text libovolným z dostupných šifrovacích
 mechanismů také zašifrovat. Obvykle je zobrazeno pouze přímé použití šifry. Případné další
 zkomplikování šifry je ponecháno na uživateli.</p>
 
@@ -71,20 +86,17 @@ dojít k přenosu textu, který byl zadán v předchozí záložce, pro jeho dal
 pouhém pohledu na referenční tabulku nebo varianty řešení se zadaný text neztratí,
 po návratu lze v luštění pokračovat.</p>
 
-<p>Každá komponenta má vlastní více specifickou nápovědu, kterou je možno vyvolat tlačítkem
-v akčním řádku v horním rohu obrazovky (tlačítkem <i>Menu</i> v Androidu 2.3 – Gingerbread),
-stejně jako toto okno. Akční lišta dále nabízí vstup do nastavení dané komponenty. Všechna
+<p>Každá komponenta má vlastní více specifickou nápovědu, kterou je možno vyvolat z nabídky vpravo nahoře, stejně jako toto okno. Nabídka dále obsahuje vstup do nastavení dané komponenty. Všechna
 nastavení pohromadě jsou dostupná i z hlavního menu.</p>
 
-<p>Tlačítko s obrázkem odpadkového koše, případně položka menu s nápisem <i>Smazat vše</i>,
-navrátí komponentu do původního stavu: smaže veškerý vstup a jakékoli změny, které byly na
+<p>Příkaz <i>Smazat vše</i> v téže nabídce navrátí komponentu do původního stavu: smaže veškerý vstup a jakékoli změny, které byly na
 aktuální obrazovce provedeny. Nakonec se u většiny komponent nabízí možnosti vstup zkopírovat
-do schránky nebo jeho kopii vložit. Tyto příkazy najdete v nabídce tlačítka <i>Menu</i> na
-Androidu libovolné verze.</p>
+do schránky nebo jeho kopii vložit. Tyto příkazy najdete v téže nabídce.</p>
 
 <p>Zkopírovat řešení šifry nebo některou variantu z dlouhého seznamu lze pohotověji také
 kliknutím na danou položku. Kromě kopírování se také nabízí text odeslat do jiné aplikace;
-pokud se nejedná o text, ale o obrázek, také uložit jako soubor PNG.</p>
+pokud se nejedná o text, ale o obrázek, také uložit jako soubor PNG
+nebo jako vektorový soubor SVG, který jde zvětšit bez rozmazání.</p>
 
 
 <h3>Nastavení</h3>
@@ -121,6 +133,20 @@ komponentě ze schránky vložit.</p>
 skupinu, kde může být méně očividné je hledat. Především se jedná o <i>klávesnici mobilu</i>
 nabízenou pod <i>Šifrovacími tabulkami</i> a <i>1:1 náhradu písmen</i> pod <i>Frekvenční
 analýzou</i>.</p>
+
+<h5>Historie řešení</h5> <p>Je-li zapnuto <i>Zobrazovat historii</i> (v nastavení aplikace nebo komponenty), řešení, které smažete křížkem v kolečku nebo příkazem <i>Smazat vše</i>, nezmizí beze stopy: zůstane šedě pod novým řešením a další smazaná řešení se řadí pod něj. Klepnutím na řádek historie ho lze zkopírovat. Historii mají komponenty, které mají u řešení křížek v kolečku: Morseovka (uchovají se všechny čtyři varianty), Braillovo písmo, Čísla písmen, Semaforová abeceda, Šifrovací tabulky (tam se řešení uloží i tehdy, když ho smaže změna tabulky) a Vlajková abeceda. Historie je jen v paměti a platí, dokud komponentu nezavřete; příkaz <i>Vymazat historii</i> v nabídce ji vymaže dřív.</p>
+<h5>Dva panely</h5>
+
+<p>Aplikace má dva nezávislé panely, <i>A</i> a <i>B</i>, v nichž lze mít otevřené dvě různé komponenty
+najednou. Oba panely žijí pořád: když jeden z nich skryjete, zůstane v něm všechno tak, jak jste to nechali,
+a po návratu v tom můžete pokračovat. Na malém displeji (telefon) je vidět vždy jeden panel a mezi nimi se
+přepíná tlačítkem <i>A | B</i> v horní liště; když tlačítko podržíte, ukáže se, co je v obou panelech otevřeno.
+Na velkém displeji (tablet) lze panely zobrazit vedle sebe tlačítkem vedle přepínače. Tlačítko v liště každého
+z panelů pak skryje právě ten panel a druhý zůstane na celé obrazovce, příkaz <i>Prohodit panely</i> v nabídce
+vpravo nahoře vymění levý panel s pravým a dělicí čáru mezi nimi lze posouvat (dvojité klepnutí na ni ji vrátí
+na polovinu). Stejnou komponentu nelze mít otevřenou v obou panelech najednou: její dlaždice v hlavní nabídce
+je zašedlá a písmenem ukazuje, v kterém panelu je otevřená. Když je vidět jen jeden panel, klepnutí na takovou
+dlaždici přepne rovnou do toho panelu. Tlačítko <i>Zpět</i> působí vždy na panel, který jste použili naposledy.</p>
 
 <h5>Zobrazení na malých displejích</h5>
 
@@ -217,7 +243,7 @@ nyní můžete komponentu používat přímo.</p>
 – <i>Substituce a posuny</i>: mnoho nových šifrovacích principů<br/>
 – <i>Frekvenční analýza</i>: množství nových možností, empirická substituce<br/>
 – <i>Kalendář</i>: nové možnosti údajů o dnech a pohybu v kalendáři<br/>
-– <i>Zápisník stanovišť</i>: možnost exportu záznamů do souboru<br/>
+– <i>Zápisník</i>: možnost exportu záznamů do souboru<br/>
 – Oprava nedostupnosti slovníku ke stažení<br/>
 – Opravy známých chyb<br/>
 
@@ -246,5 +272,7 @@ nyní můžete komponentu používat přímo.</p>
 
 
     <string name="tLicDict">Databáze českých slov (z balíčku aspell-cs v0.60)</string>
+    <!-- Slovník druhého jazyka: český se stahuje, ale jde zvolit i při jiném jazyku rozhraní. -->
+    <string name="tLicDictOther">Databáze anglických slov (z balíčku aspell-en v7.1)</string>
 
 </resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As gen_list_item, for the rows of an open group. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingTop="7dp"
+    android:paddingRight="8dp"
+    android:paddingBottom="7dp">
+
+    <TextView
+        android:id="@+id/desc"
+        style="@style/Caption" />
+
+    <TextView
+        android:id="@+id/cont"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/priColor"
+        android:textSize="17sp" />
+
+</LinearLayout>

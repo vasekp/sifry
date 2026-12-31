@@ -6,7 +6,9 @@ import com.larvalabs.svgandroid.SVG;
 import com.larvalabs.svgandroid.SVGBuilder;
 import com.larvalabs.svgandroid.SVGParseException;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.lang.ref.SoftReference;
 
 import cz.absolutno.sifry.App;
@@ -61,6 +63,20 @@ public class VlajkySVGs {
             return cislaICS[c - '0'];
         else
             return null;
+    }
+
+    /** The file of the flag that {@link #getChar} shows. */
+    static FlagSource source(char c) {
+        String file = c >= 'A' && c <= 'Z' ? "pismena/" + (char) (c - 'A' + 'a') : "cisla1/" + c;
+        try (InputStream in = App.getContext().getAssets().open("vlajky/" + file + ".svg")) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[1024];
+            for (int n = in.read(buffer); n > 0; n = in.read(buffer))
+                out.write(buffer, 0, n);
+            return new FlagSource(out.toString("UTF-8"));
+        } catch (IOException e) {
+            throw new IllegalStateException(file, e);
+        }
     }
 
     public SVG get(int set, int ix) {

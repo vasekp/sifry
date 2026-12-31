@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The look of the system widgets: here the dark one, the light one is in values-notnight-v29. The app builds on it in styles.xml. -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <style name="Base.Theme" parent="@android:style/Theme.Holo">
+        <item name="android:windowBackground">@android:drawable/screen_background_dark</item>
+    </style>
+
+    <style name="Base.Theme.NoTitleBar" parent="@android:style/Theme.Holo.NoActionBar">
+        <item name="android:windowBackground">@android:drawable/screen_background_dark</item>
+    </style>
+
+    <style name="Base.DropDownItem" parent="@android:style/Widget.Holo.DropDownItem.Spinner" />
+
+    <style name="Base.Spinner" parent="@android:style/Widget.Holo.Spinner" />
+
+    <style name="Base.SpinnerItem" parent="@android:style/Widget.Holo.TextView.SpinnerItem" />
+
+    <style name="Base.ActionBar" parent="@android:style/Widget.Holo.ActionBar" />
+
+    <style name="Base.CheckBox" parent="@android:style/Widget.Holo.CompoundButton.CheckBox" />
+
+    <!-- Long texts to read (the help, the licences) -->
+    <style name="Base.Reading" parent="@android:style/Widget.Holo.TextView" />
+
+</resources>

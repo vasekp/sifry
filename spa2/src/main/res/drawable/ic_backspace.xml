@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deletes the last letter of the solution: a tag pointing left with a cross in it -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:pathData="M8.5,5.5 H20 A1.5,1.5 0 0,1 21.5,7 V17 A1.5,1.5 0 0,1 20,18.5 H8.5 L2.5,12 Z"
+        android:strokeColor="@color/mainColor"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M11.5,9.2 L17.1,14.8 M17.1,9.2 L11.5,14.8"
+        android:strokeColor="@color/mainColor"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+</vector>

@@ -74,6 +74,12 @@ public final class TabulkyCFragment extends AbstractCFragment {
         return adapter.load(input);
     }
 
+    /** The selected table. */
+    @Override
+    protected String pictureName() {
+        return String.valueOf(spVar.getSelectedItem());
+    }
+
     @Override
     public void packData(Bundle data) {
         if (selItem == R.id.idTDMobil)
@@ -117,7 +123,7 @@ public final class TabulkyCFragment extends AbstractCFragment {
             getView().findViewById(R.id.spTDVPVar).setVisibility(item == R.id.idTDVPolsky ? View.VISIBLE : View.GONE);
             getView().findViewById(R.id.spTDMPVar).setVisibility(item == R.id.idTDMPolsky ? View.VISIBLE : View.GONE);
             getView().findViewById(R.id.spTDCtvAbeceda).setVisibility(item == R.id.idTDCtverec ? View.VISIBLE : View.GONE);
-            getView().findViewById(R.id.tvTDVar).setVisibility(item == R.id.idTDMobil ? View.GONE : View.VISIBLE);
+            getView().findViewById(R.id.llTDVar).setVisibility(item == R.id.idTDMobil ? View.INVISIBLE : View.VISIBLE);
             if (item == R.id.idTDVPolsky)
                 adapter = new PolskyCAdapter();
             else if (item == R.id.idTDMPolsky)

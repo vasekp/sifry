@@ -5,7 +5,6 @@
     <string name="tTTitle">Ciphertext:</string>
     <string name="tTTvar">Shape:</string>
     <string name="tTTab">Use up to three fingers to manipulate:</string>
-    <string name="tTClearSol">Clear plaintext</string>
     <string name="tTClearTrf">Clear transform</string>
 
     <string name="tTRevX" translatable="false"><b>↔</b></string>
@@ -75,10 +74,7 @@ appears in the <i>Plaintext</i> field and is drawn in green from then on to dist
 used. Other letters of the same kind get temporarily drawn in yellow. This is very useful when solving
 certain kinds of graphical ciphers which rely on the correct realignment of the letters.</p>
 
-<p>It is not yet possible to delete letters picked by mistake. The <i>BackSpace</i> button clears
-the whole plaintext (redrawing all letters in the working surface in white) so you can start anew.
-All the geometric transformations remain. To revert them as well, use the <i>Clear all</i> action
-button / menu item.</p>
+<p>A letter picked by mistake can be taken back by tapping the <i>BackSpace</i> button next to the plaintext: the last letter is removed and redrawn in the working surface as unused. Press and hold the button to clear the whole plaintext (redrawing all letters in the working surface as unused) so you can start anew. All the geometric transformations remain. To revert them as well, use the <i>Clear all</i> action button / menu item.</p>
 
 
 <h3>Example</h3>

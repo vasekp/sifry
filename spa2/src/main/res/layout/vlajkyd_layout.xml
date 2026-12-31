@@ -1,92 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!-- The solution on top, the area for the sketch and the guesses at the bottom. The places: VlajkyDFragment. -->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:sifry="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
+
+    <include layout="@layout/inc_solution" />
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:id="@+id/tvVDGest"
+        style="@style/Caption"
         android:text="@string/tVDGest" />
 
-    <cz.absolutno.sifry.common.widget.AspectLayout
+    <android.gesture.GestureOverlayView
+        android:id="@+id/gestVD"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0"
-        android:paddingTop="15dp"
-        sifry:relHeight="2.0"
-        sifry:relWidth="3.0">
-
-        <android.gesture.GestureOverlayView
-            android:id="@+id/gestVD"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fadeOffset="@integer/pref_vlajky_delay_default"
-            android:gestureColor="@color/mainColor"
-            android:gestureStrokeAngleThreshold="0"
-            android:gestureStrokeSquarenessThreshold="0"
-            android:gestureStrokeType="multiple"
-            android:gestureStrokeWidth="10">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/dscVDOkraj"
-                android:padding="30dp"
-                android:src="@drawable/shape_okraj" />
-
-        </android.gesture.GestureOverlayView>
-
-    </cz.absolutno.sifry.common.widget.AspectLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tVDOdhad" />
-
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="0.0">
-
-        <LinearLayout
-            android:id="@+id/listVDOdhady"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/butSize"
-            android:orientation="horizontal" />
-
-    </HorizontalScrollView>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tRes" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        tools:ignore="UseCompoundDrawables">
-
-        <TextView
-            android:id="@+id/tvRes"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:padding="10dp"
-            android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:layout_height="match_parent"
+        android:fadeOffset="@integer/pref_vlajky_delay_default"
+        android:gestureColor="@color/mainColor"
+        android:gestureStrokeAngleThreshold="0"
+        android:gestureStrokeSquarenessThreshold="0"
+        android:gestureStrokeType="multiple"
+        android:gestureStrokeWidth="10">
 
         <ImageView
-            android:id="@+id/ivBsp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:contentDescription="@string/tBsp"
-            android:src="@drawable/ic_input_delete" />
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/dscVDOkraj"
+            android:padding="30dp"
+            android:src="@drawable/shape_okraj" />
+
+    </android.gesture.GestureOverlayView>
+
+    <LinearLayout
+        android:id="@+id/llVDOdhady"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tVDOdhad" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/listVDOdhady"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:orientation="horizontal" />
+
+        </HorizontalScrollView>
 
     </LinearLayout>
 
-</LinearLayout>
+    <cz.absolutno.sifry.common.widget.EntryDeleteButton
+        android:id="@+id/btDelete"
+        style="@style/DeleteKey" />
+
+</cz.absolutno.sifry.common.widget.PlacedLayout>

@@ -17,15 +17,19 @@ import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
 
 import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.Locale;
 
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.Utils;
 import cz.absolutno.sifry.common.activity.AbstractDFragment;
 import cz.absolutno.sifry.common.alphabet.CzechAlphabet;
+import cz.absolutno.sifry.common.widget.PlacedLayout;
 
 public final class KalendarDFragment extends AbstractDFragment {
 
@@ -33,7 +37,7 @@ public final class KalendarDFragment extends AbstractDFragment {
     private CharSequence[][] db;
     private KalendarView kalMain;
     private EditText etDay, etMonth, etYear, etSince;
-    private TextView tvSince;
+    private TextView tvSince, tvTitle;
     private DateFormat fmt;
     private boolean termLoading = false;
 
@@ -54,6 +58,8 @@ public final class KalendarDFragment extends AbstractDFragment {
         etYear = v.findViewById(R.id.etKDRok);
         etSince = v.findViewById(R.id.etKDDniOd);
         tvSince = v.findViewById(R.id.tvKDDniOd);
+        tvTitle = v.findViewById(R.id.tvKDNadpis);
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(placer);
 
         v.findViewById(R.id.btKDMesicMinus).setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -83,7 +89,7 @@ public final class KalendarDFragment extends AbstractDFragment {
                 } catch (NumberFormatException e) {
                     kalMain.requestListener();
                 }
-                kalMain.requestFocus();
+                endEditing();
                 return false;
             }
         });
@@ -94,7 +100,7 @@ public final class KalendarDFragment extends AbstractDFragment {
                 } catch (NumberFormatException e) {
                     kalMain.requestListener();
                 }
-                kalMain.requestFocus();
+                endEditing();
                 return false;
             }
         });
@@ -105,7 +111,7 @@ public final class KalendarDFragment extends AbstractDFragment {
                 } catch (NumberFormatException e) {
                     kalMain.requestListener();
                 }
-                kalMain.requestFocus();
+                endEditing();
                 return false;
             }
         });
@@ -116,7 +122,7 @@ public final class KalendarDFragment extends AbstractDFragment {
                 } catch (NumberFormatException e) {
                     kalMain.requestListener();
                 }
-                kalMain.requestFocus();
+                endEditing();
                 return false;
             }
         });
@@ -157,6 +163,7 @@ public final class KalendarDFragment extends AbstractDFragment {
     private final KalendarView.OnChangeListener kalendarListener = new KalendarView.OnChangeListener() {
         @SuppressLint("SetTextI18n")
         public void onChange(int year, int month, int day, int dayYear, int daysSince) {
+            tvTitle.setText(title(year, month));
             etMonth.setText(Integer.toString(month + 1));
             etYear.setText(Integer.toString(year));
             etDay.setText(Integer.toString(dayYear));
@@ -169,6 +176,45 @@ public final class KalendarDFragment extends AbstractDFragment {
         public void onChangeAnchor(Date anchor, int daysSince) {
             tvSince.setText(String.format(getString(R.string.patKDDniOd), fmt.format(anchor)));
             etSince.setText(Integer.toString(daysSince));
+        }
+    };
+
+    /** The month in words and the year, for example "Prosinec 2026". */
+    @SuppressWarnings("deprecation")
+    private String title(int year, int month) {
+        Locale locale = getResources().getConfiguration().locale;
+        String pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "LLLLy");
+        String text = new SimpleDateFormat(pattern, locale).format(new GregorianCalendar(year, month, 1).getTime());
+        return text.substring(0, 1).toUpperCase(locale) + text.substring(1);
+    }
+
+    private final PlacedLayout.Placer placer = new PlacedLayout.Placer() {
+        public int place(PlacedLayout l, int w, int h) {
+            View month = l.findViewById(R.id.llKDMesicRok), calendar = l.findViewById(R.id.llKDKalendar);
+            View name = l.findViewById(R.id.llKDSvatky), days = l.findViewById(R.id.tlKDDny);
+            int pad = l.dp(12), gap = l.dp(6);
+            boolean side = l.isCompact(w, h);
+            int width = (side ? w / 2 : w) - 2 * pad;
+            int x = side ? w / 2 + pad : pad;
+            int monthHeight = l.heightOf(month, width), nameHeight = l.heightOf(name, width), daysHeight = l.heightOf(days, width);
+            int nameSpace = nameHeight > 0 ? gap + nameHeight : 0;
+            if (side) {
+                int y = pad;
+                l.put(month, x, y, width, monthHeight);
+                y += monthHeight + gap;
+                l.put(days, x, y, l.widthOf(days, width), daysHeight);
+                y += daysHeight + nameSpace;
+                l.put(name, x, y - nameHeight, width, nameHeight);
+                l.put(calendar, pad, pad, width, h - 2 * pad);
+                return Math.max(h, y + pad);
+            }
+            int above = pad + monthHeight + gap, below = nameSpace + gap + daysHeight + pad;
+            int height = Math.max(h, above + l.dp(330) + below);
+            l.put(month, x, pad, width, monthHeight);
+            l.put(calendar, x, above, width, height - above - below);
+            l.put(name, x, height - below + gap, width, nameHeight);
+            l.put(days, x, height - pad - daysHeight, l.widthOf(days, width), daysHeight);
+            return height;
         }
     };
 
@@ -187,7 +233,13 @@ public final class KalendarDFragment extends AbstractDFragment {
             }
         if (!nalezeno)
             Utils.toast(R.string.tNotFound);
+        endEditing();
+    }
+
+    /** What was written has been used: the calendar can be seen again. */
+    private void endEditing() {
         kalMain.requestFocus();
+        hideKeyboard();
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -195,7 +247,7 @@ public final class KalendarDFragment extends AbstractDFragment {
     public void onResume() {
         super.onResume();
 
-        int kal = ((KalendarActivity) getActivity()).getKalendar();
+        int kal = ((KalendarComponent) getParentFragment()).getKalendar();
         getView().findViewById(R.id.llKDSvatky).setVisibility(kal != 0 ? View.VISIBLE : View.GONE);
         if (kal != 0)
             loadKalendar(kal);

@@ -2,6 +2,7 @@ package cz.absolutno.sifry.substituce;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -26,6 +27,8 @@ import cz.absolutno.sifry.Utils;
 import cz.absolutno.sifry.common.activity.AbstractDFragment;
 import cz.absolutno.sifry.common.alphabet.Alphabet;
 import cz.absolutno.sifry.common.widget.FixedGridLayout;
+import cz.absolutno.sifry.common.widget.InputPlacer;
+import cz.absolutno.sifry.common.widget.PlacedLayout;
 
 public final class SubstDFragment extends AbstractDFragment {
 
@@ -52,6 +55,9 @@ public final class SubstDFragment extends AbstractDFragment {
         ((ListView) v.findViewById(R.id.lvSDRes)).setOnItemClickListener(Utils.copyItemClickListener);
         v.findViewById(R.id.ivGo).setOnClickListener(goListener);
         v.findViewById(R.id.etSDSifra).setOnTouchListener(interceptListener);
+        submitByEnter((EditText) v.findViewById(R.id.etSDSifra), InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        hideKeyboardOnDrag(v.findViewById(R.id.lvSDRes));
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(new InputPlacer(false, true));
 
         groupIDs = Utils.getIdArray(R.array.iaSDTypy);
         patKoef = getString(R.string.patSDKoef);
@@ -60,6 +66,18 @@ public final class SubstDFragment extends AbstractDFragment {
             savedTr = savedInstanceState.getIntArray(App.DATA);
 
         return v;
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    @Override
+    protected View getFocusField() {
+        return getView().findViewById(R.id.etSDSifra);
+    }
+
+    /** Takes the keyboard away, so that all the results can be seen. */
+    private void submit() {
+        hideKeyboard();
+        zpracuj();
     }
 
     private final OnTouchListener interceptListener = new OnTouchListener() {
@@ -91,14 +109,14 @@ public final class SubstDFragment extends AbstractDFragment {
 
     private final OnEditorActionListener editorActionListener = new OnEditorActionListener() {
         public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
-            zpracuj();
+            submit();
             return true;
         }
     };
 
     private final OnClickListener goListener = new OnClickListener() {
         public void onClick(View v) {
-            zpracuj();
+            submit();
         }
     };
 
@@ -154,7 +172,7 @@ public final class SubstDFragment extends AbstractDFragment {
         coeffAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         ((Spinner) getView().findViewById(R.id.spSDAKoef)).setAdapter(coeffAdapter);
 
-        LayoutInflater inflater = App.getInflater();
+        LayoutInflater inflater = LayoutInflater.from(getActivity());
         FixedGridLayout fgl = getView().findViewById(R.id.fglSDVlastni);
         fgl.removeAllViews();
         for (int i = 0; i < cnt; i++) {
@@ -167,6 +185,7 @@ public final class SubstDFragment extends AbstractDFragment {
                     if (!(adapter instanceof TranslateAdapter))
                         return;
                     int from = (Integer) v.getTag();
+                    hideKeyboard();
                     getView().findViewById(R.id.lvSDRes).requestFocus();
                     setSubs(from);
                 }

@@ -51,6 +51,13 @@ public final class LineTransView extends TransView {
     }
 
     @Override
+    public String backspace() {
+        String removed = super.backspace();
+        refreshColors();
+        return removed;
+    }
+
+    @Override
     public void clearTrf() {
         super.clearTrf();
         ctv.setTextSize(0);

@@ -2,7 +2,6 @@
 <resources>
 
     <string name="cptSemafor">Semaforová abeceda</string>
-    <string name="tSmDTitul">Zadejte znak označením dvou směrů:</string>
     <string name="tSmDNavrhy">Návrhy:</string>
 
     <string name="tSmVInv">inv </string>

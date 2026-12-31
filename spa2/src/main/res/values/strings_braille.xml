@@ -2,9 +2,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <string name="cptBraille">Braille</string>
-    <string name="tBDTitul">Mark the positions of the raised dots:</string>
-    <string name="tBDVse">Assignment – click to accept:</string>
-    <string name="tBDVseTah">Assignment:</string>
 	
 	
 <string name="tHelpBraille"><![CDATA[
@@ -52,11 +49,13 @@ where it is represented by a center dot (·).</p>
 
 <h3>Swipe input</h3>
 
-<p>The speed of Braille input can be enhanced significantly by switching to the <i>Swipe input</i>
-in the preferences. Here, instead of marking the selected dots one by one, one performs a swipe gesture
-crossing all the positions one would like to mark. At the moment of breaking the gesture by lifting
-the finger, or stylus, the character is immediately accepted into the plaintext and the input surface
-wiped.</p>
+<p>The dots need not be marked one by one: you can also swipe over all the positions you would like
+to mark. A swipe only marks; tap a marked position to clear it. A character can be put together from
+several swipes and taps, and accepted with the button that shows its meaning.</p>
+
+<p>The input is even faster with <i>Confirm after a swipe</i> on in the preferences. At the moment you
+lift the finger, or stylus, the character is accepted into the plaintext and the input surface wiped.
+The whole character then has to be entered in a single swipe.</p>
 
 <p>When an unwanted position is erroneously marked during the swipe input, it can be cleared by tapping
 it with a different finger while not breaking the ongoing swipe. The same trick can be used to mark

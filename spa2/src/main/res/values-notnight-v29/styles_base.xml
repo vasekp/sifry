@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The light look of the system widgets (see values/styles_base.xml and values/colors.xml). -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <style name="Base.Theme" parent="@android:style/Theme.Holo.Light">
+        <item name="android:windowBackground">@color/backColor</item>
+        <item name="android:colorBackground">@color/backColor</item>
+        <item name="android:textColorSecondary">@color/secColor</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:actionOverflowButtonStyle">@style/Base.Overflow</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/backColor</item>
+        <item name="android:navigationBarColor">@color/backColor</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Base.Theme.NoTitleBar" parent="@android:style/Theme.Holo.Light.NoActionBar">
+        <item name="android:windowBackground">@color/backColor</item>
+        <item name="android:colorBackground">@color/backColor</item>
+        <item name="android:textColorSecondary">@color/secColor</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:actionOverflowButtonStyle">@style/Base.Overflow</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/backColor</item>
+        <item name="android:navigationBarColor">@color/backColor</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Base.DropDownItem" parent="@android:style/Widget.Holo.Light.DropDownItem.Spinner" />
+
+    <style name="Base.Spinner" parent="@android:style/Widget.Holo.Light.Spinner" />
+
+    <style name="Base.SpinnerItem" parent="@android:style/Widget.Holo.Light.TextView.SpinnerItem" />
+
+    <style name="Base.ActionBar" parent="@android:style/Widget.Holo.Light.ActionBar" />
+
+    <style name="Base.CheckBox" parent="@android:style/Widget.Holo.Light.CompoundButton.CheckBox" />
+
+    <!-- The dots of the system are too pale on the white bar. -->
+    <style name="Base.Overflow" parent="@android:style/Widget.Holo.Light.ActionButton.Overflow">
+        <item name="android:src">@drawable/ic_overflow</item>
+    </style>
+
+    <!-- Long texts to read (the help, the licences) -->
+    <style name="Base.Reading" parent="@android:style/Widget.Holo.Light.TextView">
+        <item name="android:textColor">@color/priColor</item>
+    </style>
+
+</resources>

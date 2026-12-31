@@ -1,52 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!-- The tab "Encode" of the letters as numbers. The places of the parts: AbstractCFragment. -->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tVstup" />
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:orientation="horizontal"
+        android:id="@+id/llOutput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/etCVstup"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:imeOptions="flagNoExtractUi"
-            android:inputType="textNoSuggestions"
-            android:singleLine="false">
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tVystup" />
 
-            <requestFocus />
-
-        </EditText>
-
-        <ImageView
-            android:id="@+id/ivGo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/ic_menu_send"
-            android:contentDescription="@string/tGo"
-            android:clickable="true" />
+        <cz.absolutno.sifry.common.widget.GroupListView
+            android:id="@+id/elCCVystup"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
     </LinearLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tVystup" />
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
 
-    <ExpandableListView
-        android:id="@+id/elCCVystup"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0" />
+    <include layout="@layout/inc_c_input" />
 
-</LinearLayout>
+</cz.absolutno.sifry.common.widget.PlacedLayout>

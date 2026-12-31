@@ -14,7 +14,6 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 
 public abstract class AidView extends View {
@@ -34,7 +33,7 @@ public abstract class AidView extends View {
 
         yOff = getResources().getDimensionPixelSize(R.dimen.aidOffset);
 
-        llAid = (LinearLayout) App.getInflater().inflate(R.layout.aid_popup, null);
+        llAid = (LinearLayout) LayoutInflater.from(getContext()).inflate(R.layout.aid_popup, null);
         pwAid = new PopupWindow(this);
         pwAid.setWidth(LayoutParams.WRAP_CONTENT);
         pwAid.setHeight(LayoutParams.WRAP_CONTENT);
@@ -59,7 +58,7 @@ public abstract class AidView extends View {
     protected final void setAidEntries(String[] list) {
         final int numEntries = llAid.getChildCount();
         if (list.length > numEntries) {
-            LayoutInflater inflater = App.getInflater();
+            LayoutInflater inflater = LayoutInflater.from(getContext());
             for (int i = numEntries; i < list.length; i++)
                 inflater.inflate(R.layout.aid_entry, llAid);
         } else if (list.length < numEntries) {

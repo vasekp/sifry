@@ -1,14 +1,12 @@
 package cz.absolutno.sifry.common.activity;
 
-import android.annotation.SuppressLint;
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Bitmap.CompressFormat;
 import android.graphics.Bitmap.Config;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -19,14 +17,22 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
 
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.Utils;
+import cz.absolutno.sifry.common.vector.VectorGlyph;
+import cz.absolutno.sifry.common.vector.VectorGlyphView;
 import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
+import cz.absolutno.sifry.common.widget.InputPlacer;
+import cz.absolutno.sifry.common.widget.PlacedLayout;
 
+/**
+ * The tab "Zašifrovat" of a component: the options (a table) and the output on top, the input at the bottom, just above
+ * the tabs. The keyboard comes up as soon as the tab opens.
+ */
 public abstract class AbstractCFragment extends AbstractDFragment {
 
     protected abstract boolean encode(String input);
@@ -46,9 +52,27 @@ public abstract class AbstractCFragment extends AbstractDFragment {
             loadData(args);
         view.findViewById(R.id.ivGo).setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
-                zpracuj(true);
+                submit();
             }
         });
+        PlacedLayout layout = view.findViewById(R.id.plMain);
+        if (layout != null)
+            layout.setPlacer(new InputPlacer(false, false));
+        hideKeyboardOnDrag(view.findViewById(R.id.lvCVystup));
+        hideKeyboardOnDrag(view.findViewById(R.id.elCCVystup));
+        hideKeyboardOnDrag(view.findViewById(R.id.svCVystup));
+        submitByEnter((EditText) view.findViewById(R.id.etCVstup), InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+    }
+
+    @Override
+    protected View getFocusField() {
+        return vstup();
+    }
+
+    /** Processes the input and takes the keyboard away, so that the whole output can be seen. */
+    private void submit() {
+        hideKeyboard();
+        zpracuj(true);
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -78,16 +102,9 @@ public abstract class AbstractCFragment extends AbstractDFragment {
         zpracuj(false);
     }
 
-    @Override
-    public void onPause() {
-        super.onPause();
-        //noinspection ConstantConditions
-        ((android.view.inputmethod.InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(((BottomBarActivity) getActivity()).getBBar().getWindowToken(), 0);
-    }
-
     private final OnEditorActionListener inputListener = new OnEditorActionListener() {
         public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
-            zpracuj(true);
+            submit();
             return true;
         }
     };
@@ -120,8 +137,24 @@ public abstract class AbstractCFragment extends AbstractDFragment {
     }
 
 
-    @SuppressLint("WorldReadableFiles") // temporary data intended for the public
-    @SuppressWarnings("deprecation")
+    /** The name of the file with the graphic characters; null in components that have none. */
+    protected String pictureName() {
+        return null;
+    }
+
+    /** The same picture as {@link #copyImage} makes, as a vector; null when some of the views cannot do it. */
+    private VectorPicture vector(ViewGroup vg) {
+        List<VectorGlyph> glyphs = new ArrayList<>();
+        for (int i = 0; i < vg.getChildCount(); i++) {
+            View v = vg.getChildAt(i);
+            if (v.getVisibility() == View.GONE) continue;
+            if (!(v instanceof VectorGlyphView)) return null;
+            glyphs.add(((VectorGlyphView) v).vector());
+        }
+        String name = pictureName();
+        return name == null ? null : new VectorPicture(name, VectorGlyph.row(glyphs));
+    }
+
     protected final void copyImage(ViewGroup vg) {
         int sz = vg.getChildCount();
         if (sz == 0) return;
@@ -156,22 +189,7 @@ public abstract class AbstractCFragment extends AbstractDFragment {
             c.restoreToCount(d);
             c.translate(w, 0);
         }
-        try {
-            final String fname = getContext().getString(R.string.tmpBitmapName);
-            FileOutputStream fos;
-            fos = getActivity().openFileOutput(fname, Context.MODE_PRIVATE);
-            bmp.compress(CompressFormat.PNG, 100, fos);
-            fos.close();
-            Bundle args = new Bundle();
-            args.putString(App.VSTUP, getActivity().getFileStreamPath(fname).toString());
-            args.putInt(App.VSTUP1, bmp.getWidth());
-            args.putInt(App.VSTUP2, bmp.getHeight());
-            BitmapFragment dialog = new BitmapFragment();
-            dialog.setArguments(args);
-            dialog.show(getActivity().getSupportFragmentManager(), "copy");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        BitmapFragment.show(requireActivity(), bmp, vector(vg));
     }
 
     protected final OnItemClickListener genItemClickListener = new OnItemClickListener() {

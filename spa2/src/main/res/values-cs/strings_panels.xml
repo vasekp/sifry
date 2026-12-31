@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Panely A a B (jako ve verzi pro iOS) -->
+    <string name="tPaneClose">Skrýt tento panel</string>
+    <string name="tPaneOpenBoth">Zobrazit oba panely vedle sebe</string>
+    <string name="tPaneSwitch">Přepnout na panel %1$s</string>
+    <string name="tPaneSwap">Prohodit panely</string>
+    <string name="tPaneOpenIn">Otevřeno v panelu %1$s</string>
+    <string name="tPaneOpenInSwitch">Otevřeno v panelu %1$s, klepnutím se tam přepnete</string>
+    <string name="tPaneBackToMenu">Zpět na nabídku</string>
+    <string name="tPaneDivider">Rozdělovač panelů</string>
+
+</resources>

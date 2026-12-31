@@ -3,6 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- A switch rather than a screen: SettingsActivity shows it with a check box. -->
+    <header
+        android:id="@+id/headerHistory"
+        android:title="@string/tHistorySetting"
+        android:summary="@string/tHistorySummary" />
+
     <header
         android:fragment="cz.absolutno.sifry.common.activity.SettingsFragment"
         android:title="@string/prefLocale"

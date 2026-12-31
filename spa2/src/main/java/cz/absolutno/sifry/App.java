@@ -13,7 +13,6 @@ import androidx.preference.PreferenceManager;
 import android.os.Build;
 import android.os.LocaleList;
 import android.util.Log;
-import android.view.LayoutInflater;
 
 import java.util.Locale;
 
@@ -26,16 +25,26 @@ public final class App extends Application {
     public static final String VSTUP = "cz.absolutno.sifry.VSTUP";
     public static final String VSTUP1 = "cz.absolutno.sifry.VSTUP1";
     public static final String VSTUP2 = "cz.absolutno.sifry.VSTUP2";
+    public static final String VSTUP3 = "cz.absolutno.sifry.VSTUP3";
     public static final String DATA = "cz.absolutno.sifry.RAW_DATA";
     public static final String VAR = "cz.absolutno.sifry.VAR";
     public static final String SPEC = "cz.absolutno.sifry.SPEC";
     public static final String RESENI = "cz.absolutno.sifry.RESENI";
+    /** The settings of a component with a history of solutions (boolean). */
+    public static final String HISTORY = "cz.absolutno.sifry.HISTORY";
+    public static final String PREF_CLEAR = "cz.absolutno.sifry.PREF_CLEAR";
 
     private static App instance;
     private static float scale = 1.0f;
 
     public App() {
         instance = this;
+    }
+
+    /** FileProvider authority. Derived from the application ID so that the tester build
+     *  (applicationIdSuffix ".test") does not clash with the Google Play version. */
+    public static String fileProviderAuthority(Context context) {
+        return context.getPackageName() + ".fileprovider";
     }
 
     @Override
@@ -54,10 +63,6 @@ public final class App extends Application {
 
     public static Context getContext() {
         return instance;
-    }
-
-    public static LayoutInflater getInflater() {
-        return (LayoutInflater) instance.getSystemService(LAYOUT_INFLATER_SERVICE);
     }
 
     public static float getScale() {

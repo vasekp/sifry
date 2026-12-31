@@ -147,7 +147,7 @@ public final class MorseCFragment extends AbstractCFragment {
 
         public View getView(int position, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.gen_list_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_list_item, parent, false);
             ((TextView) convertView.findViewById(R.id.desc)).setText(getItemDesc(position));
             ((TextView) convertView.findViewById(R.id.cont)).setText(getItem(position));
             return convertView;

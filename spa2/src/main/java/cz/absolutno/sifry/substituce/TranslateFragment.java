@@ -8,6 +8,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 import androidx.core.content.ContextCompat;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
@@ -45,7 +46,7 @@ public final class TranslateFragment extends DialogFragment {
         abc = Alphabet.getPreferentialInstance();
 
         @SuppressLint("InflateParams")
-        View layout = App.getInflater().inflate(R.layout.subst_dialog, null);
+        View layout = LayoutInflater.from(getActivity()).inflate(R.layout.subst_dialog, null);
         ((TextView) layout.findViewById(R.id.tvSVVPuv)).setText(abc.chr(from));
         GridView grid = layout.findViewById(R.id.gvSVDialog);
         grid.setAdapter(new AlphabetLA(to));
@@ -94,7 +95,7 @@ public final class TranslateFragment extends DialogFragment {
         public View getView(int position, View convertView, ViewGroup parent) {
             TextView tv;
             if (convertView == null)
-                tv = (TextView) App.getInflater().inflate(R.layout.gen_letter_item, parent, false);
+                tv = (TextView) LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_letter_item, parent, false);
             else
                 tv = (TextView) convertView;
             String chr = getItem(position);

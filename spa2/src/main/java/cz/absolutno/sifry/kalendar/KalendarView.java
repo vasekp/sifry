@@ -53,7 +53,7 @@ public final class KalendarView extends View {
             terColor = 0xFFC0C0C0;
         } else {
             priColor = ContextCompat.getColor(ctx, R.color.priColor);
-            secColor = ContextCompat.getColor(ctx, R.color.secColor);
+            secColor = ContextCompat.getColor(ctx, R.color.kalendarOtherColor);
             terColor = ContextCompat.getColor(ctx, R.color.terColor);
         }
         anchorColor = ContextCompat.getColor(ctx, R.color.kalendarAnchorColor);
@@ -61,7 +61,7 @@ public final class KalendarView extends View {
         bothColor = ContextCompat.getColor(ctx, R.color.kalendarBothColor);
 
         pLine = new Paint();
-        pLine.setColor(ContextCompat.getColor(ctx, R.color.mainColor));
+        pLine.setColor(ContextCompat.getColor(ctx, R.color.kalendarLineColor));
         pLine.setAntiAlias(true);
         pLine.setStrokeWidth(wd);
         pLine.setStrokeCap(Cap.ROUND);

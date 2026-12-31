@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="900" height="600">
 	<rect width="900" height="600" fill="#ff0000"/>
-	<path d="M 900,0 L 0,600" stroke="#ffff00" stroke-width="810"/>
-	<path d="M 900,0 L 0,600" stroke="#ff0000" stroke-width="630"/>
-	<path d="M 900,0 L 0,600" stroke="#ffff00" stroke-width="450"/>
-	<path d="M 900,0 L 0,600" stroke="#ff0000" stroke-width="270"/>
-	<path d="M 900,0 L 0,600" stroke="#ffff00" stroke-width="90"/>
+	<path d="M 169.876,0 L 900,0 L 900,486.749 L 730.124,600 L 0,600 L 0,113.251 z" fill="#ffff00"/>
+	<path d="M 332.126,0 L 900,0 L 900,378.583 L 567.874,600 L 0,600 L 0,221.417 z" fill="#ff0000"/>
+	<path d="M 494.375,0 L 900,0 L 900,270.416 L 405.625,600 L 0,600 L 0,329.584 z" fill="#ffff00"/>
+	<path d="M 656.625,0 L 900,0 L 900,162.25 L 243.375,600 L 0,600 L 0,437.75 z" fill="#ff0000"/>
+	<path d="M 818.875,0 L 900,0 L 900,54.083 L 81.125,600 L 0,600 L 0,545.917 z" fill="#ffff00"/>
 </svg>

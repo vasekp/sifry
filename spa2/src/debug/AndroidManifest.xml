@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Debug builds only: allows plain HTTP to a test server on the development machine (see the config file).
+         Before Android 7 the attribute is unknown and plain HTTP is allowed anyway; release builds do not have it. -->
+    <application
+        android:networkSecurityConfig="@xml/network_security_config_debug"
+        tools:ignore="UnusedAttribute" />
+
+</manifest>

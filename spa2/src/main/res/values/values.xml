@@ -7,13 +7,17 @@
     <dimen name="vlajkyOkraj">5dp</dimen>
 
     <dimen name="mainTextSize">14sp</dimen>
+    <dimen name="mainTileHeight">154dp</dimen>
+    <dimen name="mainIconPadding">12dp</dimen>
     <dimen name="defTextSize">22sp</dimen>
+    <dimen name="keyTextSize">28sp</dimen>
 
     <dimen name="maxTextSize">100sp</dimen>
 
     <dimen name="butSize">40dp</dimen>
-    <dimen name="butSizeSmaller">30dp</dimen>
-    <dimen name="gradSize">60dp</dimen>
+    <dimen name="kodyRefGap">8dp</dimen>
+    <dimen name="scanFrame">240dp</dimen>
+    <dimen name="clearSize">44dp</dimen>
 
     <bool name="pref_tbl_aid_default">true</bool>
 

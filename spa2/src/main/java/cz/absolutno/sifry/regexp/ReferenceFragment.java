@@ -1,11 +1,7 @@
 package cz.absolutno.sifry.regexp;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.preference.PreferenceManager;
 import androidx.fragment.app.Fragment;
-
-import cz.absolutno.sifry.R;
 
 public final class ReferenceFragment extends Fragment {
 
@@ -15,27 +11,22 @@ public final class ReferenceFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setRetainInstance(true);
-        re = new RegExpNative(getFilename());
+        re = new RegExpNative(getSource());
     }
 
-    public void updateFilename() {
-        re.switchFilename(getFilename());
+    /** Re-reads the chosen dictionary (after the settings were changed or a dictionary was downloaded or deleted). */
+    public void updateSource() {
+        re.switchSource(getSource());
     }
 
-    private String getFilename() {
-        String filename = "";
-        SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(getActivity());
-        if (sp != null)
-            filename = sp.getString("pref_re_dictionary", filename);
-        if (filename.length() == 0)
-            filename = getString(R.string.pref_re_dictionary_default);
-        return filename;
+    private String getSource() {
+        return Dictionaries.sourceFor(Dictionaries.selectedName(getActivity()));
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        ((RegExpActivity) getActivity()).loadRE(re);
+        ((RegExpComponent) getParentFragment()).loadRE(re);
     }
 
     @Override

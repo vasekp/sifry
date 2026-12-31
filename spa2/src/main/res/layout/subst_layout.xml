@@ -1,156 +1,185 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!--
+  The type of the cipher and the results on top, the cipher and the fields of the type (a key and so on) at the bottom.
+  The places: InputPlacer.
+-->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tSDTyp" />
-
-    <Spinner
-        android:id="@+id/spSDTyp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:entries="@array/saSDTypy"
-        tools:listitem="@android:layout/simple_spinner_item" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tSDSifra" />
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:orientation="horizontal"
+        android:id="@+id/llOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tSDTyp" />
+
+        <Spinner
+            android:id="@+id/spSDTyp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/saSDTypy"
+            tools:listitem="@android:layout/simple_spinner_item" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llOutput"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tRes" />
+
+        <ListView
+            android:id="@+id/lvSDRes"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            tools:listitem="@layout/gen_list_item" />
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
+
+    <ScrollView
+        android:id="@+id/llInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <EditText
-            android:id="@+id/etSDSifra"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:maxLines="5"
-            android:imeOptions="flagNoExtractUi"
-            android:inputType="textMultiLine|textNoSuggestions">
-
-            <requestFocus />
-
-        </EditText>
-
-        <ImageView
-            android:id="@+id/ivGo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:src="@drawable/ic_menu_send"
-            android:contentDescription="@string/tGo"
-            android:clickable="true" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/llSDHeslo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tSDHeslo" />
-
-        <EditText
-            android:id="@+id/etSDHeslo"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:imeOptions="flagNoExtractUi"
-            android:inputType="textNoSuggestions" />
+            android:orientation="vertical">
 
-    </LinearLayout>
+            <TextView
+                style="@style/Caption"
+                android:text="@string/tSDSifra" />
 
-    <LinearLayout
-        android:id="@+id/llSDAfinni"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="bottom"
+                android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/tSDAKoef" />
+                <EditText
+                    android:id="@+id/etSDSifra"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:imeOptions="flagNoExtractUi"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:maxLines="5" />
 
-        <Spinner
-            android:id="@+id/spSDAKoef"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:listitem="@android:layout/simple_spinner_item" />
+                <ImageView
+                    android:id="@+id/ivGo"
+                    style="@style/SendButton" />
 
-    </LinearLayout>
+            </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/llSDKlic"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+            <LinearLayout
+                android:id="@+id/llSDHeslo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tSDKlic" />
+                <TextView
+                    style="@style/Caption"
+                    android:text="@string/tSDHeslo" />
 
-        <EditText
-            android:id="@+id/etSDKlic"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:imeOptions="flagNoExtractUi"
-            android:inputType="textNoSuggestions" />
+                <EditText
+                    android:id="@+id/etSDHeslo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="flagNoExtractUi|actionGo"
+                    android:inputType="textNoSuggestions" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/tSDKPokr" />
+            </LinearLayout>
 
-        <Spinner
-            android:id="@+id/spSDKPokr"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:entries="@array/saSDKPokr"
-            tools:listitem="@android:layout/simple_spinner_item" />
+            <LinearLayout
+                android:id="@+id/llSDAfinni"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
 
-    </LinearLayout>
+                <TextView
+                    style="@style/Caption"
+                    android:text="@string/tSDAKoef" />
 
-    <LinearLayout
-        android:id="@+id/llSDVlastni"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+                <Spinner
+                    android:id="@+id/spSDAKoef"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:listitem="@android:layout/simple_spinner_item" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tSDVlastni" />
+            </LinearLayout>
 
-        <cz.absolutno.sifry.common.widget.FixedGridLayout
-            android:id="@+id/fglSDVlastni"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            <LinearLayout
+                android:id="@+id/llSDKlic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
 
-    </LinearLayout>
+                <TextView
+                    style="@style/Caption"
+                    android:text="@string/tSDKlic" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tRes" />
+                <EditText
+                    android:id="@+id/etSDKlic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="flagNoExtractUi|actionGo"
+                    android:inputType="textNoSuggestions" />
 
-    <ListView
-        android:id="@+id/lvSDRes"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0"
-        tools:listitem="@layout/simple_list_item" />
+                <TextView
+                    style="@style/Caption"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/tSDKPokr" />
 
-</LinearLayout>
+                <Spinner
+                    android:id="@+id/spSDKPokr"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:entries="@array/saSDKPokr"
+                    tools:listitem="@android:layout/simple_spinner_item" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llSDVlastni"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Caption"
+                    android:text="@string/tSDVlastni" />
+
+                <cz.absolutno.sifry.common.widget.FixedGridLayout
+                    android:id="@+id/fglSDVlastni"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:alignLeft="true" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</cz.absolutno.sifry.common.widget.PlacedLayout>

@@ -8,7 +8,6 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 
-import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 
 public abstract class TabulkyCListAdapter extends BaseAdapter {
@@ -54,7 +53,7 @@ public abstract class TabulkyCListAdapter extends BaseAdapter {
     }
 
     protected final View getViewHelper(int position, View convertView, ViewGroup parent) {
-        LayoutInflater inflater = App.getInflater();
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
         if (getItemViewType(position) == TYPE_GRID) {
             convertView = inflater.inflate(R.layout.grid_list_item, parent, false);
             ((TextView) convertView.findViewById(R.id.desc)).setText(getItemDesc(position));

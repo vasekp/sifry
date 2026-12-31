@@ -85,7 +85,7 @@ public final class MalyPolskyCAdapter extends TabulkyCListAdapter {
         View v = getViewHelper(position, convertView, parent);
         if (getItemId(position) == R.id.idTCPrimo) {
             FixedGridLayout fgl = v.findViewById(R.id.cont);
-            LayoutInflater inflater = App.getInflater();
+            LayoutInflater inflater = LayoutInflater.from(parent.getContext());
             for (int[] s : sour) {
                 MalyPolskyTView t = (MalyPolskyTView) inflater.inflate(R.layout.mpolskyc_item, fgl, false);
                 t.setIn(s);

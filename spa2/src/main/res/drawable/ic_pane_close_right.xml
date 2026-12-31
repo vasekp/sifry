@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hide the pane on the right (the filled half is the pane that goes away). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/iconColor"
+        android:pathData="M12,5h8v14h-8z" />
+    <path
+        android:strokeColor="@color/iconColor"
+        android:strokeWidth="2"
+        android:pathData="M4,5h16v14H4z" />
+</vector>

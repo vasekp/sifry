@@ -1,21 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <style name="MainTheme" parent="@android:style/Theme.Holo">
+    <style name="MainTheme" parent="Base.Theme">
+        <item name="android:spinnerStyle">@style/MenuPicker</item>
+        <item name="android:spinnerItemStyle">@style/MenuPicker.Item</item>
+        <item name="android:editTextBackground">@drawable/edit_field_bg</item>
+        <item name="android:buttonStyleToggle">@style/ToggleKey</item>
+        <item name="android:buttonStyle">@style/BorderedButton</item>
+        <item name="android:imageButtonStyle">@style/BorderedImageButton</item>
+        <item name="android:actionBarStyle">@style/MainBar</item>
+        <item name="android:homeAsUpIndicator">@drawable/ic_bar_back</item>
         <item name="android:spinnerDropDownItemStyle">@style/MainTheme.SpinnerDropDown</item>
-        <item name="android:windowBackground">@android:drawable/screen_background_dark</item>
     </style>
 
-    <style name="MainTheme.NoTitleBar" parent="@android:style/Theme.Holo.NoActionBar">
-        <item name="android:windowBackground">@android:drawable/screen_background_dark</item>
+    <style name="MainTheme.NoTitleBar" parent="Base.Theme.NoTitleBar">
+        <item name="android:spinnerStyle">@style/MenuPicker</item>
+        <item name="android:spinnerItemStyle">@style/MenuPicker.Item</item>
+        <item name="android:editTextBackground">@drawable/edit_field_bg</item>
+        <item name="android:buttonStyleToggle">@style/ToggleKey</item>
+        <item name="android:buttonStyle">@style/BorderedButton</item>
+        <item name="android:imageButtonStyle">@style/BorderedImageButton</item>
+        <item name="android:actionBarStyle">@style/MainBar</item>
+        <item name="android:homeAsUpIndicator">@drawable/ic_bar_back</item>
     </style>
 
-    <style name="MainTheme.SpinnerDropDown" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
+    <style name="MainTheme.SpinnerDropDown" parent="Base.DropDownItem">
         <item name="android:textColor">@color/priColor</item>
     </style>
 
     <style name="MainTheme.FitSystemWindows" parent="MainTheme">
         <item name="android:fitsSystemWindows">true</item>
+    </style>
+
+    <!-- The title in the bar of a pane. -->
+    <style name="PanelTitle">
+        <item name="android:textColor">@color/priColor</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- A choice from a list: blue text with a pair of arrows. -->
+    <style name="MenuPicker" parent="Base.Spinner">
+        <item name="android:background">@drawable/press_bg</item>
+        <item name="android:minHeight">38dp</item>
+        <item name="android:gravity">left|center_vertical</item>
+    </style>
+
+    <style name="MenuPicker.Item" parent="Base.SpinnerItem">
+        <item name="android:textColor">@color/mainColor</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:drawableRight">@drawable/ic_choice</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- A switch with a text: tinted when it is on. -->
+    <style name="ToggleKey">
+        <item name="android:background">@drawable/toggle_bg</item>
+        <item name="android:textColor">@color/mainColor</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- The main button of a screen: blue, with white text. -->
+    <style name="BorderedButton">
+        <item name="android:background">@drawable/bordered_bg</item>
+        <item name="android:textColor">@color/bordered_text</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- It deletes or ends something. -->
+    <style name="BorderedButton.Destructive">
+        <item name="android:textColor">@color/entryDelete</item>
+    </style>
+
+    <style name="BorderedImageButton">
+        <item name="android:background">@drawable/bordered_bg</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- The bar of the screens that are not in a pane (settings, help, team game): as the bar of a pane. -->
+    <style name="MainBar" parent="Base.ActionBar">
+        <item name="android:background">@drawable/panel_toolbar_bg</item>
+        <item name="android:titleTextStyle">@style/PanelTitle</item>
+        <item name="android:displayOptions">homeAsUp|showTitle</item>
+    </style>
+
+    <!-- A switch: green when it is on. -->
+    <style name="PillSwitch" parent="Base.CheckBox">
+        <item name="android:button">@drawable/switch_button</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <style name="ProminentButton">
+        <item name="android:background">@drawable/prominent_bg</item>
+        <item name="android:textColor">@color/prominent_text</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <!-- The main button over the whole width at the bottom of a screen. -->
+    <style name="ProminentButton.Wide">
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/prominent_wide_bg</item>
+    </style>
+
+    <!-- The small grey caption above a field or a list. -->
+    <style name="Caption">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/captionColor</item>
+    </style>
+
+    <!-- What was decoded; a tap offers to copy it. -->
+    <style name="Solution">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:textSize">@dimen/defTextSize</item>
+        <item name="android:textColor">@color/priColor</item>
+        <item name="android:background">@drawable/press_bg</item>
+    </style>
+
+    <!-- The round cross that deletes the whole line. -->
+    <style name="ClearCircle">
+        <item name="android:layout_width">@dimen/clearSize</item>
+        <item name="android:layout_height">@dimen/clearSize</item>
+        <item name="android:src">@drawable/ic_clear_circle</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:background">@drawable/press_circle_bg</item>
+        <item name="android:contentDescription">@string/tClear</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <!-- The button that processes the input field next to it. -->
+    <style name="SendButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:src">@drawable/ic_send</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:background">@drawable/press_circle_bg</item>
+        <item name="android:contentDescription">@string/tGo</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <!-- The red key that deletes one symbol after another. -->
+    <style name="DeleteKey">
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">44dp</item>
+    </style>
+
+    <style name="ThinLine">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1px</item>
+        <item name="android:background">@color/dividerColor</item>
+    </style>
+
+    <!-- The small grey caption above a field of the logbook. -->
+    <style name="ZapisnikCaption">
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <!-- The screen of the team game: the heading of a part, and an explanation under the fields. -->
+    <style name="ZapisnikTeamHeading">
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
+        <item name="android:textColor">@color/mainColor</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ZapisnikTeamNote">
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
 
 </resources>

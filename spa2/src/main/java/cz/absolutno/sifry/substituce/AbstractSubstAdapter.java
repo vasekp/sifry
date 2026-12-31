@@ -1,11 +1,11 @@
 package cz.absolutno.sifry.substituce;
 
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.TextView;
 
-import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.common.alphabet.Alphabet;
 
@@ -53,7 +53,7 @@ abstract class AbstractSubstAdapter extends BaseAdapter {
 
     public final View getView(int position, View convertView, ViewGroup parent) {
         if (convertView == null)
-            convertView = App.getInflater().inflate(R.layout.gen_list_item, parent, false);
+            convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_list_item, parent, false);
         TextView tvDesc = convertView.findViewById(R.id.desc);
         TextView tvCont = convertView.findViewById(R.id.cont);
         tvDesc.setText(getItemDesc(position));

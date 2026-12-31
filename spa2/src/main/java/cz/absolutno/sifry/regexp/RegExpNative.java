@@ -41,13 +41,17 @@ public final class RegExpNative {
 
     public native String getError();
 
-    public RegExpNative(String filename) {
+    /**
+     * @param source what to search: the path of an asset ({@code raw/en.canon}) or, when it starts with a slash, the
+     *               absolute path of a downloaded dictionary file (gzip); see {@link Dictionaries#sourceFor}
+     */
+    public RegExpNative(String source) {
         mgr = App.getContext().getAssets();
-        init(mgr, "raw/" + filename);
+        init(mgr, source);
     }
 
-    public void switchFilename(String filename) {
-        swtch("raw/" + filename);
+    public void switchSource(String source) {
+        swtch(source);
     }
 
     @Override

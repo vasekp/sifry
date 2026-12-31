@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Panes A and B (as in the iOS version) -->
+    <string name="tPaneClose">Hide this pane</string>
+    <string name="tPaneOpenBoth">Show both panes side by side</string>
+    <string name="tPaneSwitch">Switch to pane %1$s</string>
+    <string name="tPaneSwap">Swap panes</string>
+    <string name="tPaneOpenIn">Open in pane %1$s</string>
+    <string name="tPaneOpenInSwitch">Open in pane %1$s, tap to switch to it</string>
+    <string name="tPaneBackToMenu">Back to the menu</string>
+    <string name="tPaneDivider">Pane divider</string>
+
+</resources>

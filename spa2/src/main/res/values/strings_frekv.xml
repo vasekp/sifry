@@ -44,11 +44,7 @@ word lengths, and further text statistics. It can also be used to count other ki
 
 <h3>Basic usage</h3>
 
-<p>Enter the text to be analyzed into the <i>Input</i> field and tap the arrow-like <i>Enter</i>
-button (or press <i>Enter</i> on the keyboard). The lower part of the screen will display a multitude
-of numerical data collected from the text. The information displayed varies with the input text,
-e.g., the counts of digits 0 to 9 will not be displayed if there are no digits in the text
-whatsoever.</p>
+<p>Enter the text to be analyzed into the <i>Input</i> field and tap the arrow-like <i>Enter</i> button (or press <i>Enter</i> on the keyboard). The area above the input field will display a multitude of numerical data collected from the text. The information displayed varies with the input text, e.g., the counts of digits 0 to 9 will not be displayed if there are no digits in the text whatsoever.</p>
 
 <p>When altering the input text please make sure to finish by using the <i>Enter</i> button again,
 otherwise the statistical information presented to you may not be up to date.</p>

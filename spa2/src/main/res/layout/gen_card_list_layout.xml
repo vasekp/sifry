@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A list of groups on a card (the tab Reference). -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/groupedColor"
+    android:padding="16dp">
+
+    <cz.absolutno.sifry.common.widget.GroupListView
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/card_bg"
+        android:childDivider="@drawable/card_divider"
+        android:divider="@drawable/card_divider"
+        android:dividerHeight="1px"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:scrollbarStyle="outsideOverlay" />
+
+</FrameLayout>

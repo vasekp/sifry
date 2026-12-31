@@ -41,4 +41,11 @@ public final class HelpActivity extends Activity {
         ((TextView) findViewById(R.id.tvREHelp)).setText(Utils.fromHtml(getString(resID)));
     }
 
+    /** The arrow in the bar. */
+    @Override
+    public boolean onNavigateUp() {
+        onBackPressed();
+        return true;
+    }
+
 }

@@ -13,14 +13,15 @@ import android.view.View;
 
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.Utils;
+import cz.absolutno.sifry.common.vector.VectorGlyph;
+import cz.absolutno.sifry.common.vector.VectorGlyphView;
 import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
 
-public final class SemaforTView extends View implements DrawOnWhiteView {
+public final class SemaforTView extends View implements DrawOnWhiteView, VectorGlyphView {
 
     private int colB1, colB2;
     private final int colV1, colV2;
-    private int s1 = -1, s2 = -1;
-    private boolean valid = false;
+    private SemaforPose pose = new SemaforPose(0);
     private final Paint pStroke, pFill;
     private final Path[] path = new Path[4];
 
@@ -64,45 +65,21 @@ public final class SemaforTView extends View implements DrawOnWhiteView {
     }
 
     public void setIn(int x) {
-        int i;
-        s1 = -1;
-        s2 = -1;
-        for (i = 0; i < 8; i++)
-            if ((x & (1 << i)) != 0) {
-                s1 = i;
-                break;
-            }
-        for (i++; i < 8; i++)
-            if ((x & (1 << i)) != 0) {
-                s2 = i;
-                break;
-            }
-        for (i++; i < 8; i++)
-            if ((x & (1 << i)) != 0) {
-                s2 = -1; // More than two bits: invalid
-                break;
-            }
-        valid = (s1 >= 0) && (s2 >= 0);
-        if (s1 == 0 && s2 <= 4) {
-            s1 = s2;
-            s2 = 8;
-        }
-        if (s2 == 2) {
-            s2 = s1;
-            s1 = 2;
-        }
-        if (s1 == 6) {
-            s1 = s2;
-            s2 = 6;
-        }
+        pose = new SemaforPose(x);
         invalidate();
+    }
+
+    @Override
+    public VectorGlyph vector() {
+        return SemaforGlyph.vector(pose);
     }
 
     @Override
     public void onDraw(Canvas c) {
         super.onDraw(c);
 
-        if (!valid) return;
+        if (!pose.valid) return;
+        int s1 = pose.s1, s2 = pose.s2;
 
         float w = getWidth() - getPaddingLeft() - getPaddingRight();
         float h = getHeight() - getPaddingTop() - getPaddingBottom();

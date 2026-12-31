@@ -1,60 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!-- The tab "Encode" of the flags. The places of the parts: AbstractCFragment. -->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tVstup" />
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:orientation="horizontal"
+        android:id="@+id/llOutput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/etCVstup"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:imeOptions="flagNoExtractUi"
-            android:inputType="textNoSuggestions"
-            android:singleLine="false">
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tVystup" />
 
-            <requestFocus />
+        <ScrollView
+            android:id="@+id/svCVystup"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
-        </EditText>
+            <cz.absolutno.sifry.common.widget.FixedGridLayout
+                android:id="@+id/fglVCVystup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
 
-        <ImageView
-            android:id="@+id/ivGo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/ic_menu_send"
-            android:contentDescription="@string/tGo"
-            android:clickable="true" />
+        </ScrollView>
 
     </LinearLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tVystup" />
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0"
-        android:paddingLeft="5dp"
-        android:paddingRight="5dp">
+    <include layout="@layout/inc_c_input" />
 
-        <cz.absolutno.sifry.common.widget.FixedGridLayout
-            android:id="@+id/fglVCVystup"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-    </ScrollView>
-
-</LinearLayout>
+</cz.absolutno.sifry.common.widget.PlacedLayout>

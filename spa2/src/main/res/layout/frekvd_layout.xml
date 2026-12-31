@@ -1,70 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!-- The results on top, the text to analyse at the bottom. The places: InputPlacer. -->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="fill"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
     <LinearLayout
+        android:id="@+id/llOutput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
         <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:text="@string/tFDVstup" />
+            style="@style/Caption"
+            android:text="@string/tFDFrekv" />
 
-        <ToggleButton
-            android:id="@+id/tgFDAuto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:textOff="@string/tFDAutoOff"
-            android:textOn="@string/tFDAutoOn" />
+        <cz.absolutno.sifry.common.widget.GroupListView
+            android:id="@+id/elFDFrekv"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
     </LinearLayout>
+
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
 
     <LinearLayout
-        android:orientation="horizontal"
+        android:id="@+id/llInput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/etFDVstup"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="5"
-            android:layout_weight="1.0"
-            android:imeOptions="flagNoExtractUi"
-            android:inputType="textMultiLine">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <requestFocus />
+            <TextView
+                style="@style/Caption"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/tFDVstup" />
 
-        </EditText>
+            <ToggleButton
+                android:id="@+id/tgFDAuto"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:checked="true"
+                android:textOff="@string/tFDAutoOff"
+                android:textOn="@string/tFDAutoOn"
+                android:textSize="13sp" />
 
-        <ImageView
-            android:id="@+id/ivGo"
-            android:layout_width="wrap_content"
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:src="@drawable/ic_menu_send"
-            android:contentDescription="@string/tGo"
-            android:clickable="true" />
+            android:gravity="bottom"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etFDVstup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="textMultiLine"
+                android:maxLines="5" />
+
+            <ImageView
+                android:id="@+id/ivGo"
+                style="@style/SendButton" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tFDFrekv" />
-
-    <ExpandableListView
-        android:id="@+id/elFDFrekv"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0" />
-
-</LinearLayout>
+</cz.absolutno.sifry.common.widget.PlacedLayout>

@@ -1,10 +1,12 @@
 package cz.absolutno.sifry.transpozice;
 
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.View.OnLongClickListener;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
@@ -18,6 +20,7 @@ import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.Utils;
 import cz.absolutno.sifry.common.activity.AbstractDFragment;
 import cz.absolutno.sifry.common.widget.ColorChunkTextView;
+import cz.absolutno.sifry.common.widget.PlacedLayout;
 import cz.absolutno.sifry.transpozice.TransView.OnInputListener;
 
 public final class TransDFragment extends AbstractDFragment {
@@ -42,19 +45,15 @@ public final class TransDFragment extends AbstractDFragment {
 
         text = v.findViewById(R.id.etTVstup);
         text.setOnEditorActionListener(new OnEditorActionListener() {
-            @SuppressWarnings("ConstantConditions")
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
-                zpracuj();
-                getView().findViewById(R.id.flTFocus).requestFocus();
+                submit();
                 return true;
             }
         });
 
         v.findViewById(R.id.ivGo).setOnClickListener(new OnClickListener() {
-            @SuppressWarnings("ConstantConditions")
             public void onClick(View v) {
-                zpracuj();
-                getView().findViewById(R.id.flTFocus).requestFocus();
+                submit();
             }
         });
 
@@ -95,11 +94,24 @@ public final class TransDFragment extends AbstractDFragment {
         });
         v.findViewById(R.id.ivTClearSol).setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
+                String removed = vstup.backspace();
+                if (removed == null || !reseni.endsWith(removed))
+                    return;
+                reseni = reseni.substring(0, reseni.length() - removed.length());
+                tvRes.setText(reseni);
+            }
+        });
+        v.findViewById(R.id.ivTClearSol).setOnLongClickListener(new OnLongClickListener() {
+            public boolean onLongClick(View v) {
                 reseni = "";
                 tvRes.setText("");
                 vstup.clearMarks();
+                return true;
             }
         });
+
+        submitByEnter(text, InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(placer);
 
         if (savedInstanceState != null) {
             reseni = savedInstanceState.getString(App.RESENI);
@@ -108,6 +120,44 @@ public final class TransDFragment extends AbstractDFragment {
 
         return v;
     }
+
+    @Override
+    protected View getFocusField() {
+        return text;
+    }
+
+    /** Takes the keyboard away, so that the whole working area can be seen. */
+    @SuppressWarnings("ConstantConditions")
+    private void submit() {
+        hideKeyboard();
+        zpracuj();
+        getView().findViewById(R.id.flTFocus).requestFocus();
+    }
+
+    private final PlacedLayout.Placer placer = new PlacedLayout.Placer() {
+        public int place(PlacedLayout l, int w, int h) {
+            View output = l.findViewById(R.id.llOutput), options = l.findViewById(R.id.llOptions);
+            View caption = l.findViewById(R.id.tvTTab), work = l.findViewById(R.id.flTFocus), input = l.findViewById(R.id.llInput);
+            int pad = l.dp(12), gap = l.dp(6), bottom = h - l.dp(8);
+            boolean side = l.isCompact(w, h);
+            int width = side ? Math.min((w - 3 * pad) / 2, l.dp(320)) : w - 2 * pad;
+            int outputHeight = l.heightOf(output, width), optionsHeight = l.heightOf(options, width);
+            int inputHeight = l.heightOf(input, width), captionHeight = l.heightOf(caption, width);
+            int inputTop = bottom - inputHeight;
+            // On its side with the keyboard there may be room for the field only: the rest goes up under the bar.
+            int top = side ? Math.min(gap, inputTop - gap - optionsHeight - gap - outputHeight) : pad;
+            l.put(input, pad, inputTop, width, inputHeight);
+            l.put(output, pad, top, width, outputHeight);
+            int y = top + outputHeight + gap;
+            l.put(options, pad, y, width, optionsHeight);
+            int x = side ? pad + width + pad : pad, workWidth = side ? w - pad - x : width;
+            y = side ? gap : y + optionsHeight + gap;
+            l.put(caption, x, y, workWidth, captionHeight);
+            y += captionHeight + gap;
+            l.put(work, x, y, workWidth, (side ? bottom : inputTop - gap) - y);
+            return h;
+        }
+    };
 
     @SuppressWarnings("ConstantConditions")
     private void setVstup(int id) {
@@ -133,9 +183,11 @@ public final class TransDFragment extends AbstractDFragment {
                 tvRes.setText(reseni);
             }
         });
-        vstup.reloadPreferences();
-
-        if (id != selItem) zpracuj();
+        // After a turn of the screen it is the same shape: the letters already picked stay marked.
+        if (id != selItem) {
+            vstup.reloadPreferences();
+            zpracuj();
+        }
         selItem = id;
     }
 

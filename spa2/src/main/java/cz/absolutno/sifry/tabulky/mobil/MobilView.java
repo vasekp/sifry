@@ -163,6 +163,22 @@ public final class MobilView extends AidView {
         }
     };
 
+    /** A letter is being entered (its key was pressed, and another press of it still can change the letter). */
+    public boolean hasInput() {
+        return lastAidIx > 0;
+    }
+
+    /** Drops the letter that is being entered; false when there is none. */
+    public boolean cancelInput() {
+        if (!hasInput())
+            return false;
+        hnd.removeCallbacks(enterRunnable);
+        lastAidIx = -1;
+        hideAid();
+        if (!isAidActive()) invalidate();
+        return true;
+    }
+
     private int index(float xc, float yc) {
         int xi = Utils.floor((xc - w / 2 + 1.5f * sx) / sx);
         int yi = Utils.floor((yc - h / 2 + 1.5f * sy) / sy);
