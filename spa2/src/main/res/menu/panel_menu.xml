@@ -4,6 +4,15 @@
       xmlns:android="http://schemas.android.com/apk/res/android"
       tools:ignore="AppCompatResource">
 
+    <!-- Belongs to the logbook, but it stands next to the switch of the panes. -->
+    <item
+        android:id="@+id/mCtxTeam"
+        android:title="@string/tZTeamTitle"
+        android:icon="@drawable/ic_team_off"
+        android:visible="false"
+        android:showAsAction="always"
+        tools:ignore="UnusedAttribute"/>
+
     <item
         android:id="@+id/mPaneSwitch"
         android:title="@string/tPaneSwitch"

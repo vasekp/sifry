@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screen of the team game; which of the parts show depends on whether it is about a game the device is in. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <ScrollView
+        android:id="@+id/ztScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/ztContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+    <LinearLayout
+        android:id="@+id/ztIntro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamIntro" />
+        <TextView
+            style="@style/ZapisnikCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/ztPlayer"
+            android:text="@string/tZTeamPlayer" />
+        <EditText
+            android:id="@+id/ztPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:imeOptions="flagNoExtractUi|actionDone"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLength="40" />
+        <TextView
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamPlayerHint" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztLink"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/ZapisnikTeamHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamJoinQ" />
+        <TextView
+            android:id="@+id/ztLinkName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textAppearance="?android:attr/textAppearanceLarge" />
+        <TextView
+            android:id="@+id/ztLinkInfo"
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <Button
+            android:id="@+id/ztLinkJoin"
+            style="@style/ProminentButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamJoin" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztCreate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/ZapisnikTeamHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamCreateHeader" />
+        <TextView
+            style="@style/ZapisnikCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/ztName"
+            android:text="@string/tZTeamName" />
+        <EditText
+            android:id="@+id/ztName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:imeOptions="flagNoExtractUi|actionDone"
+            android:inputType="text|textCapSentences" />
+        <TextView
+            style="@style/ZapisnikCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/ztEnds"
+            android:text="@string/tZTeamEnds" />
+        <Button
+            android:id="@+id/ztEnds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            />
+        <Button
+            android:id="@+id/ztCreateDo"
+            style="@style/ProminentButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamCreate" />
+        <TextView
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamNameHint" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztJoin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/ZapisnikTeamHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamJoinHeader" />
+        <Button
+            android:id="@+id/ztScan"
+            style="@style/ProminentButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamScan" />
+        <TextView
+            style="@style/ZapisnikCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/ztLinkText"
+            android:text="@string/tZTeamLinkPlaceholder" />
+        <EditText
+            android:id="@+id/ztLinkText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:imeOptions="flagNoExtractUi"
+            android:maxLines="4"
+            android:inputType="textUri|textMultiLine|textNoSuggestions" />
+        <Button
+            android:id="@+id/ztPaste"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamPaste" />
+        <Button
+            android:id="@+id/ztJoinDo"
+            style="@style/ProminentButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamJoin" />
+        <TextView
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamJoinHint" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztJoined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/ztGame"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+
+            <ImageButton
+                android:id="@+id/ztRename"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/tZArcRenameTitle"
+                android:src="@drawable/ic_edit" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/ztState"
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <Button
+            android:id="@+id/ztSync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamSyncNow" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztPlayers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/ZapisnikTeamHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamPlayers" />
+        <LinearLayout
+            android:id="@+id/ztPlayerList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <TextView
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamPlayersHint" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztInvite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/ZapisnikTeamHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamInvite" />
+        <ImageView
+            android:id="@+id/ztQr"
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:contentDescription="@string/tZTeamInvite"
+            android:scaleType="fitCenter" />
+        <Button
+            android:id="@+id/ztShare"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamShareLink" />
+        <Button
+            android:id="@+id/ztCopy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamCopyLink" />
+        <TextView
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamInviteHint" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztManage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/ZapisnikTeamHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamTitle" />
+        <Button
+            android:id="@+id/ztChangeEnds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamChangeEnds" />
+        <Button
+            android:id="@+id/ztEnd"
+            style="@style/BorderedButton.Destructive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamEnd" />
+        <TextView
+            android:id="@+id/ztEndHint"
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ztLeaveBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/ztLeave"
+            style="@style/BorderedButton.Destructive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamLeave" />
+
+    </LinearLayout>
+
+    </LinearLayout>
+
+    </ScrollView>
+
+    <ProgressBar
+        android:id="@+id/ztBusy"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+</FrameLayout>

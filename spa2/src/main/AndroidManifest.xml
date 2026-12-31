@@ -4,7 +4,8 @@
     android:versionCode="2304"
     android:versionName="2.3.4">
 
-    <!-- For downloading the Czech dictionary (on request, once). -->
+    <!-- For downloading the Czech dictionary (on request, once) and for team games (only when the person joins one; what
+         is sent is encrypted). Nothing else leaves the device. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- The logbook fills in the position of a checkpoint on request (a button or the setting); never in the background. -->
@@ -13,7 +14,8 @@
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
-    <!-- Only when the person takes a photo for a checkpoint. -->
+    <!-- Only when the person scans the QR code of a team game or takes a photo for a checkpoint. (The photo is taken by the
+         camera app, but since this permission is declared here, the system asks for it then too.) -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
@@ -45,6 +47,40 @@
             android:label="@string/cptMain"
             android:theme="@style/MainTheme.NoTitleBar"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- The team game of the logbook. A turn of the screen does not create it again (work with the server may be running). -->
+        <activity
+            android:name="cz.absolutno.sifry.zapisnik.ZapisnikTeamActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|density"
+            android:label="@string/tZTeamTitle"
+            android:theme="@style/MainTheme"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="cz.absolutno.sifry.zapisnik.TeamScanActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|density"
+            android:label="@string/tZTeamScan"
+            android:theme="@style/MainTheme" />
+
+        <!-- The link to a team game (a QR code scanned by the camera, a link in a message). -->
+        <activity
+            android:name="cz.absolutno.sifry.zapisnik.TeamLinkActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter android:label="@string/tZTeamTitle">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="tym"
+                    android:scheme="absolutno" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name="cz.absolutno.sifry.mainscreen.LicenceActivity"

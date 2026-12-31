@@ -1,10 +1,12 @@
 package cz.absolutno.sifry.zapisnik;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -24,8 +26,9 @@ import cz.absolutno.sifry.common.widget.SwipeCallback;
 import cz.absolutno.sifry.Utils;
 
 /**
- * The list of the checkpoints: the first screen of the logbook. When games are archived, a row at the top opens the archive.
- * "Vybrat stanoviště" in the menu turns on the selection of checkpoints to archive.
+ * The list of the checkpoints: the first screen of the logbook. When games are archived, a row at the top opens the archive;
+ * below it every team game that is on has a row that opens its page ({@link ZapisnikTeamGameFragment}): its checkpoints are
+ * not in this list. "Vybrat stanoviště" in the menu turns on the selection of checkpoints to archive.
  */
 public final class ZapisnikListFragment extends ZapisnikStationsFragment {
 
@@ -98,6 +101,12 @@ public final class ZapisnikListFragment extends ZapisnikStationsFragment {
     }
 
     @Override
+    public void onTeamsChanged() {
+        if (adapter != null)
+            adapter.refreshTeams();
+    }
+
+    @Override
     public void onDestroyView() {
         adapter = null;
         swipe = null;
@@ -158,6 +167,16 @@ public final class ZapisnikListFragment extends ZapisnikStationsFragment {
             return true;
         }
         return false;
+    }
+
+    @Override
+    protected int getTeamIcon() {
+        return selecting ? 0 : R.drawable.ic_team_off;
+    }
+
+    @Override
+    protected void onTeamIcon() {
+        startActivity(ZapisnikTeamActivity.intent(requireContext(), null));
     }
 
     // ---------------------------------------------------------------- the model changed
@@ -258,18 +277,33 @@ public final class ZapisnikListFragment extends ZapisnikStationsFragment {
 
         private static final int TYPE_ARCHIVE = 0;
         private static final int TYPE_ITEM = 1;
+        private static final int TYPE_TEAM = 2;
 
         private List<Checkpoint> items = Collections.emptyList();
+        private List<ArchivedGame> teamGames = Collections.emptyList();
         private int games;
 
         void refresh() {
             items = new ArrayList<>(model.items());
             games = model.games().size();
+            // Only the checkpoints of the list are chosen: nothing else is in the way then.
+            teamGames = selecting ? Collections.<ArchivedGame>emptyList() : new ArrayList<>(model.teamGames());
             notifyDataSetChanged();
         }
 
+        /** Only the states of the team games changed. */
+        void refreshTeams() {
+            notifyItemRangeChanged(headers() - teamGames.size(), teamGames.size());
+        }
+
         private int headers() {
-            return hasArchiveRow() ? 1 : 0;
+            return (hasArchiveRow() ? 1 : 0) + teamGames.size();
+        }
+
+        /** The game of a {@link #TYPE_TEAM} row. */
+        private ArchivedGame gameAt(int position) {
+            int index = position - (hasArchiveRow() ? 1 : 0);
+            return index >= 0 && index < teamGames.size() ? teamGames.get(index) : null;
         }
 
         private boolean hasArchiveRow() {
@@ -289,7 +323,9 @@ public final class ZapisnikListFragment extends ZapisnikStationsFragment {
 
         @Override
         public int getItemViewType(int position) {
-            return position < headers() ? TYPE_ARCHIVE : TYPE_ITEM;
+            if (position >= headers())
+                return TYPE_ITEM;
+            return hasArchiveRow() && position == 0 ? TYPE_ARCHIVE : TYPE_TEAM;
         }
 
         @NonNull
@@ -301,6 +337,21 @@ public final class ZapisnikListFragment extends ZapisnikStationsFragment {
                 v.setOnClickListener(x -> open(new ZapisnikArchiveFragment()));
                 return new ArchiveHolder(v);
             }
+            if (type == TYPE_TEAM) {
+                final TeamHolder t = new TeamHolder(inflater.inflate(R.layout.zapisnik_team_row, parent, false));
+                t.itemView.setOnClickListener(x -> {
+                    ArchivedGame game = gameAt(t.getAdapterPosition());
+                    if (game != null)
+                        open(ZapisnikTeamGameFragment.create(game.id));
+                });
+                t.itemView.setOnLongClickListener(x -> {
+                    ArchivedGame game = gameAt(t.getAdapterPosition());
+                    if (game != null)
+                        startActivity(ZapisnikTeamActivity.intent(requireContext(), game.id));
+                    return game != null;
+                });
+                return t;
+            }
             return createRow(parent);
         }
 
@@ -308,6 +359,10 @@ public final class ZapisnikListFragment extends ZapisnikStationsFragment {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             if (holder instanceof ArchiveHolder) {
                 ((ArchiveHolder) holder).count.setText(ZapisnikFormat.count(requireContext(), R.plurals.tZArcGames, games));
+                return;
+            }
+            if (holder instanceof TeamHolder) {
+                ((TeamHolder) holder).bind(gameAt(position));
                 return;
             }
             Checkpoint cp = itemAt(position);
@@ -322,6 +377,32 @@ public final class ZapisnikListFragment extends ZapisnikStationsFragment {
         ArchiveHolder(View v) {
             super(v);
             count = v.findViewById(R.id.zaCount);
+        }
+    }
+
+    private static final class TeamHolder extends RecyclerView.ViewHolder {
+        private final TextView name;
+        private final TextView summary;
+        private final ImageView state;
+
+        TeamHolder(View v) {
+            super(v);
+            name = v.findViewById(R.id.ztrName);
+            summary = v.findViewById(R.id.ztrSummary);
+            state = v.findViewById(R.id.ztrState);
+        }
+
+        void bind(ArchivedGame game) {
+            Context c = itemView.getContext();
+            ZapisnikTeam team = ZapisnikTeams.shared().team(game.id);
+            name.setText(game.name.isEmpty() ? c.getString(R.string.tZTeamLoading) : game.name);
+            summary.setText(c.getString(R.string.tZTeamTitle) + " · "
+                    + ZapisnikFormat.count(c, R.plurals.tZArcStations, game.stations.size()));
+            state.setVisibility(team == null ? View.INVISIBLE : View.VISIBLE);
+            if (team != null) {
+                state.setImageResource(TeamTexts.stateIcon(team));
+                state.setContentDescription(TeamTexts.shortStatus(c, team));
+            }
         }
     }
 }

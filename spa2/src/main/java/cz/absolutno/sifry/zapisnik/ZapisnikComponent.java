@@ -1,6 +1,9 @@
 package cz.absolutno.sifry.zapisnik;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -10,10 +13,12 @@ import cz.absolutno.sifry.common.activity.ComponentFragment;
 
 /**
  * The logbook of the checkpoints. It has no tabs: it is a stack of screens (the list; over it the detail of a
- * checkpoint, or the archive and a game in it) in the child fragment manager, and Back goes down
- * the stack.
+ * checkpoint, the page of a team game, or the archive and a game in it) in the child fragment manager, and Back goes down
+ * the stack. The icon in the bar opens the team games over the list (starting and joining one) and over the page of a game.
  */
-public final class ZapisnikComponent extends ComponentFragment {
+public final class ZapisnikComponent extends ComponentFragment implements ZapisnikTeams.Listener {
+
+    private AlertDialog finishedDialog;
 
     @Override
     protected void onSetUp(Bundle state) {
@@ -25,9 +30,68 @@ public final class ZapisnikComponent extends ComponentFragment {
         }
     }
 
+    @Override
+    public void onStart() {
+        super.onStart();
+        ZapisnikTeams.shared().addListener(this);
+        onTeamsChanged();
+    }
+
+    @Override
+    public void onStop() {
+        ZapisnikTeams.shared().removeListener(this);
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (finishedDialog != null) {
+            finishedDialog.setOnDismissListener(null);
+            finishedDialog.dismiss();
+            finishedDialog = null;
+        }
+        super.onDestroyView();
+    }
+
+    /** Somebody else ended a game: the person learns it over whatever screen is open (one after another when there are more). */
+    @Override
+    public void onTeamsChanged() {
+        if (finishedDialog != null || !isAdded())
+            return;
+        ZapisnikTeams.Finished finished = ZapisnikTeams.shared().takeFinished();
+        if (finished == null)
+            return;
+        finishedDialog = ZapisnikTeamActivity.finishedDialog(requireActivity(), finished).show();
+        finishedDialog.setOnDismissListener(d -> {
+            finishedDialog = null;
+            onTeamsChanged();
+        });
+    }
+
     private ZapisnikScreen screen() {
         Fragment f = getChildFragmentManager().findFragmentById(R.id.content);
         return f instanceof ZapisnikScreen ? (ZapisnikScreen) f : null;
+    }
+
+    @Override
+    protected void onPrepareMenu(Menu menu) {
+        MenuItem item = menu.findItem(R.id.mCtxTeam);
+        ZapisnikScreen screen = screen();
+        int icon = screen == null ? 0 : screen.getTeamIcon();
+        if (item == null || icon == 0)
+            return;
+        item.setVisible(true);
+        item.setIcon(icon);
+    }
+
+    @Override
+    protected boolean onOwnMenuItem(int id) {
+        if (id != R.id.mCtxTeam)
+            return false;
+        ZapisnikScreen screen = screen();
+        if (screen != null)
+            screen.onTeamIcon();
+        return true;
     }
 
     @Override

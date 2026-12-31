@@ -1,6 +1,7 @@
 package cz.absolutno.sifry;
 
 import android.annotation.TargetApi;
+import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
@@ -11,12 +12,17 @@ import androidx.annotation.NonNull;
 import androidx.preference.PreferenceManager;
 
 import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
 import android.os.LocaleList;
+import android.os.Looper;
 import android.util.Log;
 
 import java.util.Locale;
 
 import cz.absolutno.sifry.mainscreen.SplashActivity;
+import cz.absolutno.sifry.zapisnik.ZapisnikTeamActivity;
+import cz.absolutno.sifry.zapisnik.ZapisnikTeams;
 
 public final class App extends Application {
 
@@ -53,6 +59,60 @@ public final class App extends Application {
         setTheme(R.style.MainTheme);
         scale = getResources().getDisplayMetrics().density;
         updateLocale();
+        registerActivityLifecycleCallbacks(new Foreground());
+    }
+
+    /**
+     * Whether the app is on the screen: team games are synchronized only then. Between two screens (or when one is
+     * created again) there is a moment without any, so leaving counts only after a while.
+     */
+    private static final class Foreground implements ActivityLifecycleCallbacks {
+
+        private static final long LEFT_AFTER_MS = 1000;
+
+        private final Handler handler = new Handler(Looper.getMainLooper());
+        private int started;
+        private final Runnable left = new Runnable() {
+            @Override
+            public void run() {
+                ZapisnikTeams.onAppVisible(false);
+            }
+        };
+
+        @Override
+        public void onActivityStarted(@NonNull Activity activity) {
+            handler.removeCallbacks(left);
+            if (started++ == 0)
+                ZapisnikTeams.onAppVisible(true);
+        }
+
+        @Override
+        public void onActivityStopped(@NonNull Activity activity) {
+            if (--started == 0)
+                handler.postDelayed(left, LEFT_AFTER_MS);
+        }
+
+        @Override
+        public void onActivityResumed(@NonNull Activity activity) {
+            if (!(activity instanceof SplashActivity))
+                ZapisnikTeamActivity.openWaitingLink(activity);
+        }
+
+        @Override
+        public void onActivityCreated(@NonNull Activity activity, Bundle state) {
+        }
+
+        @Override
+        public void onActivityPaused(@NonNull Activity activity) {
+        }
+
+        @Override
+        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle out) {
+        }
+
+        @Override
+        public void onActivityDestroyed(@NonNull Activity activity) {
+        }
     }
 
     @Override

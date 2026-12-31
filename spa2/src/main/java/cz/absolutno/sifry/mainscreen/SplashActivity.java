@@ -8,6 +8,7 @@ import android.os.Bundle;
 
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.regexp.Dictionaries;
+import cz.absolutno.sifry.zapisnik.ZapisnikTeams;
 
 /** The first screen of the app: it opens {@link MainActivity} and stays below it; the result of the app closes it. */
 public final class SplashActivity extends Activity {
@@ -21,14 +22,18 @@ public final class SplashActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         App.updateLocale();
-        // Debug builds only: "am start ... --es SifryDictionaryURL <url>" downloads the Czech dictionary from there.
+        // Debug builds only: "am start ... --es SifryDictionaryURL <url>" downloads the Czech dictionary from there and
+        // "--es SifryTeamServer <url>" uses that relay for the team games.
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             String url = getIntent().getStringExtra("SifryDictionaryURL");
             if (url != null)
                 Dictionaries.setDebugSourceUrl(url);
+            String relay = getIntent().getStringExtra("SifryTeamServer");
+            if (relay != null)
+                ZapisnikTeams.setDebugServer(relay);
         }
 
-        // The app is open already and something started it once more ("Open" of an installer): what is
+        // The app is open already and something started it once more (a link to a team game, "Open" of an installer): what is
         // below stays as it is, without another window.
         if (savedInstanceState == null && !isTaskRoot() && Intent.ACTION_MAIN.equals(getIntent().getAction())) {
             finish();

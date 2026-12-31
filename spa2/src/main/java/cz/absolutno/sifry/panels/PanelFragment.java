@@ -235,6 +235,7 @@ public final class PanelFragment extends Fragment implements ComponentFragment.H
             setVisible(menu, R.id.mCtxExtra1, false);
             setVisible(menu, R.id.mCtxExtra2, false);
             setVisible(menu, R.id.mCtxExtra3, false);
+            setVisible(menu, R.id.mCtxTeam, false);
         }
 
         setVisible(menu, R.id.mPaneSwitch, !split);

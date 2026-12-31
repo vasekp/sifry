@@ -217,6 +217,7 @@ component directly.</p>
         <item>%1$s v%2$s</item>
         <item>svg-android v1.1</item>
         <item>PCRE library v8.31</item>
+        <item>ZXing core v3.3.3</item>
         <item>%s</item>
     </string-array>
 
@@ -224,6 +225,7 @@ component directly.</p>
         <item>@raw/lic_sifry</item>
         <item>@raw/lic_svg</item>
         <item>@raw/lic_pcre</item>
+        <item>@raw/lic_zxing</item>
         <item>@raw/lic_dict</item>
     </array>
 	

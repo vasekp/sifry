@@ -42,6 +42,8 @@ dependencies {
     implementation 'androidx.preference:preference:1.2.1'
     // Back handling through OnBackPressedDispatcher must reach the system's predictive back (API 36 targets).
     implementation 'androidx.activity:activity:1.10.1'
+    // Reading QR codes (team games). The newer versions of ZXing need Android 7 or a desugared Java library.
+    implementation 'com.google.zxing:core:3.3.3'
 
     testImplementation 'junit:junit:4.13.2'
 }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The question what to do with the checkpoints that are in the list when a team game begins or is joined. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/ztOwnQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            style="@style/ZapisnikTeamNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tZTeamOwnMsg" />
+
+        <Button
+            android:id="@+id/ztOwnKeep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamOwnKeep" />
+
+        <Button
+            android:id="@+id/ztOwnShare"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="@dimen/butSize"
+            android:text="@string/tZTeamOwnShare" />
+
+    </LinearLayout>
+
+</ScrollView>

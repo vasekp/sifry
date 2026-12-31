@@ -1,7 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Team games of the logbook; the same texts as in the iOS version. -->
 <resources>
 
-    <!-- The camera (photos of the checkpoints) -->
+    <string name="tZTeamBadLink">This is not a team game link.</string>
+    <string name="tZTeamChangeEnds">Change end time</string>
+    <string name="tZTeamClosing">The game is ending, waiting for the server.</string>
+    <string name="tZTeamConnecting">Connecting…</string>
+    <string name="tZTeamCopied">Link copied</string>
+    <string name="tZTeamCopyLink">Copy link</string>
+    <string name="tZTeamCreate">Start team game</string>
+    <string name="tZTeamCreateHeader">Start a new game</string>
+    <string name="tZTeamEnd">End the game for everyone</string>
+    <string name="tZTeamEndDo">End game</string>
+    <string name="tZTeamEndHint">The game ends for the whole team and everyone\'s checkpoints move to the archive as the game “%1$s”. Anyone in the team can end it.</string>
+    <string name="tZTeamEndMsg">The game ends for the whole team and everyone\'s checkpoints move to the archive. It cannot be started again. For anyone who is offline now, it ends once they are back online.</string>
+    <string name="tZTeamEndQ">End the game for everyone?</string>
+    <string name="tZTeamEnded">The planned end has passed. The game keeps running until someone ends it; otherwise it ends by itself in 3 days.</string>
+    <string name="tZTeamEnds">Game ends</string>
+    <string name="tZTeamErrEnds">The end of the game must be in the future.</string>
+    <string name="tZTeamErrGone">The game is not on the server (it has ended, or the link is not valid).</string>
+    <string name="tZTeamErrNetwork">The server is not responding. Check your internet connection.</string>
+    <string name="tZTeamErrQuota">The server is full.</string>
+    <string name="tZTeamErrRate">Too many games were started from this network, try again later.</string>
+    <string name="tZTeamErrServer">The server reported an error (%1$s).</string>
+    <string name="tZTeamFinishedMsg">You will find its checkpoints in the archive.</string>
+    <string name="tZTeamFinishedTitle">The team game “%1$s” has ended</string>
+    <string name="tZTeamGameEmpty">There are no checkpoints yet. Whatever anyone in the team adds here, everyone sees.</string>
+    <string name="tZTeamGone">The game has ended on the server. Checkpoints stay on this device.</string>
+    <string name="tZTeamIntro">A team game has its own checkpoints, separate from the rest of yours. The whole team sees them, including photos and files, and changes are merged as you go. Anyone who scans the QR code or opens the link is in the team. The content is encrypted; the server cannot read it. Your other checkpoints and the archive stay private.</string>
+    <string name="tZTeamInvite">Invite to the team</string>
+    <string name="tZTeamInviteHint">Anyone who scans the QR code or opens the link is in the team and sees all checkpoints of the game. Share it with team members only.</string>
+    <string name="tZTeamJoin">Join</string>
+    <string name="tZTeamJoinHeader">Join a game</string>
+    <string name="tZTeamJoinHint">Scan the QR code a team member shows you, or paste the link they sent you.</string>
+    <string name="tZTeamScan">Scan QR code</string>
+    <string name="tZTeamScanHint">Point the camera at the QR code on a team member\'s screen.</string>
     <string name="tScanDenied">The app is not allowed to use the camera.</string>
+    <string name="tScanUnavailable">The camera cannot be used right now.</string>
+    <string name="tZTeamJoinQ">Join the team game?</string>
+    <string name="tZTeamLeave">Leave the game (just me)</string>
+    <string name="tZTeamLeaveMsg">The game goes on for the others. Its checkpoints, photos and files move to your archive and stop syncing with the team.</string>
+    <string name="tZTeamLeaveQ">Leave the team game?</string>
+    <string name="tZTeamLinkPlaceholder">Game link</string>
+    <string name="tZTeamLoading">Loading…</string>
+    <string name="tZTeamName">Game name</string>
+    <string name="tZTeamNameHint">Everyone in the team sees the name, and the game keeps it in the archive once it ends. If you leave it empty, the date is used.</string>
+    <string name="tZTeamOffline">Offline, will try again.</string>
+    <string name="tZTeamOtherServer">The link points to a different server than the one this app uses.</string>
+    <string name="tZTeamOwnKeep">Keep in the logbook</string>
+    <string name="tZTeamOwnMsg">Checkpoints you keep stay visible only to you. Checkpoints you add move to the game and the whole team sees them.</string>
+    <string name="tZTeamOwnQ">You already have checkpoints in the logbook (%1$s). What should happen to them?</string>
+    <string name="tZTeamOwnShare">Add to team game</string>
+    <string name="tZTeamPaste">Paste</string>
+    <string name="tZTeamPlayer">Your name</string>
+    <string name="tZTeamPlayerChange">Change name</string>
+    <string name="tZTeamPlayerHint">Only the others in the team see it. You can leave it empty.</string>
+    <string name="tZTeamPlayerMe">this device</string>
+    <string name="tZTeamPlayerNow">a moment ago</string>
+    <string name="tZTeamPlayerSeen">last seen %1$s</string>
+    <string name="tZTeamPlayers">In the team</string>
+    <string name="tZTeamPlayersHint">Anyone with an older version of the app is missing from the list.</string>
+    <string name="tZTeamQuota">The server is full, some changes were not uploaded.</string>
+    <string name="tZTeamShareLink">Send link</string>
+    <string name="tZTeamSyncNow">Sync now</string>
+    <string name="tZTeamSynced">Synced %1$s</string>
+    <string name="tZTeamTitle">Team game</string>
+    <string name="tZTeamTooLarge">Files too large for a team game (not shared): %1$s</string>
+    <string name="tZTeamUnauthorized">The server did not accept the link.</string>
+    <string name="tZTeamWaiting">Waiting to upload: %1$s</string>
 
 </resources>

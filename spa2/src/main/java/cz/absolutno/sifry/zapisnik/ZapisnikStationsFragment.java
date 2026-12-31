@@ -23,7 +23,7 @@ import cz.absolutno.sifry.common.widget.SwipeCallback;
  * What the list of the logbook and the page of a team game have in common: the rows of the checkpoints of a game that is on.
  * A tap opens the detail; a swipe to the right writes the departure, a swipe to the left deletes (the same by a long press).
  */
-abstract class ZapisnikStationsFragment extends ZapisnikScreen implements SwipeCallback.Actions {
+abstract class ZapisnikStationsFragment extends ZapisnikScreen implements SwipeCallback.Actions, ZapisnikTeams.Listener {
 
     static final String PREF_AUTO = "pref_zap_auto";
     static final String PREF_GPS = "pref_zap_gps";
@@ -66,6 +66,20 @@ abstract class ZapisnikStationsFragment extends ZapisnikScreen implements SwipeC
             else if (choice == CMD_DELETE)
                 confirmDelete(cp);
         });
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        ZapisnikTeams.shared().addListener(this);
+        if (getView() != null)
+            onTeamsChanged();
+    }
+
+    @Override
+    public void onStop() {
+        ZapisnikTeams.shared().removeListener(this);
+        super.onStop();
     }
 
     final SwipeCallback setUpList(RecyclerView list, RecyclerView.Adapter<?> adapter) {

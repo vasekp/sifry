@@ -7,7 +7,7 @@ import androidx.fragment.app.Fragment;
 import cz.absolutno.sifry.common.activity.AbstractDFragment;
 
 /**
- * A screen of the logbook (the list, the detail of a checkpoint, the archive...). The screens are fragments of the
+ * A screen of the logbook (the list, a team game, the detail of a checkpoint, the archive...). The screens are fragments of the
  * {@link ZapisnikComponent}, which keeps the back stack; each of them follows the {@link ZapisnikModel} (it is told
  * about every change while it is on the screen) and edits only through it.
  */
@@ -19,6 +19,8 @@ abstract class ZapisnikScreen extends AbstractDFragment implements ZapisnikModel
     public void onCreate(Bundle state) {
         super.onCreate(state);
         model = ZapisnikModel.shared();
+        // Before anything shows: a team game that cannot go on moves to the archive when they are loaded.
+        ZapisnikTeams.shared();
     }
 
     @Override
@@ -41,6 +43,15 @@ abstract class ZapisnikScreen extends AbstractDFragment implements ZapisnikModel
     /** The Back button was pressed: true when the screen dealt with it (it left the selection) and the component should not go back. */
     protected boolean onBack() {
         return false;
+    }
+
+    /** The icon of the team games in the bar over this screen; 0 when there is none. */
+    protected int getTeamIcon() {
+        return 0;
+    }
+
+    /** The icon of the team games was tapped. */
+    protected void onTeamIcon() {
     }
 
     protected final ZapisnikComponent component() {

@@ -1,7 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Team games of the logbook; the same texts as in the iOS version. -->
 <resources>
 
-    <!-- The camera (photos of the checkpoints) -->
+    <string name="tZTeamBadLink">Tohle není odkaz na týmovou hru.</string>
+    <string name="tZTeamChangeEnds">Změnit konec hry</string>
+    <string name="tZTeamClosing">Hra se ukončuje, čeká se na spojení se serverem.</string>
+    <string name="tZTeamConnecting">Připojuji se…</string>
+    <string name="tZTeamCopied">Odkaz zkopírován</string>
+    <string name="tZTeamCopyLink">Zkopírovat odkaz</string>
+    <string name="tZTeamCreate">Založit týmovou hru</string>
+    <string name="tZTeamCreateHeader">Založit novou hru</string>
+    <string name="tZTeamEnd">Ukončit hru pro všechny</string>
+    <string name="tZTeamEndDo">Ukončit hru</string>
+    <string name="tZTeamEndHint">Hra skončí celému týmu a všem se stanoviště přesunou do archivu jako hra „%1$s“. Ukončit ji může kdokoli v týmu.</string>
+    <string name="tZTeamEndMsg">Hra skončí celému týmu a všem se stanoviště přesunou do archivu. Znovu ji spustit nepůjde. Kdo je právě bez signálu, tomu skončí, až se připojí.</string>
+    <string name="tZTeamEndQ">Ukončit hru pro všechny?</string>
+    <string name="tZTeamEnded">Plánovaný konec už minul. Hra běží dál, dokud ji někdo neukončí; jinak se za 3 dny ukončí sama.</string>
+    <string name="tZTeamEnds">Konec hry</string>
+    <string name="tZTeamErrEnds">Konec hry musí být v budoucnosti.</string>
+    <string name="tZTeamErrGone">Hra na serveru není (skončila, nebo odkaz neplatí).</string>
+    <string name="tZTeamErrNetwork">Server neodpovídá. Zkontrolujte připojení k internetu.</string>
+    <string name="tZTeamErrQuota">Server je plný.</string>
+    <string name="tZTeamErrRate">Z této sítě vzniklo příliš mnoho her, zkuste to později.</string>
+    <string name="tZTeamErrServer">Server ohlásil chybu (%1$s).</string>
+    <string name="tZTeamFinishedMsg">Stanoviště hry najdete v archivu.</string>
+    <string name="tZTeamFinishedTitle">Týmová hra „%1$s“ skončila</string>
+    <string name="tZTeamGameEmpty">Zatím tu není žádné stanoviště. Co sem kdokoli z týmu přidá, uvidí všichni.</string>
+    <string name="tZTeamGone">Hra na serveru skončila. Stanoviště zůstávají v tomto zařízení.</string>
+    <string name="tZTeamIntro">Týmová hra má vlastní stanoviště, oddělená od vašich ostatních. I s fotkami a soubory je vidí celý tým a změny se průběžně slučují. Kdo naskenuje QR kód nebo otevře odkaz, je v týmu. Obsah je šifrovaný, server ho nepřečte. Ostatní stanoviště a archiv zůstávají jen vaše.</string>
+    <string name="tZTeamInvite">Pozvat do týmu</string>
+    <string name="tZTeamInviteHint">Kdo naskenuje QR kód nebo otevře odkaz, je v týmu a uvidí všechna stanoviště hry. Posílejte ho jen členům týmu.</string>
+    <string name="tZTeamJoin">Připojit se</string>
+    <string name="tZTeamJoinHeader">Připojit se ke hře</string>
+    <string name="tZTeamJoinHint">Naskenujte QR kód, který vám ukáže někdo z týmu, nebo sem vložte odkaz, který vám poslal.</string>
+    <string name="tZTeamScan">Naskenovat QR kód</string>
+    <string name="tZTeamScanHint">Namiřte fotoaparát na QR kód na obrazovce někoho z týmu.</string>
     <string name="tScanDenied">Aplikace nemá povolený přístup k fotoaparátu.</string>
+    <string name="tScanUnavailable">Fotoaparát teď nejde použít.</string>
+    <string name="tZTeamJoinQ">Připojit se k týmové hře?</string>
+    <string name="tZTeamLeave">Opustit hru (jen já)</string>
+    <string name="tZTeamLeaveMsg">Ostatním hra běží dál. Vám se její stanoviště s fotkami a soubory přesunou do archivu a přestanou se synchronizovat s týmem.</string>
+    <string name="tZTeamLeaveQ">Opustit týmovou hru?</string>
+    <string name="tZTeamLinkPlaceholder">Odkaz na hru</string>
+    <string name="tZTeamLoading">Načítá se…</string>
+    <string name="tZTeamName">Název hry</string>
+    <string name="tZTeamNameHint">Název uvidí všichni v týmu a po konci ho hra bude mít i v archivu. Když ho nevyplníte, použije se datum.</string>
+    <string name="tZTeamOffline">Bez připojení, zkusím to znovu.</string>
+    <string name="tZTeamOtherServer">Odkaz vede na jiný server, než se kterým tato aplikace pracuje.</string>
+    <string name="tZTeamOwnKeep">Ponechat v Zápisníku</string>
+    <string name="tZTeamOwnMsg">Ponechaná stanoviště uvidíte dál jen vy. Přidaná se přesunou do hry a uvidí je celý tým.</string>
+    <string name="tZTeamOwnQ">V Zápisníku už máte stanoviště (%1$s). Co s nimi?</string>
+    <string name="tZTeamOwnShare">Přidat do týmové hry</string>
+    <string name="tZTeamPaste">Vložit ze schránky</string>
+    <string name="tZTeamPlayer">Vaše jméno</string>
+    <string name="tZTeamPlayerChange">Změnit jméno</string>
+    <string name="tZTeamPlayerHint">Uvidí ho jen ostatní v týmu. Vyplnit ho nemusíte.</string>
+    <string name="tZTeamPlayerMe">toto zařízení</string>
+    <string name="tZTeamPlayerNow">před chvílí</string>
+    <string name="tZTeamPlayerSeen">naposledy %1$s</string>
+    <string name="tZTeamPlayers">V týmu</string>
+    <string name="tZTeamPlayersHint">Kdo má starší verzi aplikace, v seznamu chybí.</string>
+    <string name="tZTeamQuota">Server je plný, některé změny se neodeslaly.</string>
+    <string name="tZTeamShareLink">Poslat odkaz</string>
+    <string name="tZTeamSyncNow">Synchronizovat teď</string>
+    <string name="tZTeamSynced">Synchronizováno %1$s</string>
+    <string name="tZTeamTitle">Týmová hra</string>
+    <string name="tZTeamTooLarge">Soubory příliš velké pro týmovou hru (neposílají se): %1$s</string>
+    <string name="tZTeamUnauthorized">Server odkaz nepřijal.</string>
+    <string name="tZTeamWaiting">Čeká na odeslání: %1$s</string>
 
 </resources>

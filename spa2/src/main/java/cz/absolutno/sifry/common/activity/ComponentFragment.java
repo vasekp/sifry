@@ -232,6 +232,7 @@ public abstract class ComponentFragment extends Fragment implements FragmentMana
             if (show)
                 item.setTitle(extras[i]);
         }
+        setVisible(menu, R.id.mCtxTeam, false);
         onPrepareMenu(menu);
     }
 
