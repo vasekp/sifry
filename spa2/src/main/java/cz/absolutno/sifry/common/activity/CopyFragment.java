@@ -8,6 +8,7 @@ import android.widget.TextView;
 
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
+import cz.absolutno.sifry.zapisnik.SaveToStationFragment;
 
 /** A text that was tapped. */
 @SuppressWarnings("deprecation")
@@ -31,6 +32,11 @@ public final class CopyFragment extends SolutionFragment {
     @Override
     protected Intent share(Context context) {
         return new Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, text()).setType("text/plain");
+    }
+
+    @Override
+    protected void save() {
+        SaveToStationFragment.show(getChildFragmentManager(), text(), null);
     }
 
 }

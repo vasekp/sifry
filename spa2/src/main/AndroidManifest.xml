@@ -7,6 +7,17 @@
     <!-- For downloading the Czech dictionary (on request, once). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- The logbook fills in the position of a checkpoint on request (a button or the setting); never in the background. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <!-- Only when the person takes a photo for a checkpoint. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
     <application
         android:name="cz.absolutno.sifry.App"
         android:allowBackup="true"

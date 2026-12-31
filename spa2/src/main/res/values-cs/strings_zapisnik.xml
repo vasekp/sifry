@@ -1,26 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="cptZapisnik">Zápisník stanovišť</string>
+    <string name="cptZapisnik">Zápisník</string>
     <string name="tZNew">Nové stanoviště…</string>
     <string name="tZPozn">…</string>
     <string name="tZClearQ">Smazat všechny záznamy?</string>
+    <string name="tZNoName">(bez názvu)</string>
 
     <string name="tZOdchod">Odchod</string>
-    <string name="tZZmena">Upravit</string>
     <string name="tZSmaz">Smazat</string>
+    <string name="tZDelQ">Smazat stanoviště?</string>
+    <string name="tZDelFilesOne">Smažou se i jeho soubory</string>
+    <string name="tZDelFilesAll">Smažou se i všechny soubory</string>
 
-    <string name="cptZDAdd">Přidat záznam</string>
-    <string name="cptZDModify">Upravit záznam</string>
     <string name="tZDNazev">Název stanoviště:</string>
     <string name="tZDHeslo">Kód stanoviště:</string>
     <string name="tZDRes">Řešení:</string>
     <string name="tZDUpres">Upřesnítko:</string>
     <string name="tZDPozn">Poznámka:</string>
     <string name="patZDDefault">Stanoviště %d</string>
-    <string name="tZDZobr">Zobrazit</string>
     <string name="tZDPrichod">Čas příchodu:</string>
     <string name="tZDOdchod">Čas opuštění:</string>
+    <string name="tZDGps">Poloha GPS:</string>
+    <string name="tZTimeOff">vypnuto</string>
+
+    <!-- Poloha -->
+    <string name="tZGpsLocate">Doplnit aktuální polohu</string>
+    <string name="tZGpsLocating">Zjišťuji polohu…</string>
+    <string name="tZGpsMap">Zobrazit na mapě</string>
+    <string name="tZGpsOverwrite">Přepsat aktuální polohou</string>
+    <string name="tZGpsDenied">Aplikace nemá povolený přístup k poloze.</string>
+    <string name="tZGpsFailed">Polohu se nepodařilo zjistit. Zkuste to znovu, nejlépe pod širým nebem.</string>
+    <string name="tZGpsUnreadable">Souřadnicím nerozumím. Zapište je například jako 50.08804N, 14.42076E.</string>
+    <string name="tZGpsSettings">Otevřít nastavení aplikace</string>
+    <string name="tZGpsHint">50.08804N, 14.42076E</string>
+    <string name="tZMapFailed">Mapu se nepodařilo otevřít.</string>
+
+    <!-- Soubory -->
+    <string name="tZFiles">Soubory</string>
+    <string name="tZFilesN">Soubory (%d)</string>
+    <string name="tZFileAdd">Přidat soubory</string>
+    <string name="tZFileNone">Zatím žádné soubory. Pořiďte fotku, vyberte ji z galerie nebo přidejte PDF, zvuk, video či jiný soubor.</string>
+    <string name="tZFileAddFailed">Některé soubory se nepodařilo uložit.</string>
+    <string name="tZFileDeleteQ">Smazat tento soubor?</string>
+    <string name="tZFileSaving">Ukládám soubory…</string>
+    <string name="tZFileMore">Akce souboru</string>
+    <string name="tZFileOpen">Otevřít</string>
+    <string name="tZFileShare">Sdílet</string>
+    <string name="tZFileOpenFailed">Pro tento soubor v zařízení není žádná aplikace.</string>
+    <string name="tZFileDefaultName">soubor</string>
+    <string name="tZPhotoCamera">Fotoaparát</string>
+    <string name="tZPhotoLibrary">Vybrat z galerie</string>
+    <string name="tZFilePick">Vybrat soubory</string>
+    <string name="tZCameraFailed">Fotoaparát se nepodařilo spustit.</string>
+
+    <!-- Archiv -->
+    <string name="tZArcFolder">Archiv</string>
+    <string name="tZArcAction">Archivovat…</string>
+    <string name="tZArcArchiveN">Archivovat (%d)</string>
+    <string name="tZArcDo">Archivovat</string>
+    <string name="tZArcDone">Archivováno do hry „%s“</string>
+    <string name="tZArcEmpty">Archiv je prázdný.</string>
+    <string name="tZArcGameEmpty">Hra nemá žádná stanoviště.</string>
+    <string name="tZArcExistsNote">Hra s tímto názvem už v archivu je, stanoviště se do ní přidají.</string>
+    <string name="tZArcNameTaken">Hra s tímto názvem už existuje.</string>
+    <string name="tZArcNameCaption">Název hry</string>
+    <string name="tZArcPickExisting">Hry v archivu</string>
+    <string name="tZArcRename">Přejmenovat</string>
+    <string name="tZArcRenameTitle">Přejmenovat hru</string>
+    <string name="tZArcRestore">Obnovit do zápisníku</string>
+    <string name="tZArcRestoreAll">Obnovit celou hru do zápisníku</string>
+    <string name="tZArcRestored">Obnoveno do zápisníku</string>
+    <string name="tZArcDelGame">Smazat hru</string>
+    <string name="tZArcDelGameQ">Smazat hru a všechna její stanoviště?</string>
+    <string name="tZArcSelect">Vybrat stanoviště</string>
+    <string name="tZArcSelectAll">Vybrat vše</string>
+    <string name="tZArcSelectNone">Zrušit výběr</string>
+    <string name="tZArcSelectEnd">Ukončit výběr</string>
+    <string name="tZArcSheetTitle">Archivovat stanoviště</string>
+
+    <plurals name="tZArcStations">
+        <item quantity="one">%d stanoviště</item>
+        <item quantity="few">%d stanoviště</item>
+        <item quantity="many">%d stanoviště</item>
+        <item quantity="other">%d stanovišť</item>
+    </plurals>
+    <plurals name="tZArcGames">
+        <item quantity="one">%d hra</item>
+        <item quantity="few">%d hry</item>
+        <item quantity="many">%d hry</item>
+        <item quantity="other">%d her</item>
+    </plurals>
+    <plurals name="tZArcFiles">
+        <item quantity="one">%d soubor</item>
+        <item quantity="few">%d soubory</item>
+        <item quantity="many">%d souboru</item>
+        <item quantity="other">%d souborů</item>
+    </plurals>
 
 
 <string name="tHelpZapisnik"><![CDATA[
@@ -33,32 +109,101 @@ jsou interně uchovávány i po opuštění aplikace.</p>
 
 <h3>Základní ovládání</h3>
 
-<p>Při příchodu na stanoviště klikněte na položku <i>Nové stanoviště</i>. Zobrazený dialog ukáže
-relevantní položky s předvyplněným časem příchodu a podle nastavení doplní nebo nedoplní i automatické
-označení stanoviště číslem.  Všechny automaticky doplněné hodnoty je samozřejmě možno měnit.</p>
+<p>Při příchodu na stanoviště klepněte na tlačítko <i>Nové stanoviště</i> dole na obrazovce.
+Stanoviště se založí hned a zobrazí se jeho detail, který ukáže všechna pole najednou
+s předvyplněným časem příchodu a podle nastavení doplní nebo nedoplní i automatické označení
+stanoviště číslem. Všechny automaticky doplněné hodnoty je samozřejmě možno měnit: pole se
+upravují přímo v detailu a každá změna se hned uloží, nic se nepotvrzuje. Čas příchodu i odchodu
+je na jednom řádku: klepnutím na čas se otevře výběr data a času a přepínač vpravo čas vypne
+(záznam pak zůstane bez něj) nebo znovu zapne s aktuálním časem.</p>
 
-<p>Po opuštění stanoviště klikněte na jeho nedokončený záznam v seznamu. Otevře se dialog odkrývající
-nyní předvyplněný čas odchodu a nabízející možnost zapsat si řešení a případné další poznámky.</p>
+<p>Po opuštění stanoviště přejeďte prstem po jeho záznamu v seznamu doprava: do záznamu se hned
+zapíše aktuální čas odchodu a nic se neotevírá. Řešení a další poznámky zapíšete v detailu
+stanoviště: otevřete ho klepnutím na záznam a pole vyplníte přímo tam. Čas odchodu je zpočátku
+vypnutý, takže řešení lze do záznamu psát i dřív, než stanoviště opustíte; až odejdete, zapněte
+přepínač u času odchodu a vyplní se aktuální čas.</p>
 
-<p>Jestliže kliknete na některé z již plně vyplněných stanovišť, zobrazený dialog nabídne možnost
-změny libovolných údajů souvisejících s příchodem i odchodem. Stejně tak je možno si nechat zobrazit
-plnou verzi dialogu hned při příchodu.</p>
+<p>Klepnutím na kterékoli stanoviště se otevře jeho detail se všemi údaji a soubory. Změnit v něm
+lze cokoli, co souvisí s příchodem i odchodem; změny se ukládají průběžně. Tlačítko s košem
+v liště nahoře stanoviště smaže (aplikace se předtím zeptá). Z detailu se vrátíte tlačítkem
+<i>Zpět</i> nebo šipkou v liště.</p>
+
+<p>U každého stanoviště si lze zapsat jeho polohu. Do pole <i>GPS</i> souřadnice napište nebo
+vložte (desetinné stupně, stupně a desetinné minuty i stupně, minuty a vteřiny, s písmeny N, S,
+E, W nebo bez nich) anebo klepněte na tlačítko vedle pole: je-li pole prázdné, doplní se aktuální
+poloha zařízení ve tvaru <i>50.08804N, 14.42076E</i>; je-li vyplněné, otevře se mapa s označeným
+místem. Dlouhé stisknutí tlačítka u vyplněného pole nabídne přepsání aktuální polohou. Při prvním
+použití se aplikace zeptá na povolení přístupu k poloze.</p>
+
+<p>K detailu stanoviště patří i soubory pod ostatními údaji: fotky i jiné soubory, třeba zadání
+v PDF, zvuková nahrávka nebo video. Velké tlačítko <i>Přidat soubory</i> dole nabídne
+<i>Fotoaparát</i> (pořídí jednu fotku; další pořídíte stejným způsobem znovu), <i>Vybrat
+z galerie</i> (fotky z galerie, lze označit víc najednou) a <i>Vybrat soubory</i> (lze označit
+víc souborů najednou, jakéhokoli druhu). Soubory se ukládají jen uvnitř aplikace (fotky
+v původním rozlišení) a do galerie v zařízení se nedostanou; původní soubor, který jste vybrali,
+zůstane tam, kde byl. V detailu je najdete v části <i>Soubory</i>. Klepnutím na soubor se otevře
+v jiné aplikaci, tlačítko ⋮ u souboru (nebo dlouhé stisknutí řádku) nabídne <i>Otevřít</i>,
+<i>Sdílet</i> a <i>Smazat</i> (aplikace se předtím zeptá). Počet souborů u stanoviště ukazuje
+v seznamu sponka s číslem a soubory zůstávají u svých stanovišť i v archivu. Smazáním stanoviště,
+hry z archivu nebo příkazem <i>Smazat vše</i> se smažou i soubory; u stanoviště, které má soubory,
+se aplikace před smazáním zeptá.</p>
+
+<p>Hotovou hru odložíte do archivu, aby seznam zůstal volný pro další hru. Příkaz
+<i>Archivovat…</i> v nabídce vpravo nahoře přesune všechna stanoviště; příkaz <i>Vybrat
+stanoviště</i> umožní zaškrtnout jen některá a přesunout je tlačítkem <i>Archivovat</i> dole.
+Aplikace se zeptá na název hry: nevyplníte-li ho, použije se datum prvního příchodu, a zadáte-li
+název hry, která už v archivu je, stanoviště se do ní přidají. Soubory zůstávají u svých
+stanovišť. Jakmile je v archivu něco uloženo, objeví se nahoře v seznamu řádek <i>Archiv</i>
+se seznamem her: klepnutím na hru otevřete její stanoviště (upravují se úplně stejně jako
+v zápisníku, včetně souborů), přejetím prstu doprava se hra vrátí do zápisníku, přejetím doleva
+se smaže (i se soubory; aplikace se předtím zeptá) a dlouhé stisknutí nabídne i
+<i>Přejmenovat</i>. Totéž nabízí nabídka vpravo nahoře uvnitř hry a stanoviště se dají vracet nebo
+mazat i po jednom. Příkaz <i>Smazat vše</i> v zápisníku se archivu nikdy nedotkne.</p>
+
+
+<h3>Týmová hra</h3>
+
+<p>Týmová hra má vlastní stanoviště, oddělená od vašich ostatních. I s fotkami a soubory je vidí
+celý tým a změny se průběžně slučují. Novou hru založíte ikonou lidí v horní liště Zápisníku:
+vyplňte název a konec hry a klepněte na <i>Založit týmovou hru</i>. Ostatní se připojí
+naskenováním QR kódu nebo odkazem, který jim pošlete, stejně na Androidu i na iPhonu a iPadu.
+Stanoviště, která už v zápisníku máte, si můžete ponechat pro sebe, nebo je do hry přidat.</p>
+
+<p>Každá běžící hra má pod archivem svůj řádek a klepnutím se otevře stránka s jejími stanovišti.
+Her může běžet i víc najednou. Ikona lidí na stránce hry ukáže, kdo je v týmu, a QR kód pro
+další hráče; hru tam také přejmenujete, změníte její konec nebo ji ukončíte. Totéž otevřete
+podržením prstu na řádku hry v zápisníku. Změny se posílají, dokud je aplikace otevřená; bez signálu počkají v zařízení. Obsah je šifrovaný, server ho
+nepřečte. Ostatní stanoviště a archiv zůstávají jen vaše.</p>
+
+<p><i>Ukončit hru pro všechny</i> uzavře hru celému týmu a na všech zařízeních ji přesune do
+archivu. <i>Opustit hru (jen já)</i> ji přesune do archivu jen vám a ostatním běží dál. Soubory
+nad 25 MB se neposílají a kresby do fotek z verze pro iPhone a iPad se zachovají, ale tady se
+neukazují.</p>
 
 
 <h3>Nastavení</h3>
 
-<p>V hlavním nastavení aplikace je možno určit, zda zápisník bude stanoviště automaticky označovat jako
-\"Stanoviště 1, 2, …\". Jestliže je toto nastavení deaktivováno, nová stanoviště nebudou mít žádný
-předvyplněný název. I při automatickém číslování je možno název měnit, například přečíslovat skupinu
-stanovišť na \"1A\", \"1B\" apod. Následující automaticky očíslované stanoviště použije číslo o jedna
-větší, než je stanoviště s aktuálně nejvyšší hodnotou podle předepsaného vzoru.</p>  
+<p>V nastavení komponenty je možno určit, zda zápisník bude stanoviště automaticky označovat jako
+„Stanoviště 1, 2, …“. Jestliže je toto nastavení deaktivováno, nová stanoviště nebudou mít žádný
+předvyplněný název. I při automatickém číslování je možno název měnit, například přečíslovat
+skupinu stanovišť na „1A“, „1B“ apod. Následující automaticky očíslované stanoviště použije číslo
+o jedna větší, než je stanoviště s aktuálně nejvyšší hodnotou podle předepsaného vzoru. Druhý
+přepínač, <i>Automaticky doplnit GPS</i>, zařídí, že si nové stanoviště polohu zjistí samo:
+aplikace ji začne zjišťovat hned po založení stanoviště a pole vyplní, jakmile ji zná (i když
+detail mezitím zavřete).</p>
 
 
 <h3>Tipy a triky</h3>
 
+<p>Záznamy v seznamu se ovládají přejetím prstu: přejetím doprava se zapíše čas odchodu (jen
+u nedokončeného záznamu; do záznamu se zapíše aktuální čas, aniž by se cokoli otevíralo),
+přejetím doleva se stanoviště smaže (aplikace se předtím zeptá). Totéž nabízí i dlouhé stisknutí
+záznamu.</p>
+
 <p>Jestliže byl ke stanovišti zadáno upřesnění nebo poznámky, zobrazí se vedle něj v seznamu
-značka \"…\". Takto je možno si snadno připomenout, že je k dispozici nějaká dodatečná informace,
-která se v seznamu nezobrazuje přímo.</p>
+značka „…“. Takto je možno si snadno připomenout, že je k dispozici nějaká dodatečná informace,
+která se v seznamu nezobrazuje přímo. Podobně špendlík ukazuje, že je u stanoviště zapsaná poloha
+GPS, a sponka s číslem ukazuje počet souborů u stanoviště.</p>
 ]]></string>
 
 

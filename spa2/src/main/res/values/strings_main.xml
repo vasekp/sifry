@@ -102,7 +102,8 @@ Finally, the menu provides shortcuts to Copy and Paste commands.</p>
 <p>Any obtained piece of plaintext or list entry can also be copied by clicking it (a menu
 appears which also offers sharing the text with another app). Where a problems results into
 the generation of a picture, this can be shared with another app or saved the same way, as a PNG
-picture or as an SVG vector file, which can be enlarged without blurring.</p>
+picture or as an SVG vector file, which can be enlarged without blurring. <i>Save</i> adds the solution to a checkpoint in the Logbook: a text to its note, a picture to its
+files.</p>
 
 
 <h3>Preferences</h3>

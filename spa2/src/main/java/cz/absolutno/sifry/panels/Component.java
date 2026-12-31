@@ -15,6 +15,7 @@ import cz.absolutno.sifry.substituce.SubstComponent;
 import cz.absolutno.sifry.tabulky.TabulkyComponent;
 import cz.absolutno.sifry.transpozice.TransComponent;
 import cz.absolutno.sifry.vlajky.VlajkyComponent;
+import cz.absolutno.sifry.zapisnik.ZapisnikComponent;
 
 /**
  * The components of the app in the order of the tiles of the main menu. The number of a component
@@ -33,6 +34,7 @@ public enum Component {
     TRANS(R.string.cptTrans, R.string.cptTrans, R.raw.ic_trans, TransComponent.class),
     FREKV(R.string.cptFrekv, R.string.cptFrekv, R.raw.ic_frekv, FrekvComponent.class),
     KALENDAR(R.string.cptKalendar, R.string.cptKalendar, R.raw.ic_kalendar, KalendarComponent.class),
+    ZAPISNIK(R.string.cptZapisnik, R.string.cptZapisnik, R.raw.ic_zapisnik, ZapisnikComponent.class),
     REGEXP(R.string.cptRegExp, R.string.cptRegExp, R.raw.ic_regexp, RegExpComponent.class);
 
     /** Caption of the tile in the main menu. */

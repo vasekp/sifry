@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/zdRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:id="@+id/zdScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/zdNazev"
+                android:text="@string/tZDNazev" />
+
+            <EditText
+                android:id="@+id/zdNazev"
+                android:importantForAutofill="no"
+                android:saveEnabled="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="flagNoExtractUi|actionNext"
+                android:inputType="text|textCapSentences" />
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/zdHeslo"
+                android:text="@string/tZDHeslo" />
+
+            <EditText
+                android:id="@+id/zdHeslo"
+                android:importantForAutofill="no"
+                android:saveEnabled="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="flagNoExtractUi|actionNext"
+                android:inputType="text|textNoSuggestions" />
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tZDPrichod" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/zdPrichodTime"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/butSize"
+                    android:layout_weight="1" />
+
+                <Switch
+                    android:id="@+id/zdPrichodOn"
+                    android:saveEnabled="false"
+                    android:switchMinWidth="52dp"
+                    android:textOff=""
+                    android:textOn=""
+                    android:thumb="@drawable/switch_thumb"
+                    android:track="@drawable/switch_track"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/tZDPrichod" />
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/zdGps"
+                android:text="@string/tZDGps" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/zdGps"
+                android:importantForAutofill="no"
+                    android:saveEnabled="false"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/tZGpsHint"
+                    android:imeOptions="flagNoExtractUi|actionDone"
+                    android:inputType="textCapCharacters|textNoSuggestions" />
+
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp">
+
+                    <ImageButton
+                        android:id="@+id/zdGpsButton"
+                        android:contentDescription="@string/tZGpsLocate"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter" />
+
+                    <ProgressBar
+                        android:id="@+id/zdGpsProgress"
+                        style="?android:attr/progressBarStyleSmall"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/zdGpsMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/zdGpsSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tZGpsSettings"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tZDOdchod" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/zdOdchodTime"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/butSize"
+                    android:layout_weight="1" />
+
+                <Switch
+                    android:id="@+id/zdOdchodOn"
+                    android:saveEnabled="false"
+                    android:switchMinWidth="52dp"
+                    android:textOff=""
+                    android:textOn=""
+                    android:thumb="@drawable/switch_thumb"
+                    android:track="@drawable/switch_track"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/tZDOdchod" />
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/zdReseni"
+                android:text="@string/tZDRes" />
+
+            <EditText
+                android:id="@+id/zdReseni"
+                android:importantForAutofill="no"
+                android:saveEnabled="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="flagNoExtractUi|actionNext"
+                android:inputType="text|textNoSuggestions|textMultiLine"
+                android:maxLines="4" />
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/zdUpres"
+                android:text="@string/tZDUpres" />
+
+            <EditText
+                android:id="@+id/zdUpres"
+                android:importantForAutofill="no"
+                android:saveEnabled="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="flagNoExtractUi|actionNext"
+                android:inputType="text|textCapSentences|textMultiLine"
+                android:maxLines="6" />
+
+            <TextView
+                style="@style/ZapisnikCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/zdPozn"
+                android:text="@string/tZDPozn" />
+
+            <EditText
+                android:id="@+id/zdPozn"
+                android:importantForAutofill="no"
+                android:saveEnabled="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="text|textCapSentences|textMultiLine"
+                android:maxLines="10"
+                android:minLines="2" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:background="#40808080" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/zdFilesTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/tZFiles"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/zdFilesProgress"
+                    style="?android:attr/progressBarStyleSmall"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/zdFilesBusy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/tZFileSaving"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/zdFilesNone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/tZFileNone"
+                android:textColor="?android:attr/textColorSecondary"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/zdFilesList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <View
+        android:id="@+id/zdAddLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#40808080" />
+
+    <Button
+        android:id="@+id/zdAdd"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/butSize"
+        android:layout_margin="8dp"
+        android:text="@string/tZFileAdd" />
+
+</LinearLayout>

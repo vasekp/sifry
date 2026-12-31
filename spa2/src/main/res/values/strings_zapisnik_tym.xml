@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The camera (photos of the checkpoints) -->
+    <string name="tScanDenied">The app is not allowed to use the camera.</string>
+
+</resources>

@@ -26,6 +26,7 @@ import java.io.OutputStream;
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.Utils;
+import cz.absolutno.sifry.zapisnik.SaveToStationFragment;
 
 /** A picture that was tapped; it is in a PNG file, and in an SVG file as well when the component can make one. */
 public final class BitmapFragment extends SolutionFragment {
@@ -152,6 +153,11 @@ public final class BitmapFragment extends SolutionFragment {
     @Override
     protected Intent share(Context context) {
         return share(context, file());
+    }
+
+    @Override
+    protected void save() {
+        SaveToStationFragment.show(getChildFragmentManager(), null, file().toString());
     }
 
 }

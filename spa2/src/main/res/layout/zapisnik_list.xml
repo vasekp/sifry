@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/zList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="vertical" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#40808080" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/zNew"
+            style="@style/ProminentButton.Wide"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="12dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/tZNew" />
+
+        <LinearLayout
+            android:id="@+id/zSelBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp"
+            android:paddingTop="13dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="13dp"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/zSelAll"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/butSize"
+                android:text="@string/tZArcSelectAll" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/zSelArchive"
+                style="@style/ProminentButton"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/butSize"
+                android:text="@string/tZArcDo" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

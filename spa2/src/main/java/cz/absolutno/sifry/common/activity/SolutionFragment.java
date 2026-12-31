@@ -16,7 +16,8 @@ import androidx.fragment.app.DialogFragment;
 import cz.absolutno.sifry.R;
 
 /**
- * What can be done with a solution that was tapped: it can be copied or shared. A text is in {@link CopyFragment}, a picture in {@link BitmapFragment}.
+ * What can be done with a solution that was tapped: it can be copied, shared, or saved to a checkpoint of the logbook. A text
+ * is in {@link CopyFragment}, a picture in {@link BitmapFragment}.
  */
 abstract class SolutionFragment extends DialogFragment {
 
@@ -37,6 +38,9 @@ abstract class SolutionFragment extends DialogFragment {
         dismiss();
     }
 
+    /** Opens the choice of a checkpoint. */
+    protected abstract void save();
+
     @NonNull
     @Override
     public final Dialog onCreateDialog(Bundle savedInstanceState) {
@@ -48,6 +52,7 @@ abstract class SolutionFragment extends DialogFragment {
             dismiss();
         });
         content.findViewById(R.id.sdShare).setOnClickListener(this::share);
+        content.findViewById(R.id.sdSave).setOnClickListener(v -> save());
         content.findViewById(R.id.sdClose).setOnClickListener(v -> dismiss());
         return new AlertDialog.Builder(requireActivity()).setView(content).create();
     }
