@@ -21,7 +21,10 @@ add_library( pcre-mini
              pcre-mini/sljit/sljitLir.c )
 
 find_library(android-lib android)
+# zlib reads the downloaded (gzip) dictionary
+find_library(z-lib z)
 
 target_link_libraries( regrep
                        pcre-mini
-                       ${android-lib} )
+                       ${android-lib}
+                       ${z-lib} )

@@ -36,7 +36,7 @@ include $(CLEAR_VARS)
 
 LOCAL_MODULE := regrep
 LOCAL_LDFLAGS := -L$(LOCAL_PATH)/../jniLibs/$(TARGET_ARCH_ABI) -fuse-ld=bfd
-LOCAL_LDLIBS := -landroid
+LOCAL_LDLIBS := -landroid -lz
 LOCAL_STATIC_LIBRARIES := libpcre
 LOCAL_SDK_VERSION := 23
 
