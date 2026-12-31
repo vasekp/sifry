@@ -49,7 +49,7 @@ public final class AboutFragment extends DialogFragment {
             }
         });
         bld.setTitle(R.string.tAbout);
-        bld.setIcon(R.drawable.icon);
+        bld.setIcon(R.mipmap.ic_launcher);
         return bld.create();
     }
 }

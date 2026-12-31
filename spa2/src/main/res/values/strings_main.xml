@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <string name="app_name">Puzzlehunt Assistant</string>
+    <string name="app_name">Absolutno</string>
 
     <string name="tVstup">Input:</string>
     <string name="tVystup">Output:</string>
@@ -62,7 +62,8 @@
 
 
 <string name="tHelpMain" tools:ignore="Typos"><![CDATA[
-<h1>Puzzlehunt Assistant</h1>
+<h1>Absolutno</h1>
+<p><i>Puzzlehunt Assistant</i></p>
 
 <p>The purpose of this application is to help with routine tasks used in cipher solving and
 puzzlehunts. Thanks to simple input of the ciphertext, automated translation and many variants
@@ -71,7 +72,7 @@ Please note that this app is not meant to, and will not, represent any attempt a
 intelligence and provide suggestions on <i>how</i> to solve a problem, but can be of great help
 of doing the hard work once you figure out the trick.</p>
 
-<p>Since version 2.0, Puzzlehunt Assistant also offers the reverse – encryption of a plain text
+<p>Since version 2.0, Absolutno also offers the reverse – encryption of a plain text
 using a number of well-known ciphers. Again, only the sole translation is usually provided by
 the respective tools, leaving a potential further obfuscation up to the author.</p>
 
@@ -174,7 +175,7 @@ app. (In case you find some inconsistencies please contact the author, see below
 
 <h3>Like the app? Have something to say?</h3>
 
-<p>Do you appreciate the help Puzzlehunt Assistant has given? Care to give some help back? I always
+<p>Do you appreciate the help Absolutno has given? Care to give some help back? I always
 deeply appreciate thorough tests of the app, its behaviour in unpredicted situations, notices of errors
 or petty annoying behaviour, or just general enhancement ideas (respecting the overall concept of the
 app). Rating and comments in Google Play are also most welcome. If you were willing to offer a more
@@ -187,7 +188,9 @@ please do not hesitate to write to the author personally at <tt>vasek.potocek@gm
 
 
 <string name="patAbout"><![CDATA[
-<h5>Puzzlehunt Assistant</h5>
+<h5>Absolutno</h5>
+
+<p><i>Puzzlehunt Assistant</i></p>
 
 <p>Version %s</p>
 

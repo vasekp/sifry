@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">Šifrovací pomůcky</string>
+    <string name="app_name">Absolutno</string>
 
     <string name="tVstup">Vstup:</string>
     <string name="tVystup">Výstup:</string>
@@ -55,7 +55,8 @@
 
 
 <string name="tHelpMain"><![CDATA[
-<h1>Šifrovací pomůcky <i>Absolutno</i></h1>
+<h1>Absolutno</h1>
+<p><i>Šifrovací pomůcky</i></p>
 
 <p>Tato aplikace slouží k urychlení rutinní práce při řešení textů zašifrovaných mnoha obvyklými
 způsoby. Díky snadnému zadávání a automatickému vyhodnocení různých druhů vstupů a přehlednému
@@ -179,7 +180,7 @@ Matrix či Po škole, od roku 2009 ve složení:<br/>
 
 <h3>Závěrem</h3>
 
-<p>Pomohly Vám Šifrovací pomůcky <i>Absolutno</i> v praxi? Chtěli byste oplatit malou pomocí projektu?
+<p>Pomohla Vám aplikace <i>Absolutno</i> v praxi? Chtěli byste oplatit malou pomocí projektu?
 Důkladné testování všech nabízených možností, upozornění na nalezené chyby a nápady na vylepšení
 (v rámci zachování ducha aplikace) jsou vždy nedocenitelnou výpomocí, kterou může dát kdokoli.
 Stejně tak hodnocení a komentáře na službě Google Play či doporučení známým. Pokud byste byli
@@ -193,7 +194,9 @@ Zdrojový kód můžete nalézt na adrese:<br/>
 
 
 <string name="patAbout"><![CDATA[
-<h5>Šifrovací pomůcky <i>Absolutno</i></h5>
+<h5>Absolutno</h5>
+
+<p><i>Šifrovací pomůcky</i></p>
 
 <p>Verze %s</p>
 
