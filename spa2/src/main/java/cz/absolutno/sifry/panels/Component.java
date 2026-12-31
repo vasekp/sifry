@@ -8,6 +8,7 @@ import cz.absolutno.sifry.cisla.CislaComponent;
 import cz.absolutno.sifry.common.activity.ComponentFragment;
 import cz.absolutno.sifry.frekvence.FrekvComponent;
 import cz.absolutno.sifry.kalendar.KalendarComponent;
+import cz.absolutno.sifry.kody.KodyComponent;
 import cz.absolutno.sifry.morse.MorseComponent;
 import cz.absolutno.sifry.regexp.RegExpComponent;
 import cz.absolutno.sifry.semafor.SemaforComponent;
@@ -35,7 +36,8 @@ public enum Component {
     FREKV(R.string.cptFrekv, R.string.cptFrekv, R.raw.ic_frekv, FrekvComponent.class),
     KALENDAR(R.string.cptKalendar, R.string.cptKalendar, R.raw.ic_kalendar, KalendarComponent.class),
     ZAPISNIK(R.string.cptZapisnik, R.string.cptZapisnik, R.raw.ic_zapisnik, ZapisnikComponent.class),
-    REGEXP(R.string.cptRegExp, R.string.cptRegExp, R.raw.ic_regexp, RegExpComponent.class);
+    REGEXP(R.string.cptRegExp, R.string.cptRegExp, R.raw.ic_regexp, RegExpComponent.class),
+    KODY(R.string.cptKody, R.string.cptKody, R.raw.ic_kody, KodyComponent.class);
 
     /** Caption of the tile in the main menu. */
     public final int caption;

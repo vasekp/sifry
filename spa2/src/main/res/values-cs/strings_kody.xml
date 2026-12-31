@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QR codes and barcodes -->
+<resources>
+    <string name="cptKody">QR a čárové kódy</string>
+    <string name="tKodyEncode">Zakódovat</string>
+    <string name="tKodyDecode">Dekódovat</string>
+    <string name="tKodyEmpty">Přečtěte kód fotoaparátem, nebo z fotky či snímku obrazovky.</string>
+    <string name="tKodyEmptyNoCamera">Přečtěte kód z fotky nebo ze snímku obrazovky.</string>
+    <string name="tKodyFromImage">Obrázek</string>
+    <string name="tKodyScanHint">Namiřte rámeček na QR nebo čárový kód.</string>
+    <string name="tKodyNoImage">Obrázek se nepodařilo načíst.</string>
+    <string name="tKodyNothing">V obrázku není žádný čitelný kód.</string>
+    <string name="tKodyBinary">V kódu není text, jen data:</string>
+    <string name="tKodyOpen">Otevřít odkaz v prohlížeči</string>
+    <string name="tKodyJoin">Připojit se k týmové hře</string>
+    <string name="tKodyDetails">Podrobnosti</string>
+    <string name="tKodyCount">Počet znaků</string>
+    <string name="tKodyVersion">Verze</string>
+    <string name="tKodySize">Velikost</string>
+    <string name="tKodyCorrection">Oprava chyb</string>
+    <string name="tKodyMask">Maska</string>
+    <string name="tKodyCheckDigit">Kontrolní číslice</string>
+    <string name="tKodyPrefix">Registrace</string>
+    <string name="tKodyStore">vnitřní číslo obchodu</string>
+    <string name="tKodyBook">kniha (ISBN)</string>
+    <string name="tKodyMusic">hudebnina (ISMN)</string>
+    <string name="tKodyMagazine">časopis (ISSN)</string>
+    <string name="tKodyCoupon">kupón nebo doklad</string>
+    <string name="tKodySupplement">Doplňkový kód</string>
+    <string name="tKodyColours">Barvy</string>
+    <string name="tKodyInverted">obrácené</string>
+    <string name="tKodyHex">Obsah šestnáctkově</string>
+    <string name="tKodyRaw">Zápis v kódu šestnáctkově</string>
+    <string name="tKodyType">Druh kódu</string>
+    <string name="tKodyContent">V kódu je: %1$s</string>
+    <string name="tKodyImage">Obrázek kódu %1$s</string>
+    <string name="tKodyErrChars">%1$s neumí zapsat: %2$s</string>
+    <string name="tKodyErrDigits">%1$s má %2$d číslic. Poslední je kontrolní, takže stačí zadat %3$d.</string>
+    <string name="tKodyErrUpce">UPC-E má 6 číslic. Před nimi může být ještě 0 nebo 1 a za nimi kontrolní číslice.</string>
+    <string name="tKodyErrCheck">Kontrolní číslice nesedí, má být %1$d.</string>
+    <string name="tKodyErrLong">Na tento druh kódu je text příliš dlouhý.</string>
+    <string name="tKodyRefMatrix">Plošné kódy</string>
+    <string name="tKodyRefBars">Čárové kódy</string>
+    <string name="tKodyRefHolds">Obsah: %1$s</string>
+    <string name="tKodyRefUse">Použití: %1$s</string>
+    <string name="tKodyRefTry">Klepnutím na kód ho vyzkoušíte v záložce Zakódovat.</string>
+    <string name="tKodyRefReadOnly">Tento druh aplikace umí jen přečíst.</string>
+    <string name="tKodyErrItf">%1$s musí mít aspoň jednu číslici.</string>
+    <string name="tKodyRefUnreadable">Tento druh aplikace neumí vytvořit ani přečíst.</string>
+    <string name="tKodyNoBrowser">V zařízení není žádný prohlížeč.</string>
+    <string name="tKodyRef_qr" formatted="false">Tři velké čtverce v rozích.|jakýkoli text, až 7089 číslic nebo 2953 bajtů|odkazy, platby, vstupenky, jízdenky, připojení k Wi-Fi</string>
+    <string name="tKodyRef_microQR" formatted="false">Jen jeden velký čtverec, v levém horním rohu.|krátký text, až 35 číslic nebo 15 bajtů|místa, kam se běžný QR nevejde</string>
+    <string name="tKodyRef_aztec" formatted="false">Čtverce v sobě přesně uprostřed.|jakýkoli text, až 3832 číslic nebo 1914 bajtů|palubní lístky v mobilu, jízdenky na vlak v Německu, Francii a Británii</string>
+    <string name="tKodyRef_dataMatrix" formatted="false">Vlevo a dole plná čára, vpravo a nahoře přerušovaná.|jakýkoli text, až 3116 číslic nebo 1556 bajtů|krabičky léků, elektronické součástky, drobné díly</string>
+    <string name="tKodyRef_pdf417" formatted="false">Široký obdélník z nízkých řádků, na obou krajích čáry přes celou výšku.|jakýkoli text, až 2710 číslic nebo 1108 bajtů|papírové palubní lístky, řidičské průkazy v USA</string>
+    <string name="tKodyRef_ean13" formatted="false">Na krajích a uprostřed bývají delší čáry. Před kódem stojí první číslice, pod ním dvě šestice.|13 číslic, poslední je kontrolní|zboží v obchodech, knihy a časopisy</string>
+    <string name="tKodyRef_ean8" formatted="false">Užší než EAN-13, pod kódem jsou dvě čtveřice číslic.|8 číslic, poslední je kontrolní|malé obaly, například žvýkačky nebo tužky</string>
+    <string name="tKodyRef_upca" formatted="false">Jako EAN-13, ale jedna číslice stojí před kódem i za ním.|12 číslic, poslední je kontrolní|zboží v USA a Kanadě</string>
+    <string name="tKodyRef_upce" formatted="false">Úzký, uprostřed delší čáry nemá. Pod kódem je jen šest číslic.|6 číslic, zkrácený zápis UPC-A|malé obaly v USA a Kanadě</string>
+    <string name="tKodyRef_code128" formatted="false">Husté čáry čtyř různých šířek.|anglická písmena, číslice a znaménka|štítky na balících a paletách</string>
+    <string name="tKodyRef_code39" formatted="false">Jen úzké a široké čáry. Začíná a končí stejně, v popisku bývají hvězdičky: *ABC*.|velká písmena, číslice, mezera a - . $ / + %|průmysl, evidence majetku, americká armáda</string>
+    <string name="tKodyRef_code93" formatted="false">Začíná a končí stejně jako Code 39, ale je hustší a čáry mají čtyři šířky.|anglická písmena, číslice a znaménka|vzácný, hlavně kanadská pošta</string>
+    <string name="tKodyRef_itf" formatted="false">Jen úzké a široké čáry i mezery. Na kartonu bývá kolem silný rámeček.|sudý počet číslic|kartony a hromadná balení</string>
+    <string name="tKodyRef_codabar" formatted="false">Jen úzké a široké čáry. V popisku může začínat a končit písmenem A až D.|číslice a - $ : / . +|knihovny, krevní banky</string>
+    <string name="tKodyRef_dataBar" formatted="false">Krátký, často nízký nebo ze dvou řad nad sebou.|14 číslic, delší varianty i hmotnost, datum nebo šarži|nálepky na ovoci a zelenině, slevové kupóny v USA</string>
+    <string name="tKodyRef_msi" formatted="false">Úzké a široké čáry začínají ve stejných rozestupech.|jen číslice|regály a přepravky ve skladech</string>
+    <string name="tHelpKody"><![CDATA[
+<h1>QR a čárové kódy</h1>
+
+<p>Tato komponenta z textu vytvoří QR nebo čárový kód a přečte obsah takových kódů. Internet k tomu
+nepotřebuje.</p>
+
+<h3>Zakódovat</h3>
+
+<p>Zvolte druh kódu a pište, kód se kreslí hned. Klepnutím na obrázek ho zvětšíte, zkopírujete, pošlete nebo
+uložíte ke stanovišti. Při sdílení si vyberete mezi obrázkem PNG a vektorovým souborem SVG, který jde zvětšit bez
+rozmazání, třeba na tisk.</p>
+
+<p>Česká písmena umí jen QR, Aztec, Data Matrix a PDF417. U Azteca, Data Matrix a PDF417 je ale některé jiné
+čtečky ukážou špatně. Code 128 a Code 93 umí anglická písmena, číslice a znaménka, Code 39 jen velká písmena,
+číslice a několik znamének, Codabar číslice a několik znamének a ostatní jen číslice. U EAN a UPC se kontrolní
+číslice dopočítá. <b>Oprava chyb</b> u QR kódu říká, jak velká část kódu může být zakrytá, aby šel ještě
+přečíst.</p>
+
+<h3>Dekódovat</h3>
+
+<p>Tlačítko <i>Fotoaparát</i> otevře čtečku: namiřte rámeček na kód a přečte se sám. Je-li v záběru kódů víc,
+platí ten v rámečku. Tlačítko <i>Obrázek</i> přečte všechny kódy z fotky, snímku obrazovky nebo obrázku ve
+schránce.</p>
+
+<p>Zkouší se i kódy s obrácenými barvami, zrcadlené a natočené. Čte tyto druhy: QR, Aztec, Data Matrix,
+PDF417, Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, UPC-E, ITF, Codabar, GS1 DataBar a MSI Plessey.</p>
+
+<p>Klepnutím na obsah ho zkopírujete, pošlete nebo uložíte ke stanovišti. Odkaz se nikdy neotevře sám.
+Přetažením doleva nebo podržením prstu kód ze seznamu odstraníte; seznam zmizí po zavření komponenty.</p>
+
+<h3>Podrobnosti</h3>
+
+<p><b>Obsah šestnáctkově</b> jsou znaky textu v kódování UTF-8, <b>zápis v kódu</b> jsou data tak, jak jsou v
+kódu opravdu uložená, i s výplní. U QR kódu je navíc verze (velikost), úroveň oprav a maska. <b>Registrace</b>
+u EAN a UPC říká, ve které zemi si výrobce číslo zaregistroval, ne kde se zboží vyrobilo.</p>
+
+<h3>Reference</h3>
+
+<p>Přehled druhů kódů: jak vypadají, co se do nich vejde a kde se používají. Klepnutím na kód ho vyzkoušíte v
+záložce <i>Zakódovat</i>; váš rozepsaný text zůstane zachovaný. GS1 DataBar a MSI Plessey umí aplikace jen
+přečíst, Micro QR neumí vůbec.</p>
+]]></string>
+</resources>

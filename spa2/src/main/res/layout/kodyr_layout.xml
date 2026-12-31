@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tab "Reference" of the QR codes and barcodes. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/groupedColor">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/Caption"
+            android:layout_marginLeft="14dp"
+            android:layout_marginRight="14dp"
+            android:text="@string/tKodyRefTry" />
+
+        <TextView
+            style="@style/Caption"
+            android:accessibilityHeading="true"
+            android:layout_marginLeft="14dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:text="@string/tKodyRefMatrix"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/krMatrix"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:clipToOutline="true"
+            android:orientation="vertical" />
+
+        <TextView
+            style="@style/Caption"
+            android:accessibilityHeading="true"
+            android:layout_marginLeft="14dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:text="@string/tKodyRefBars"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/krBars"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:clipToOutline="true"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+
+</ScrollView>

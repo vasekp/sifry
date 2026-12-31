@@ -62,6 +62,12 @@
             android:label="@string/tZTeamScan"
             android:theme="@style/MainTheme" />
 
+        <activity
+            android:name="cz.absolutno.sifry.kody.CodeScanActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|density"
+            android:label="@string/cptKody"
+            android:theme="@style/MainTheme" />
+
         <!-- The link to a team game (a QR code scanned by the camera, a link in a message). -->
         <activity
             android:name="cz.absolutno.sifry.zapisnik.TeamLinkActivity"

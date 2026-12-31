@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A kind of a code: an example and what it is. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/press_bg"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingLeft="12dp"
+    android:paddingTop="12dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="12dp">
+
+    <cz.absolutno.sifry.kody.CodeView
+        android:id="@+id/krPicture"
+        android:layout_width="120dp"
+        android:layout_height="84dp"
+        android:layout_marginRight="12dp"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/krText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/krTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/priColor"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/krLook"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/priColor"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/krHolds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/captionColor"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/krUse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/captionColor"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/krNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/captionColor"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+</LinearLayout>
