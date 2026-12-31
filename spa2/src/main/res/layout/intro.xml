@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The intro at the start of the app: a square video that covers the screen (see IntroLayout). The cover over it has the
+     colour of its first picture and hides the video until it shows something. -->
+<cz.absolutno.sifry.mainscreen.IntroLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/introRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/introBackground">
+
+    <SurfaceView
+        android:id="@+id/introVideo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <View
+        android:id="@+id/introCover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/introBackground" />
+
+</cz.absolutno.sifry.mainscreen.IntroLayout>

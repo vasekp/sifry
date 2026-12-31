@@ -20,6 +20,7 @@ import android.util.Log;
 
 import java.util.Locale;
 
+import cz.absolutno.sifry.mainscreen.IntroActivity;
 import cz.absolutno.sifry.mainscreen.SplashActivity;
 import cz.absolutno.sifry.zapisnik.ZapisnikTeamActivity;
 import cz.absolutno.sifry.zapisnik.ZapisnikTeams;
@@ -94,7 +95,8 @@ public final class App extends Application {
 
         @Override
         public void onActivityResumed(@NonNull Activity activity) {
-            if (!(activity instanceof SplashActivity))
+            // Under the intro the app is resumed for a moment, too; a waiting link opens when the intro is gone.
+            if (!(activity instanceof SplashActivity) && !IntroActivity.isShowing())
                 ZapisnikTeamActivity.openWaitingLink(activity);
         }
 

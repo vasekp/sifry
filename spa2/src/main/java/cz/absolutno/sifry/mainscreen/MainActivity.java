@@ -38,6 +38,8 @@ public final class MainActivity extends FragmentActivity implements PanelHost, P
     private final PanelFragment[] panes = new PanelFragment[PanelModel.PANES];
     /** Which panes were visible when the window last looked (to take the keyboard away when that changes). */
     private int shownMask = -1;
+    /** The window has its content; under the intro it is empty at first (see {@link IntroActivity}). */
+    private boolean loaded;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -52,15 +54,33 @@ public final class MainActivity extends FragmentActivity implements PanelHost, P
             model.restore(state.getInt(STATE_FOCUS, 0), state.getBoolean(STATE_SWAPPED, false));
         super.onCreate(state);
         App.updateLocale();
-        load();
+        if (state == null && IntroActivity.isHoldingApp())
+            IntroActivity.holdApp(loadUnderIntro);
+        else
+            load();
     }
+
+    /** The intro plays over this window now: a good time for the slow part. */
+    private final Runnable loadUnderIntro = new Runnable() {
+        @Override
+        public void run() {
+            // In the background by now (Home during the intro): onStart does it when the person comes back.
+            if (loaded || isFinishing() || isDestroyed() || getSupportFragmentManager().isStateSaved())
+                return;
+            load();
+            getSupportFragmentManager().executePendingTransactions();
+            refreshPanes();
+        }
+    };
 
     /** The content of the window. */
     private void load() {
+        loaded = true;
         setContentView(R.layout.panels_layout);
 
         panels = findViewById(R.id.panels);
         panels.setModel(model, this);
+        IntroActivity.watchAppStart(panels);
 
         FragmentManager fm = getSupportFragmentManager();
         for (int p = 0; p < PanelModel.PANES; p++) {
@@ -212,6 +232,13 @@ public final class MainActivity extends FragmentActivity implements PanelHost, P
     }
 
     // ---------------------------------------------------------------- lifecycle
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (!loaded && !IntroActivity.isHoldingApp())
+            load();
+    }
 
     @Override
     protected void onResume() {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The background of the window while the intro starts; it is the colour of the first picture of the video (the light one). -->
+    <color name="introBackground">#FFFFFFFF</color>
+</resources>

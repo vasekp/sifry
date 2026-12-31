@@ -32,7 +32,8 @@
             android:name="cz.absolutno.sifry.mainscreen.SplashActivity"
             android:label="@string/app_name"
             android:noHistory="false"
-            android:theme="@style/MainTheme.NoTitleBar"
+            android:theme="@style/IntroTheme"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -40,6 +41,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The intro video, over the app that gets ready under it. -->
+        <activity
+            android:name="cz.absolutno.sifry.mainscreen.IntroActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/IntroTheme.Video" />
 
         <activity
             android:name="cz.absolutno.sifry.mainscreen.MainActivity"
