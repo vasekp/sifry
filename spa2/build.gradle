@@ -23,6 +23,13 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        // Tester build (assembleAlfa): own application ID, so it installs next to the Google Play
+        // version without replacing it or its data; version name and code are set below.
+        alfa {
+            initWith debug
+            applicationIdSuffix '.test'
+            matchingFallbacks = ['debug']
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -33,6 +40,15 @@ android {
         cmake {
             version '3.22.1'
             path 'src/main/cpp/CMakeLists.txt'
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType('alfa')) { variant ->
+        variant.outputs.each { output ->
+            output.versionName.set('3.0-alfa15')
+            output.versionCode.set(2915)
         }
     }
 }
