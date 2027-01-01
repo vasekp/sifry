@@ -56,6 +56,12 @@
 
     </LinearLayout>
 
+    <include layout="@layout/inc_c_input" />
+
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
+
     <LinearLayout
         android:id="@+id/llOutput"
         android:layout_width="match_parent"
@@ -94,11 +100,5 @@
             android:visibility="gone" />
 
     </LinearLayout>
-
-    <View
-        android:id="@+id/vDivider"
-        style="@style/ThinLine" />
-
-    <include layout="@layout/inc_c_input" />
 
 </cz.absolutno.sifry.common.widget.PlacedLayout>

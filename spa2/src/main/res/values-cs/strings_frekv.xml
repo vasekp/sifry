@@ -33,7 +33,7 @@ a podobných vlastností textu. Může být použita i pro počítání jiných 
 
 <h3>Základní ovládání</h3>
 
-<p>Text ke zpracování frekvenční analýzou zadejte do pole <i>Vstupní text</i> a stiskněte tlačítko <i>Zpracovat</i> (ve tvaru šipky). Nad polem se objeví různé statistické informace o textu. Nabídka funkcí se liší podle toho, zda text obsahuje či neobsahuje písmena, číslice, mezery, interpunkci apod. Zbytečné položky jsou skryty.</p>
+<p>Text ke zpracování frekvenční analýzou zadejte do pole <i>Vstupní text</i> a stiskněte tlačítko <i>Zpracovat</i> (ve tvaru šipky). Pod polem se objeví různé statistické informace o textu. Nabídka funkcí se liší podle toho, zda text obsahuje či neobsahuje písmena, číslice, mezery, interpunkci apod. Zbytečné položky jsou skryty.</p>
 
 <p>Po každé změně textu je potřeba znovu stisknout <i>Zpracovat</i>, jinak zobrazené informace mohou
 být neaktuální.</p>

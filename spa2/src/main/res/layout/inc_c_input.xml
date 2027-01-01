@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The input of the tab "Encode": at the bottom, just above the tabs, within reach of the thumb. -->
+<!-- The input of the tab "Encode": above the output. -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/llInput"

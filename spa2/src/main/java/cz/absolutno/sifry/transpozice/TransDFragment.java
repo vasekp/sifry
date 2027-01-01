@@ -143,18 +143,19 @@ public final class TransDFragment extends AbstractDFragment {
             int width = side ? Math.min((w - 3 * pad) / 2, l.dp(320)) : w - 2 * pad;
             int outputHeight = l.heightOf(output, width), optionsHeight = l.heightOf(options, width);
             int inputHeight = l.heightOf(input, width), captionHeight = l.heightOf(caption, width);
-            int inputTop = bottom - inputHeight;
-            // On its side with the keyboard there may be room for the field only: the rest goes up under the bar.
-            int top = side ? Math.min(gap, inputTop - gap - optionsHeight - gap - outputHeight) : pad;
-            l.put(input, pad, inputTop, width, inputHeight);
-            l.put(output, pad, top, width, outputHeight);
-            int y = top + outputHeight + gap;
+            // On its side with the keyboard there may be room for the field only: the rest stays under the keyboard, and the
+            // last lines of a longer text stay above it.
+            int y = side ? Math.min(gap, bottom - inputHeight) : pad;
+            l.put(input, pad, y, width, inputHeight);
+            y += inputHeight + gap;
+            l.put(output, pad, y, width, outputHeight);
+            y += outputHeight + gap;
             l.put(options, pad, y, width, optionsHeight);
             int x = side ? pad + width + pad : pad, workWidth = side ? w - pad - x : width;
             y = side ? gap : y + optionsHeight + gap;
             l.put(caption, x, y, workWidth, captionHeight);
             y += captionHeight + gap;
-            l.put(work, x, y, workWidth, (side ? bottom : inputTop - gap) - y);
+            l.put(work, x, y, workWidth, bottom - y);
             return h;
         }
     };

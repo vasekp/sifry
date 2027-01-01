@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The type of the cipher and the results on top, the cipher and the fields of the type (a key and so on) at the bottom.
+  The type of the cipher, the cipher and the fields of the type (a key and so on) on top, the results below them.
   The places: InputPlacer.
 -->
 <cz.absolutno.sifry.common.widget.PlacedLayout
@@ -29,29 +29,6 @@
             tools:listitem="@android:layout/simple_spinner_item" />
 
     </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/llOutput"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <TextView
-            style="@style/Caption"
-            android:text="@string/tRes" />
-
-        <ListView
-            android:id="@+id/lvSDRes"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            tools:listitem="@layout/gen_list_item" />
-
-    </LinearLayout>
-
-    <View
-        android:id="@+id/vDivider"
-        style="@style/ThinLine" />
 
     <ScrollView
         android:id="@+id/llInput"
@@ -181,5 +158,28 @@
         </LinearLayout>
 
     </ScrollView>
+
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
+
+    <LinearLayout
+        android:id="@+id/llOutput"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tRes" />
+
+        <ListView
+            android:id="@+id/lvSDRes"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            tools:listitem="@layout/gen_list_item" />
+
+    </LinearLayout>
 
 </cz.absolutno.sifry.common.widget.PlacedLayout>

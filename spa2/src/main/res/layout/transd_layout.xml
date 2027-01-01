@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The solution and the choice of the shape on top, the working area in the middle, the text at the bottom; on a phone on
-  its side the working area is on the right. The places: TransDFragment.
+  The text, the solution and the choice of the shape on top, the working area below them; on a phone on its side the
+  working area is on the right. The places: TransDFragment.
 -->
 <cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -9,6 +9,39 @@
     android:id="@+id/plMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/llInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tTTitle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="bottom"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etTVstup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:maxLines="3" />
+
+            <ImageView
+                android:id="@+id/ivGo"
+                style="@style/SendButton" />
+
+        </LinearLayout>
+
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/llOutput"
@@ -168,38 +201,5 @@
         </LinearLayout>
 
     </FrameLayout>
-
-    <LinearLayout
-        android:id="@+id/llInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            style="@style/Caption"
-            android:text="@string/tTTitle" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="bottom"
-            android:orientation="horizontal">
-
-            <EditText
-                android:id="@+id/etTVstup"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:imeOptions="flagNoExtractUi"
-                android:inputType="textMultiLine|textNoSuggestions"
-                android:maxLines="3" />
-
-            <ImageView
-                android:id="@+id/ivGo"
-                style="@style/SendButton" />
-
-        </LinearLayout>
-
-    </LinearLayout>
 
 </cz.absolutno.sifry.common.widget.PlacedLayout>

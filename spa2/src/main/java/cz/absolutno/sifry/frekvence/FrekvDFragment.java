@@ -54,7 +54,7 @@ public final class FrekvDFragment extends AbstractDFragment {
         adapter = new FrekvExpListAdapter();
         ((ExpandableListView) v.findViewById(R.id.elFDFrekv)).setAdapter(adapter);
 
-        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(new InputPlacer(true, false));
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(new InputPlacer());
         hideKeyboardOnDrag(v.findViewById(R.id.elFDFrekv));
         return v;
     }

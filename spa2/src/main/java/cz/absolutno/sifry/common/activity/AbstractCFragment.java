@@ -46,7 +46,7 @@ public abstract class AbstractCFragment extends AbstractDFragment {
         });
         PlacedLayout layout = view.findViewById(R.id.plMain);
         if (layout != null)
-            layout.setPlacer(new InputPlacer(false, false));
+            layout.setPlacer(new InputPlacer());
         hideKeyboardOnDrag(view.findViewById(R.id.lvCVystup));
         hideKeyboardOnDrag(view.findViewById(R.id.elCCVystup));
         hideKeyboardOnDrag(view.findViewById(R.id.svCVystup));

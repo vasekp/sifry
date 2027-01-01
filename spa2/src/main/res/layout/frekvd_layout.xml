@@ -1,32 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The results on top, the text to analyse at the bottom. The places: InputPlacer. -->
+<!-- The text to analyse on top, the results below it. The places: InputPlacer. -->
 <cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/plMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
-    <LinearLayout
-        android:id="@+id/llOutput"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <TextView
-            style="@style/Caption"
-            android:text="@string/tFDFrekv" />
-
-        <cz.absolutno.sifry.common.widget.GroupListView
-            android:id="@+id/elFDFrekv"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-    </LinearLayout>
-
-    <View
-        android:id="@+id/vDivider"
-        style="@style/ThinLine" />
 
     <LinearLayout
         android:id="@+id/llInput"
@@ -77,6 +55,28 @@
                 style="@style/SendButton" />
 
         </LinearLayout>
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
+
+    <LinearLayout
+        android:id="@+id/llOutput"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tFDFrekv" />
+
+        <cz.absolutno.sifry.common.widget.GroupListView
+            android:id="@+id/elFDFrekv"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
     </LinearLayout>
 

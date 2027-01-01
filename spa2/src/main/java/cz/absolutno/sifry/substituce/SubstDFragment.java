@@ -57,7 +57,7 @@ public final class SubstDFragment extends AbstractDFragment {
         v.findViewById(R.id.etSDSifra).setOnTouchListener(interceptListener);
         submitByEnter((EditText) v.findViewById(R.id.etSDSifra), InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         hideKeyboardOnDrag(v.findViewById(R.id.lvSDRes));
-        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(new InputPlacer(false, true));
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(new InputPlacer());
 
         groupIDs = Utils.getIdArray(R.array.iaSDTypy);
         patKoef = getString(R.string.patSDKoef);
