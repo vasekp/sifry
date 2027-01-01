@@ -48,6 +48,8 @@ public final class LauncherFragment extends Fragment {
 
     /** Parsed icons (parsing the SVG is the slow part); every tile makes its own drawable of the shared picture. */
     private static final SparseArray<SVG> ICONS = new SparseArray<>();
+    /** The colour the {@link #ICONS} were read for: the light and the dark look may have different pictures. */
+    private static int iconsTint;
 
     private final View[] tiles = new View[Component.values().length];
 
@@ -56,6 +58,10 @@ public final class LauncherFragment extends Fragment {
         Context context = inflater.getContext();
         FixedGridLayout grid = (FixedGridLayout) inflater.inflate(R.layout.launcher_layout, container, false);
         int tint = ContextCompat.getColor(context, R.color.tintColor);
+        if (tint != iconsTint) {
+            ICONS.clear();
+            iconsTint = tint;
+        }
         for (Component c : Component.values()) {
             View tile = inflater.inflate(R.layout.main_item, grid, false);
             AlphaBitmapCacheView icon = tile.findViewById(R.id.icon);
