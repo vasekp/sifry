@@ -67,7 +67,7 @@ public final class SemaforVFragment extends AbstractRFragment {
         @SuppressLint("StringFormatMatches") /* LINT error: says we supply 3 arguments instead of 3 */
         public View getView(int position, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.gen_list_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_list_item, parent, false);
             TextView tvDesc = convertView.findViewById(R.id.desc);
             TextView tvCont = convertView.findViewById(R.id.cont);
             tvDesc.setText(String.format(getString(R.string.patSmVPosun), (position >= 8 ? getString(R.string.tSmVInv) : ""), position % 8,

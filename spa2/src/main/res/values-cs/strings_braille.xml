@@ -2,9 +2,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <string name="cptBraille">Braillovo písmo</string>
-    <string name="tBDTitul">Zadejte znak označením poloh černých teček:</string>
-    <string name="tBDVse">Hodnota – potvrďte kliknutím:</string>
-    <string name="tBDVseTah">Hodnota:</string>
 
 	
 <string name="tHelpBraille"><![CDATA[
@@ -18,16 +15,21 @@ Braillova písma má tečku na pozici 1).</p>
 <h3>Základní ovládání</h3>
 
 <p>Jednotlivé znaky Braillova písma se zadávají postupným označením pozic, standardně očíslovaných
-1 až 6, které jsou v daném znaku vystouplé nebo začerněné. Ve spodním řádku se ukazuje význam právě
-zadané kombinace, který může záviset na dříve zadaných znacích (např. číselný prefix) a na nastavení.
-Ťuknutím na toto políčko nebo na tlačítko <i>Přijmout</i> se zobrazený znak zapíše v poli <i>Řešení</i>
-a vstup se vyčistí pro zadání nového znaku.</p>
+1 až 6, které jsou v daném znaku vystouplé nebo začerněné. Zelené tlačítko vedle bodů ukazuje význam
+právě zadané kombinace, který může záviset na dříve zadaných znacích (např. číselný prefix) a na
+nastavení.
+Ťuknutím na něj se zobrazený znak zapíše do pole <i>Řešení</i> nahoře a vstup se vyčistí pro zadání
+nového znaku. Červené tlačítko maže nejdřív rozepsaný znak, potom poslední přijatý.</p>
+
+<p>Zadané znaky se ukazují v poli <i>Vstup</i>. Ťuknutím na ně je můžete zkopírovat, sdílet nebo uložit
+jako obrázek.</p>
 
 
 <h3>Šifrování</h3>
 
 <p>V záložce <i>Zašifrovat</i> můžete text převést do Braillova písma. Nabízí se grafická reprezentace
-pomocí bílých a černých teček, kterou lze následně exportovat jako obrázek, dále číselná reprezentace
+pomocí bílých a černých teček, kterou lze sdílet jako obrázek PNG nebo SVG, dále číselná
+reprezentace
 znaků (kombinací čísel 1 až 6), binární (6 číslic 0 nebo 1 pro bílou, resp. černou) a decimální,
 převedená z binární <i>v pořadí zleva doprava</i>.</p>
 
@@ -56,10 +58,14 @@ vkládání mezer</i>. Mezera je v poli <i>Řešení</i> vizuálně označena st
 
 <h3>Zadávání tahem</h3>
 
-<p>Zadávání znaků je možno výrazně urychlit zapnutím <i>zadávání tahem</i>. Při této variantě vstupu
-se body Braillova písma neoznačují postupným ťuknutím, ale souvislým přetažením špičky prstu přes
-všechny pozice, které mají být zvýrazněny. V okamžiku, kdy je tah přerušen, znak se okamžitě přijme
-do <i>Řešení</i> a vstupní plocha se vyčistí pro nový.</p>
+<p>Body Braillova písma není nutné označovat jen postupným ťuknutím: stačí špičkou prstu souvisle
+přejet přes všechny pozice, které mají být zvýrazněny. Tah pozice jen označuje, označenou pozici
+zrušíte ťuknutím. Znak je možno složit i z několika tahů a ťuknutí; přijmete ho tlačítkem, které
+ukazuje jeho význam.</p>
+
+<p>Zadávání je možno ještě urychlit volbou <i>Potvrdit po zadání tahem</i> v nastavení komponenty.
+V okamžiku, kdy zvednete prst, se znak přijme do <i>Řešení</i> a vstupní plocha se vyčistí pro nový.
+Celý znak je pak potřeba zadat jediným tahem.</p>
 
 <p>Při nechtěném označení pozice je možno ji opravit ťuknutím jiným prstem bez opuštění probíhajícího
 tahu. Takto je možno i snadno dosáhnout bodů, které netvoří s předchozími souvislou čáru (viz např.

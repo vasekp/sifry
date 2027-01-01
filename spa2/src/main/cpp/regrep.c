@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <pthread.h>
+#include <zlib.h>
 #include "pcre.h"
 
 #define PATSZ 256
@@ -59,7 +60,8 @@ JNIEXPORT void JNICALL Java_cz_absolutno_sifry_regexp_RegExpNative_swtch(JNIEnv 
 
 void setFN(JNIEnv *env, jstring jfn) {
 	const char *cfn = (*env)->GetStringUTFChars(env, jfn, 0);
-	strcpy(fn, cfn);
+	strncpy(fn, cfn, FNSZ-1);
+	fn[FNSZ-1] = 0;
 	(*env)->ReleaseStringUTFChars(env, jfn, cfn);
 }
 
@@ -158,8 +160,56 @@ void stopThread() {
 }
 
 
+/*
+ * Where the words come from: either an asset bundled in the package (fn is e.g. "raw/en.canon"), or, when fn starts
+ * with a slash, a downloaded dictionary in the app's private storage (gzip; plain text is read too).
+ */
+typedef struct {
+	AAsset *asset;
+	gzFile gz;
+} source;
+
+static int srcOpen(source *s, const char *name, int *sz) {
+	s->asset = NULL;
+	s->gz = NULL;
+	if(name[0] == '/') {
+		struct stat st;
+		if(stat(name, &st) != 0) return 0;
+		s->gz = gzopen(name, "rb");
+		if(!s->gz) return 0;
+		gzbuffer(s->gz, 1 << 16);
+		*sz = (int)st.st_size; /* progress is measured on the compressed file */
+	} else {
+		s->asset = AAssetManager_open(mgr, name, AASSET_MODE_STREAMING);
+		if(!s->asset) return 0;
+		*sz = AAsset_getLength(s->asset);
+	}
+	return 1;
+}
+
+static void srcClose(source *s) {
+	if(s->asset) AAsset_close(s->asset);
+	if(s->gz) gzclose(s->gz);
+}
+
+/* Like read(): number of bytes, 0 at the end, negative on error */
+static int srcRead(source *s, char *dst, int n) {
+	if(s->asset) return AAsset_read(s->asset, dst, n);
+	return gzread(s->gz, dst, n);
+}
+
+static int srcAtEnd(source *s) {
+	if(s->asset) return AAsset_getRemainingLength(s->asset) == 0;
+	return gzeof(s->gz);
+}
+
+static int srcPosition(source *s, int sz) {
+	if(s->asset) return sz - AAsset_getRemainingLength(s->asset);
+	return (int)gzoffset(s->gz);
+}
+
 void *thr(void *data) {
-	AAsset *a;
+	source a;
 	pattern *p = (pattern*)data;
 	int erroroffset;
 	char buf[LINESZ];
@@ -173,9 +223,8 @@ void *thr(void *data) {
 	}
 	memset(res, 0, sizeof(res));
 
-	/* Initialize asset and PCRE */
-	a = AAssetManager_open(mgr, fn, AASSET_MODE_STREAMING);
-	if(a == NULL) {
+	/* Initialize the source and PCRE */
+	if(!srcOpen(&a, fn, &size)) {
 		err = ERR_ASSET;
 		return NULL;
 	}
@@ -185,14 +234,13 @@ void *thr(void *data) {
 			if(!p[i].cmp) {
 				err = ERR_PCRE;
 				run = 0;
-				AAsset_close(a);
+				srcClose(&a);
 				return NULL;
 			}
 			p[i].extra = pcre_study(p[i].cmp, 0, &pcreerror);
 		}
 	}
 
-	size = AAsset_getLength(a);
 	o1 = 0;
 	o2 = 0;
 	while(!stop) {
@@ -208,7 +256,7 @@ void *thr(void *data) {
 				err = ERR_READ; /* Line too long */
 				break;
 			}
-			r = AAsset_read(a, buf+o2, LINESZ-o2);
+			r = srcRead(&a, buf+o2, LINESZ-o2);
 			if(r == 0) {
 				break; /* EOF */
 			} else if(r < 0) {
@@ -218,7 +266,7 @@ void *thr(void *data) {
 				o2 += r;
 			}
 		}
-		if(o1 == o2 && !AAsset_getRemainingLength(a)) break; /* EOF */
+		if(o1 == o2 && srcAtEnd(&a)) break; /* EOF */
 		if(err) break;
 		if(o3 == o1) continue; /* Empty line */
 
@@ -242,7 +290,7 @@ void *thr(void *data) {
 
 		/* Discard the line */
 		o1 = o3+1;
-		pos = size - AAsset_getRemainingLength(a);
+		pos = srcPosition(&a, size);
 	}
 
 	/* Free PCRE data and asset */
@@ -252,7 +300,7 @@ void *thr(void *data) {
 			if(p[i].cmp) pcre_free(p[i].cmp);
 		}
 	}
-	AAsset_close(a);
+	srcClose(&a);
 	run = 0;
 	/* Exit the thread */
 	return NULL;

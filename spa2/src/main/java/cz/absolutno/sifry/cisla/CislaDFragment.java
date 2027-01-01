@@ -8,17 +8,21 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
-import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
+
+import java.util.List;
 
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.Utils;
-import cz.absolutno.sifry.common.activity.AbstractDFragment;
+import cz.absolutno.sifry.common.activity.AbstractDecodeFragment;
 import cz.absolutno.sifry.common.alphabet.Alphabet;
+import cz.absolutno.sifry.common.history.DecodeHistory;
+import cz.absolutno.sifry.common.widget.ButtonView;
+import cz.absolutno.sifry.common.widget.PlacedLayout;
 
-public final class CislaDFragment extends AbstractDFragment {
+public final class CislaDFragment extends AbstractDecodeFragment {
 
     private TextView tvVstup;
     private TextView tvRes;
@@ -78,12 +82,10 @@ public final class CislaDFragment extends AbstractDFragment {
                 cvVstup.setLayout(mod, zaklad, itp);
                 if (mod == R.id.idCDPerm1 || mod == R.id.idCDPerm2) {
                     abc = abcPerm;
-                    getView().findViewById(R.id.spCDInterp).setVisibility(View.GONE);
-                    getView().findViewById(R.id.tvCDInterp).setVisibility(View.GONE);
+                    getView().findViewById(R.id.llCDInterp).setVisibility(View.INVISIBLE);
                 } else {
                     abc = abcPref;
-                    getView().findViewById(R.id.spCDInterp).setVisibility(View.VISIBLE);
-                    getView().findViewById(R.id.tvCDInterp).setVisibility(View.VISIBLE);
+                    getView().findViewById(R.id.llCDInterp).setVisibility(View.VISIBLE);
                 }
                 if (position != selItem) {
                     text = "";
@@ -119,9 +121,16 @@ public final class CislaDFragment extends AbstractDFragment {
         cvVstup = v.findViewById(R.id.cvCDVstup);
         cvVstup.setOnInputListener(new CislaView.OnInputListener() {
             public void onInput(int tag, String txt) {
-                if(mod == R.id.idCDCisla)
-                        setVstup(vstup * zaklad + tag);
-                else if(mod == R.id.idCDRim) {
+                if (tag == CislaView.CONFIRM)
+                    enter();
+                else if (tag == CislaView.DELETE)
+                    backspace();
+                else if (mod == R.id.idCDCisla) {
+                    // A number that would not fit is not taken.
+                    long x = (long) vstup * zaklad + tag;
+                    if (x <= Integer.MAX_VALUE)
+                        setVstup((int) x);
+                } else if(mod == R.id.idCDRim) {
                     text = text + txt;
                     setVstup(CislaConv.parseRoman(text));
                 } else if(mod == R.id.idCDPerm1 || mod == R.id.idCDPerm2) {
@@ -131,18 +140,62 @@ public final class CislaDFragment extends AbstractDFragment {
             }
         });
 
+        cvVstup.setOnRepeatListener(new ButtonView.OnRepeatListener() {
+            public boolean onRepeat(int tag) {
+                if (!hasDecodeInput())
+                    return false;
+                backspace();
+                return true;
+            }
+        });
+
         tvVstup = v.findViewById(R.id.tvCDVstup);
         tvVstup.setOnClickListener(enterListener);
 
         tvRes = v.findViewById(R.id.tvRes);
         tvRes.setOnClickListener(Utils.copyClickListener);
 
-        ImageView ivBsp = v.findViewById(R.id.ivBsp);
-        ivBsp.setOnClickListener(bspListener);
-        ivBsp.setOnLongClickListener(clearListener);
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(placer);
 
         return v;
     }
+
+    private final PlacedLayout.Placer placer = new PlacedLayout.Placer() {
+        public int place(PlacedLayout l, int w, int h) {
+            View selectors = l.findViewById(R.id.llCDVyber), solution = l.findViewById(R.id.llSolution);
+            View input = l.findViewById(R.id.llCDVstup);
+            boolean compact = l.isCompact(w, h);
+            int pad = l.dp(12), gap = l.dp(6), bottom = l.dp(8);
+            int rows = cvVstup.getRows(), gaps = (rows - 1) * gap;
+
+            int left, width, inputBottom;
+            if (compact) {
+                // The keypad takes the whole height on the right.
+                int key = Math.max((h - 2 * bottom - gaps) / rows, l.dp(30));
+                int keypad = Math.min(Math.max(Math.round(0.46f * w), l.dp(260)), l.dp(420)), height = rows * key + gaps;
+                l.put(cvVstup, w - pad - keypad, h - bottom - height, keypad, height);
+                left = pad;
+                width = w - 3 * pad - keypad;
+                inputBottom = h - bottom;
+            } else {
+                // Above the keypad there has to be room for the choices, the input and a few lines of the solution.
+                int column = Math.min(w, l.dp(640));
+                int key = Math.min(Math.max((h - l.dp(270) - gaps) / rows, l.dp(44)), l.dp(w > l.dp(600) ? 84 : 72));
+                int height = rows * key + gaps;
+                left = (w - column) / 2 + pad;
+                width = column - 2 * pad;
+                l.put(cvVstup, left, h - bottom - height, width, height);
+                inputBottom = h - 2 * bottom - height;
+            }
+            int y = bottom, height = l.heightOf(selectors, width);
+            l.put(selectors, left, y, width, height);
+            y += height + gap;
+            height = l.heightOf(input, width);
+            l.put(input, left, inputBottom - height, width, height);
+            l.put(solution, left, y, width, inputBottom - height - gap - y);
+            return h;
+        }
+    };
 
     @Override
     public boolean saveData(Bundle data) {
@@ -179,7 +232,12 @@ public final class CislaDFragment extends AbstractDFragment {
         nula = (itp == R.id.idCDPrimo0 || itp == R.id.idCDModulo0) && !(mod == R.id.idCDPerm1 || mod == R.id.idCDPerm2);
     }
 
+    private boolean canConfirm() {
+        return !(vstup == 0 && !nula);
+    }
+
     private void updateVstup() {
+        cvVstup.setCanConfirm(canConfirm());
         if (vstup == 0 && !nula) {
             tvVstup.setText("");
             return;
@@ -231,33 +289,48 @@ public final class CislaDFragment extends AbstractDFragment {
 
     private final OnClickListener enterListener = new OnClickListener() {
         public void onClick(View v) {
-            if (!(vstup == 0 && !nula))
-                reseni += znak();
-            tvRes.setText(reseni);
-            text = "";
-            setVstup(0);
+            enter();
         }
     };
 
-    private final OnClickListener bspListener = new OnClickListener() {
-        public void onClick(View v) {
-            if (vstup != 0) {
-                if(mod == R.id.idCDCisla)
-                    setVstup(vstup / zaklad);
-                else if(mod == R.id.idCDRim) {
-                    text = text.substring(0, text.length() - 1);
-                    setVstup(CislaConv.parseRoman(text));
-                } else if(mod == R.id.idCDPerm1 || mod == R.id.idCDPerm2) {
-                    text = text.substring(0, text.length() - 1);
-                    setVstup(CislaConv.parsePerm(text, mod));
-                }
-                return;
+    /** The number that is being entered goes to the solution as a letter. */
+    private void enter() {
+        if (canConfirm())
+            reseni += znak();
+        tvRes.setText(reseni);
+        text = "";
+        setVstup(0);
+    }
+
+    /** First the last digit of the number that is being entered, then the last letter of the solution. */
+    @Override
+    protected void backspace() {
+        if (vstup != 0) {
+            if (mod == R.id.idCDCisla)
+                setVstup(vstup / zaklad);
+            else if (mod == R.id.idCDRim) {
+                text = text.substring(0, text.length() - 1);
+                setVstup(CislaConv.parseRoman(text));
+            } else if (mod == R.id.idCDPerm1 || mod == R.id.idCDPerm2) {
+                text = text.substring(0, text.length() - 1);
+                setVstup(CislaConv.parsePerm(text, mod));
             }
-            if (reseni.length() == 0) return;
-            reseni = reseni.substring(0, reseni.length() - 1);
-            tvRes.setText(reseni);
+            return;
         }
-    };
+        if (reseni.length() == 0) return;
+        reseni = reseni.substring(0, reseni.length() - 1);
+        tvRes.setText(reseni);
+    }
+
+    @Override
+    protected boolean hasDecodeInput() {
+        return vstup != 0 || reseni.length() > 0;
+    }
+
+    @Override
+    protected List<DecodeHistory.Line> getSolutionLines() {
+        return oneLine(reseni);
+    }
 
     @Override
     protected String onCopy() {
@@ -265,7 +338,7 @@ public final class CislaDFragment extends AbstractDFragment {
     }
 
     @Override
-    protected void onClear() {
+    protected void clearDecode() {
         reseni = "";
         text = "";
         tvRes.setText("");

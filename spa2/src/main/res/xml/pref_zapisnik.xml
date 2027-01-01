@@ -7,4 +7,10 @@
         android:summary="@string/prefZAutoSummary"
         android:defaultValue="true" />
 
+    <CheckBoxPreference
+        android:key="pref_zap_gps"
+        android:title="@string/prefZGpsTitle"
+        android:summary="@string/prefZGpsSummary"
+        android:defaultValue="false" />
+
 </PreferenceScreen>

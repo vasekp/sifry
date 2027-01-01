@@ -5,7 +5,6 @@
     <string name="tTTitle">Zadejte šifru:</string>
     <string name="tTTvar">Uspořádání:</string>
     <string name="tTTab">Pracovní prostor (manipulujte jedním až třemi prsty):</string>
-    <string name="tTClearSol">Smazat řešení</string>
     <string name="tTClearTrf">Vrátit pohled</string>
 
     <string-array name="saTTvary">
@@ -35,8 +34,8 @@ ve kterých se mají písmena zadání přečíst nezměněná, jen v jiném po�
 <p>Do vstupního pole zadejte zašifrovaný text či vstup k zašifrování. Zvolte z nabídky, jak mají
 být písmena uspořádána pro přečtení v jiném pořadí. Nabízí se uspořádání bez formátu (pouze
 usnadňující výběr znaků a označení již jednou použitých), zarovnání do obdélníku nebo trojúhelníku.
-Způsob čtení vstupu záleží silně na nastavení (viz níže). Vstup potvrďte tlačítkem se šipkou nebo
-klávesou Enter.</p>
+Způsob čtení vstupu záleží silně na nastavení (viz níže). Vstup potvrďte tlačítkem s papírovou
+vlaštovkou nebo klávesou Enter.</p>
 
 <p>Po přijetí se vstup zobrazí v <i>Pracovním prostoru</i>. V závislosti na druhu uspořádání je
 možné zobrazení upravit pro snazší používání. V případě zobrazení bez formátování je možné zvětšit
@@ -63,13 +62,12 @@ můžete začít jednotlivá písmena vybírat dotykem. Každé vybrané písmen
 a obarví se zelenou barvou. Postupně je tak možné přečíst dle zavedeného principu celou tabulku
 a sledovat, která písmena už byla použita.</p>
 
-<p>Při každém výběru se také označí žlutě všechny ostatní výskyty stejného písmene (označení
+<p>Při každém výběru se také označí žlutě (ve světlém vzhledu oranžově) všechny ostatní výskyty
+stejného písmene (označení
 zmizí při výběru nového znaku). To je vhodné u šifer, které ve skutečnosti nejsou transpoziční, ale
 grafické, a ve vhodném uspořádání polohy stejných písmen vykreslí nějaký tvar. </p>
 
-<p>V současné verzi aplikace není možné písmeno zaznamenané omylem smazat. Kliknutí na tlačítko
-<i>BackSpace</i> vymaže celé řešení a obarví všechna písmena v tabulce zpět na bílo (nepoužité).
-Tvar rozložení zůstane zachovaný.</p>
+<p>Písmeno zaznamenané omylem lze vzít zpět klepnutím na tlačítko <i>BackSpace</i> vedle řešení: odebere se poslední písmeno a v tabulce se obarví zpět jako nepoužité. Dlouhé stisknutí tlačítka vymaže celé řešení a obarví všechna písmena v tabulce zpět jako nepoužitá. Tvar rozložení zůstane zachovaný.</p>
 
 
 <h3>Příklad použití</h3>

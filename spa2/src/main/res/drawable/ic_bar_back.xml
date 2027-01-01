@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The arrow in the bar of the settings, the help and so on, in the same place as in the bar of a pane. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_arrow_back"
+    android:insetLeft="12dp"
+    android:insetRight="20dp" />

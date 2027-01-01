@@ -18,8 +18,8 @@
     <string name="prefAbcXTitle">Počítat do abecedy X</string>
     <string name="prefAbcXSummary">Zrušte zaškrtnutí pro vyřazení X z abecedy</string>
 
-    <string name="prefBGestureTitle">Zadávání tahem</string>
-    <string name="prefBGestureSummary">Urychlení zadávání přejetím prstu přes černé tečky</string>
+    <string name="prefBGestureTitle">Potvrdit po zadání tahem</string>
+    <string name="prefBGestureSummary">Znak se přijme hned, jakmile zvednete prst</string>
 
     <string name="prefBSpaceTitle">Umožnit vkládání mezer</string>
     <string name="prefBSpaceSummary">Mezeru vložíte do vstupu kliknutím na prázdný Braillův znak</string>
@@ -54,6 +54,8 @@
 
     <string name="prefZAutoTitle">Číslovat automaticky</string>
     <string name="prefZAutoSummary">Nová stanoviště nazývat "Stanoviště 1, 2, …"</string>
+    <string name="prefZGpsTitle">Automaticky doplnit GPS</string>
+    <string name="prefZGpsSummary">Nové stanoviště si hned po založení zjistí aktuální polohu</string>
 
     <string name="prefREDictionaryTitle">Slovník</string>
 

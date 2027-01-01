@@ -2,9 +2,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <string name="cptBraille">Braille</string>
-    <string name="tBDTitul">Mark the positions of the raised dots:</string>
-    <string name="tBDVse">Assignment – click to accept:</string>
-    <string name="tBDVseTah">Assignment:</string>
 	
 	
 <string name="tHelpBraille"><![CDATA[
@@ -18,17 +15,22 @@ have a dot at position 1).</p>
 <h3>Basic usage</h3>
 
 <p>Taking one Braille character at a time, mark the raised, or black, dots by touching the appropriate
-numbered positions. You will see the assignment of the displayed combination of the dots in the lower
-part of the screen as you enter the character. Note that the interpretation may change with the
+numbered positions. The green button next to the dots shows the meaning of the current combination
+as you enter the character. Note that the interpretation may change with the
 preferences and context, e.g., some characters are interpreted as digits after the digit prefix.
-Tapping on the proposed character (or the <i>Enter</i> button) appends it to the <i>Plaintext</i>
-field below and cleans the input area for a new character.</p>
+Tap the button to append the character to the <i>Plaintext</i> field above and to clean the input
+area for a new one. The red button deletes the character being entered first, then the last accepted
+one.</p>
+
+<p>The entered characters are shown in the <i>Input</i> field. Tap them to copy, share or save them as
+a picture.</p>
 
 
 <h3>Encryption</h3>
 
-<p>The <i>Encrypt</i> tab allows to encode a plaintext in Braille. The encodings available are
-the direct graphical representation, numeric representation using a combination of the digits 1
+<p>The <i>Encrypt</i> tab allows to encode a plaintext in Braille. The encodings available are the
+direct graphical representation, which can be shared as a PNG or SVG picture, numeric representation
+using a combination of the digits 1
 through 6, binary (first bit = position 1 etc.), and the latter converted to decimal in <i>least
 significant bit first</i> order.</p>
 
@@ -52,11 +54,13 @@ where it is represented by a center dot (·).</p>
 
 <h3>Swipe input</h3>
 
-<p>The speed of Braille input can be enhanced significantly by switching to the <i>Swipe input</i>
-in the preferences. Here, instead of marking the selected dots one by one, one performs a swipe gesture
-crossing all the positions one would like to mark. At the moment of breaking the gesture by lifting
-the finger, or stylus, the character is immediately accepted into the plaintext and the input surface
-wiped.</p>
+<p>The dots need not be marked one by one: you can also swipe over all the positions you would like
+to mark. A swipe only marks; tap a marked position to clear it. A character can be put together from
+several swipes and taps, and accepted with the button that shows its meaning.</p>
+
+<p>The input is even faster with <i>Confirm after a swipe</i> on in the preferences. At the moment you
+lift the finger, or stylus, the character is accepted into the plaintext and the input surface wiped.
+The whole character then has to be entered in a single swipe.</p>
 
 <p>When an unwanted position is erroneously marked during the swipe input, it can be cleared by tapping
 it with a different finger while not breaking the ongoing swipe. The same trick can be used to mark

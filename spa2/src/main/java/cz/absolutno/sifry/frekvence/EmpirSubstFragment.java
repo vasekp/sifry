@@ -168,7 +168,7 @@ public final class EmpirSubstFragment extends AbstractDFragment {
 
         if (llTabulka.getChildCount() != cnt) {
             llTabulka.removeAllViews();
-            LayoutInflater inflater = App.getInflater();
+            LayoutInflater inflater = LayoutInflater.from(llTabulka.getContext());
             for (int i = 0; i < cnt; i++)
                 inflater.inflate(R.layout.esubs_item, llTabulka);
         }

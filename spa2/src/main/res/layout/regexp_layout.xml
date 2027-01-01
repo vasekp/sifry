@@ -1,139 +1,161 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!--
+  The filters on top, the words found below them; on a phone on its side the words are on the right. The places:
+  RegExpDFragment.
+-->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:defaultFocusHighlightEnabled="false"
+    android:focusableInTouchMode="true">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tRDFiltry" />
-
-    <TableLayout
+    <LinearLayout
+        android:id="@+id/llInput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <TableRow
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tRDFiltry" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical">
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <ToggleButton
                 android:id="@+id/cbRDFiltr1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
+                android:layout_marginRight="8dp"
                 android:checked="true"
-                android:textOn="@string/tRDObsahuje"
-                android:textOff="@string/tRDNeobsahuje" />
+                android:minWidth="114dp"
+                android:textOff="@string/tRDNeobsahuje"
+                android:textOn="@string/tRDObsahuje" />
 
             <EditText
                 android:id="@+id/etRDFiltr1"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.0"
-                android:layout_gravity="center_vertical"
-                android:imeOptions="flagNoExtractUi"
-                android:typeface="monospace"
-                android:inputType="textNoSuggestions">
+                android:layout_weight="1"
+                android:imeOptions="flagNoExtractUi|actionNext"
+                android:inputType="textNoSuggestions"
+                android:typeface="monospace" />
 
-                <requestFocus />
+        </LinearLayout>
 
-            </EditText>
-
-        </TableRow>
-
-        <TableRow
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical">
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <ToggleButton
                 android:id="@+id/cbRDFiltr2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
+                android:layout_marginRight="8dp"
                 android:checked="true"
-                android:textOn="@string/tRDObsahuje"
-                android:textOff="@string/tRDNeobsahuje" />
+                android:minWidth="114dp"
+                android:textOff="@string/tRDNeobsahuje"
+                android:textOn="@string/tRDObsahuje" />
 
             <EditText
                 android:id="@+id/etRDFiltr2"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.0"
-                android:layout_gravity="center_vertical"
-                android:imeOptions="flagNoExtractUi"
-                android:typeface="monospace"
-                android:inputType="textNoSuggestions" />
+                android:layout_weight="1"
+                android:imeOptions="flagNoExtractUi|actionNext"
+                android:inputType="textNoSuggestions"
+                android:typeface="monospace" />
 
-        </TableRow>
+        </LinearLayout>
 
-        <TableRow
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical">
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <ToggleButton
                 android:id="@+id/cbRDFiltr3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
+                android:layout_marginRight="8dp"
                 android:checked="true"
-                android:textOn="@string/tRDObsahuje"
-                android:textOff="@string/tRDNeobsahuje" />
+                android:minWidth="114dp"
+                android:textOff="@string/tRDNeobsahuje"
+                android:textOn="@string/tRDObsahuje" />
 
             <EditText
                 android:id="@+id/etRDFiltr3"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.0"
-                android:layout_gravity="center_vertical"
-                android:imeOptions="flagNoExtractUi"
-                android:typeface="monospace"
-                android:inputType="textNoSuggestions" />
+                android:layout_weight="1"
+                android:imeOptions="flagNoExtractUi|actionSearch"
+                android:inputType="textNoSuggestions"
+                android:typeface="monospace" />
 
-        </TableRow>
+        </LinearLayout>
 
-    </TableLayout>
+        <Button
+            android:id="@+id/btRDGo"
+            style="@style/ProminentButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:minWidth="124dp"
+            android:text="@string/tRDHledej" />
 
-    <Button
-        android:id="@+id/btRDGo"
-        android:layout_width="100dp"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:text="@string/tRDHledej" />
+    </LinearLayout>
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/llOutput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tRDPocet" />
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvRDPocet"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:textAppearance="?android:attr/textAppearanceMedium" />
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tRDPocet" />
 
-    <ProgressBar
-        android:id="@+id/pbRDProgress"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:max="1000"
-        android:visibility="gone" />
+        <TextView
+            android:id="@+id/tvRDPocet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="28dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:textColor="@color/priColor"
+            android:textSize="20sp" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tRDVysledky" />
+        <ProgressBar
+            android:id="@+id/pbRDProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="1000"
+            android:visibility="gone" />
 
-    <ExpandableListView
-        android:id="@+id/elRDResults"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0" />
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tRDVysledky" />
 
-</LinearLayout>
+        <cz.absolutno.sifry.common.widget.GroupListView
+            android:id="@+id/elRDResults"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+</cz.absolutno.sifry.common.widget.PlacedLayout>

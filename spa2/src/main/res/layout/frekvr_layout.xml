@@ -3,7 +3,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="12dp">
 
     <LinearLayout
         android:id="@+id/llFRAbcVar"
@@ -12,8 +13,7 @@
         android:orientation="vertical">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/Caption"
             android:text="@string/tFRAbcVar" />
 
         <Spinner
@@ -25,8 +25,7 @@
     </LinearLayout>
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        style="@style/Caption"
         android:text="@string/tFRSort" />
 
     <Spinner
@@ -36,11 +35,10 @@
         android:entries="@array/saFRSort" />
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        style="@style/Caption"
         android:text="@string/tFRTab" />
 
-    <ExpandableListView
+    <cz.absolutno.sifry.common.widget.GroupListView
         android:id="@+id/elFRMain"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />

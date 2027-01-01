@@ -2,7 +2,6 @@
 <resources>
 
     <string name="cptSemafor">Semaphore</string>
-    <string name="tSmDTitul">Mark two directions:</string>
     <string name="tSmDNavrhy">Suggestions:</string>
 
     <string name="patSmVPosun" translatable="false">%1$s+ %2$d (– %3$d)</string>
@@ -26,6 +25,9 @@ or in a swipe.</p>
 in that direction are listed as suggestions. Aside from tapping the second circle, a character
 can be selected from these suggestions.</p>  
 
+<p>The entered characters are shown in the <i>Input</i> field as figures with flags. Tap them to copy,
+share or save them as a picture.</p>
+
 
 <h3>Variants</h3>
 
@@ -44,7 +46,7 @@ of the variants.</p>
 
 <p>The <i>Encrypt</i> tab can be used to encode an input string into the semaphore alphabet.
 The output can be obtained in a graphical or numeric representation. The former can be exported
-as a PNG file (in black on white background), the latter in plain text, which might be more
+as a PNG or SVG file (in black on white background), the latter in plain text, which might be more
 useful if further processed. In the numeric representation, each character is converted to
 a pair of digits in the range 1 through 8 where the numbering is chosen so that A, B, C, …, G
 correspond to 12, 13, 14, …, 18.</p>
@@ -62,7 +64,7 @@ in the preferences so that it stays unrecognized and the switching to numeric mo
 <h3>Tips and tricks</h3>
 
 <p>If the numeric mode is entered by mistake and you wish to exit it promptly instead of
-remembering the character sign, use <i>BackSpace</i>.</p>
+remembering the character sign, delete the number sign with the red key.</p>
 ]]></string>
 
 

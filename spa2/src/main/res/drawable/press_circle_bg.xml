@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same for the small round buttons -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/mainSoftColor" />
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

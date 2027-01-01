@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The line between the rows of a card: it does not reach to the edges. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="8dp"
+    android:insetRight="8dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/dividerColor" />
+    </shape>
+</inset>

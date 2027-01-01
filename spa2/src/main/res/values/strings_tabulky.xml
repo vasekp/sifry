@@ -32,6 +32,9 @@ These can be read directly or stored in the <i>Plaintext</i> field by clicking a
 is not only useful to for easy reading of the decoded message as a whole but also used as
 input when the <i>Variants</i> tab is open.</p>
 
+<p>The entered symbols of the pigpen ciphers and the Polybius square are shown in the <i>Input</i>
+field. Tap them to copy, share or save them as a picture.</p>
+
 
 <h5>3×3 + 2×2 layout</h5>
 
@@ -89,8 +92,9 @@ on both \"7\" and \"9\" make the correct orientation unambiguous.</p>
 <p>The <i>Encrypt</i> tab gives the possibility to encrypt plaintext by the enlisted methods. The details
 depend on the current layout:</p>
 
-<p><b>3×3×3 layout</b>: graphical representation (white on black, in exported bitmaps black on white),
-coordinates in the row–column–dot position (L–C–R dot variant) or grid–row–column (0/1/2 dots variant)
+<p><b>3×3×3 layout</b>: graphical representation (as with the other two grids below, it can be
+shared as a PNG or SVG picture, always black on white), coordinates in the row–column–dot position
+(L–C–R dot variant) or grid–row–column (0/1/2 dots variant)
 order and trifid cipher using two possible orderings: row–column–dot and column–row–dot (L–C–R) or
 grid–row–column and grid–column–row (0/1/2).</p>
 

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the bar of every pane has for the panes themselves; which of these items show depends on the layout. -->
+<menu xmlns:tools="http://schemas.android.com/tools"
+      xmlns:android="http://schemas.android.com/apk/res/android"
+      tools:ignore="AppCompatResource">
+
+    <!-- Belongs to the logbook, but it stands next to the switch of the panes. -->
+    <item
+        android:id="@+id/mCtxTeam"
+        android:title="@string/tZTeamTitle"
+        android:icon="@drawable/ic_team_off"
+        android:visible="false"
+        android:showAsAction="always"
+        tools:ignore="UnusedAttribute"/>
+
+    <item
+        android:id="@+id/mPaneSwitch"
+        android:title="@string/tPaneSwitch"
+        android:actionLayout="@layout/pane_switch"
+        android:showAsAction="always"
+        tools:ignore="UnusedAttribute"/>
+
+    <item
+        android:id="@+id/mPaneOpenBoth"
+        android:title="@string/tPaneOpenBoth"
+        android:icon="@drawable/ic_pane_both"
+        android:showAsAction="ifRoom"
+        tools:ignore="UnusedAttribute"/>
+
+    <item
+        android:id="@+id/mPaneClose"
+        android:title="@string/tPaneClose"
+        android:icon="@drawable/ic_pane_close_left"
+        android:showAsAction="always"
+        tools:ignore="UnusedAttribute"/>
+
+    <item
+        android:id="@+id/mPaneSwap"
+        android:title="@string/tPaneSwap"
+        android:showAsAction="never"
+        tools:ignore="UnusedAttribute"/>
+
+</menu>

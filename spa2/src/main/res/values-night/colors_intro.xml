@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The first picture of the dark video is black. -->
+    <color name="introBackground">#FF000000</color>
+</resources>

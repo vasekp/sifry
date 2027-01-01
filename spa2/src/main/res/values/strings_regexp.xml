@@ -16,12 +16,14 @@
 
 <p>This component offers searching for words matching a set of criteria, given by regular
 expressions. Some prior knowledge of regular expression syntax is expected of the user.</p>
+<p>The English dictionary has about 89 thousand words, the Czech one 4.3 million. Switch between
+them with the <i>Dictionary data</i> option in the settings of the component.</p>
 
 
 <h3>Basic usage</h3>
 
-<p>There can be up to three concurrent criteria set to filter the overall database counting ca.
-90 thousand English words. Words matching all of the expressions simultaneously will be sought.
+<p>There can be up to three concurrent criteria set to filter the words of the dictionary. Words
+matching all of the expressions simultaneously will be sought.
 The regular expressions should <i>not</i> be enclosed between a pair of slashes (as is usual in
 some contexts). A toggle button next to each filter can be used to negate the action of the
 regular expression (i.e. to search for words not matching it). In order to remove a filter,
@@ -38,6 +40,14 @@ etc. characters classes accordingly.</p>
 <p>If the number of results is too large, only the first 10000 matches will be shown in the list.</p>
 
 
+<h3>Downloading the Czech dictionary</h3>
+<p>Because of its licence, the Czech dictionary does not ship with the app. When it is selected (the
+default for Czech) and is not on the device yet, the app offers to download it (about 17 MB) instead
+of the filters: it is downloaded from the internet only once, checked, and kept on the device, so no
+internet connection is needed afterwards. A download can be cancelled and repeated after an error.
+The <i>Settings</i> (menu at the top right) have a <i>Czech dictionary</i> item for downloading the
+dictionary or deleting it to free up space. The English dictionary is part of the app and does not
+need to be downloaded.</p>
 <h3>Format of the dictionary</h3>
 
 <p>Every entry of the dictionary follows the pattern:<br/>
@@ -102,5 +112,26 @@ Words with no repeating letters:<br/>
     </string-array>
 
     <string name="pref_re_dictionary_default">en.canon</string>
+
+    <!-- The Czech dictionary is not shipped with the app because of its licence; it is downloaded on request. -->
+    <string name="tDictCsTitle">Czech dictionary</string>
+    <string name="tDictNeedTitle">The Czech dictionary has not been downloaded</string>
+    <string name="tDictNeedBody">The app does not include it because of its licence. It is downloaded from the internet only once (%1$s) and then stays on this device.</string>
+    <string name="tDictDownload">Download (%1$s)</string>
+    <string name="tDictDownloading">Downloading… %1$s of %2$s</string>
+    <string name="tDictVerifying">Checking the downloaded file…</string>
+    <string name="tDictCancel">Cancel</string>
+    <string name="tDictRetry">Try again</string>
+    <string name="tDictInstalled">Downloaded, takes up %1$s on this device</string>
+    <string name="tDictNotInstalled">Not downloaded yet</string>
+    <string name="tDictDelete">Delete from this device</string>
+    <string name="tDictDeleteQ">Delete the Czech dictionary?</string>
+    <string name="tDictDeleteInfo">This frees up %1$s. You can download it again later.</string>
+    <string name="tDictLicenseNote">The dictionary is based on the Czech dictionary for ispell (Petr Kolář, Tomáš Čermák) and is licensed under the GNU GPL version 2. The full text is in About &gt; License.</string>
+    <string name="tDictErrOffline">The download failed: the server could not be reached. Check your internet connection and try again.</string>
+    <string name="tDictErrHttp">The download failed: the server replied with an error (%1$d).</string>
+    <string name="tDictErrCorrupt">The downloaded file is damaged or is not the expected one. Please try again.</string>
+    <string name="tDictErrSpace">The download failed: there is not enough free space on the device.</string>
+    <string name="tDictErrOther">The download failed: %1$s</string>
 
 </resources>

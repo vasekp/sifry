@@ -1,6 +1,6 @@
 package cz.absolutno.sifry.frekvence;
 
-import android.annotation.SuppressLint;
+import android.content.Context;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.KeyEvent;
@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ExpandableListView;
 import android.widget.TextView;
@@ -17,6 +18,8 @@ import android.widget.ToggleButton;
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.common.activity.AbstractDFragment;
+import cz.absolutno.sifry.common.widget.InputPlacer;
+import cz.absolutno.sifry.common.widget.PlacedLayout;
 
 public final class FrekvDFragment extends AbstractDFragment {
 
@@ -35,14 +38,14 @@ public final class FrekvDFragment extends AbstractDFragment {
         vstup = v.findViewById(R.id.etFDVstup);
         vstup.setOnEditorActionListener(new OnEditorActionListener() {
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
-                zpracuj();
+                submit();
                 return true;
             }
         });
 
         v.findViewById(R.id.ivGo).setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
-                zpracuj();
+                submit();
             }
         });
 
@@ -51,7 +54,42 @@ public final class FrekvDFragment extends AbstractDFragment {
         adapter = new FrekvExpListAdapter();
         ((ExpandableListView) v.findViewById(R.id.elFDFrekv)).setAdapter(adapter);
 
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(new InputPlacer());
+        hideKeyboardOnDrag(v.findViewById(R.id.elFDFrekv));
         return v;
+    }
+
+    @Override
+    public void onViewStateRestored(Bundle savedInstanceState) {
+        super.onViewStateRestored(savedInstanceState);
+        setAuto(((ToggleButton) requireView().findViewById(R.id.tgFDAuto)).isChecked());
+    }
+
+    @Override
+    protected View getFocusField() {
+        return vstup;
+    }
+
+    /** Who comes back to the pane with a text already analysed came to look at the results, not to write. */
+    @Override
+    protected void onPaneShown() {
+        if (vstup != null && vstup.length() == 0)
+            super.onPaneShown();
+    }
+
+    /** Takes the keyboard away, so that all the results can be seen. */
+    private void submit() {
+        hideKeyboard();
+        zpracuj();
+    }
+
+    /** Common words: the keyboard corrects them and starts sentences with a capital letter; otherwise it only writes. */
+    private void setAuto(boolean auto) {
+        submitByEnter(vstup, auto ? InputType.TYPE_TEXT_FLAG_AUTO_CORRECT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                : InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        InputMethodManager imm = (InputMethodManager) requireContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null)
+            imm.restartInput(vstup);
     }
 
     private void zpracuj() {
@@ -66,15 +104,9 @@ public final class FrekvDFragment extends AbstractDFragment {
         return true;
     }
 
-    @SuppressLint("InlinedApi")
     private final OnClickListener autoListener = new OnClickListener() {
         public void onClick(View v) {
-            if (((ToggleButton) v).isChecked())
-                vstup.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE |
-                        InputType.TYPE_TEXT_FLAG_AUTO_CORRECT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-            else
-                vstup.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE |
-                        InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+            setAuto(((ToggleButton) v).isChecked());
         }
     };
 

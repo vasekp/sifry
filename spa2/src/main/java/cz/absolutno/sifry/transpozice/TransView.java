@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat;
 import android.util.AttributeSet;
 import android.view.View;
 
+import java.util.ArrayList;
 import java.util.BitSet;
 
 import cz.absolutno.sifry.R;
@@ -31,6 +32,8 @@ public abstract class TransView extends View {
     private final int priColor, selColor, usedColor, bothColor;
     private BitSet bsUsed = new BitSet();
     private String mark = null;
+    /** The letters picked so far, in the order in which they were picked. */
+    private ArrayList<Integer> picks = new ArrayList<>();
 
     private final Paint p;
 
@@ -80,24 +83,43 @@ public abstract class TransView extends View {
         mark = null;
         if (ix < 0) return;
         bsUsed.set(ix);
+        picks.add(ix);
+        mark = chr(ix);
+        invalidate();
+        if (oil != null)
+            oil.onInput(mark);
+    }
+
+    private String chr(int ix) {
         StringParser sp = abc.getStringParser(s);
         if (ignoreNP) {
             int ord = -1, i = 0;
             while (i <= ix && (ord = sp.getNextOrd()) != StringParser.EOF)
                 if (ord >= 0) i++;
-            mark = abc.chr(ord);
+            return abc.chr(ord);
         } else {
             for (int i = 0; i < ix; i++)
                 sp.getNextOrd();
             int ord = sp.getNextOrd();
             if (ord >= 0)
-                mark = abc.chr(ord);
+                return abc.chr(ord);
             else
-                mark = String.valueOf(sp.getLastChar());
+                return String.valueOf(sp.getLastChar());
         }
+    }
+
+    /**
+     * Takes back the letter picked last: it is unused again (unless it was picked before too) and the letter picked before
+     * it is marked. Returns the letter, null when there is none.
+     */
+    public String backspace() {
+        if (picks.isEmpty())
+            return null;
+        int ix = picks.remove(picks.size() - 1);
+        bsUsed.set(ix, picks.contains(ix));
+        mark = picks.isEmpty() ? null : chr(picks.get(picks.size() - 1));
         invalidate();
-        if (oil != null)
-            oil.onInput(mark);
+        return chr(ix);
     }
 
     final int getLength() {
@@ -110,6 +132,7 @@ public abstract class TransView extends View {
     public void clearMarks() {
         mark = null;
         bsUsed.clear();
+        picks.clear();
         invalidate();
     }
 
@@ -198,6 +221,7 @@ public abstract class TransView extends View {
 
         private String s, mark;
         private BitSet bsUsed;
+        private ArrayList<Integer> picks;
 
         SavedState(Parcelable in) {
             super(in);
@@ -207,13 +231,16 @@ public abstract class TransView extends View {
             s = tv.s;
             mark = tv.mark;
             bsUsed = tv.bsUsed;
+            picks = tv.picks;
         }
 
+        @SuppressWarnings("unchecked")
         SavedState(Parcel in) {
             super(in);
             s = in.readString();
             mark = in.readString();
             bsUsed = (BitSet) in.readSerializable();
+            picks = (ArrayList<Integer>) in.readSerializable();
         }
 
         @Override
@@ -222,12 +249,14 @@ public abstract class TransView extends View {
             dest.writeString(s);
             dest.writeString(mark);
             dest.writeSerializable(bsUsed);
+            dest.writeSerializable(picks);
         }
 
         void apply(TransView tv) {
             tv.setText(s);
             tv.mark = mark;
             tv.bsUsed = bsUsed;
+            tv.picks = picks;
             tv.invalidate();
         }
 

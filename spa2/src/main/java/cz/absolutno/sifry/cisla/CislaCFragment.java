@@ -113,7 +113,7 @@ public final class CislaCFragment extends AbstractCFragment {
 
         public View getGroupView(int groupPosition, boolean isExpanded, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.gen_group_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_group_item, parent, false);
             ((TextView) convertView).setText(getGroup(groupPosition));
             return convertView;
         }
@@ -183,7 +183,7 @@ public final class CislaCFragment extends AbstractCFragment {
         public View getChildView(int groupPosition, int childPosition,
                                  boolean isLastChild, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.gen_list_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_child_item, parent, false);
             ((TextView) convertView.findViewById(R.id.desc)).setText(getChildDesc(groupPosition, childPosition));
             ((TextView) convertView.findViewById(R.id.cont)).setText(getChild(groupPosition, childPosition));
             return convertView;

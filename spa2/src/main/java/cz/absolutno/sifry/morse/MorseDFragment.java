@@ -1,26 +1,28 @@
 package cz.absolutno.sifry.morse;
 
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.core.content.ContextCompat;
+
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 import cz.absolutno.sifry.Utils;
-import cz.absolutno.sifry.common.activity.AbstractDFragment;
+import cz.absolutno.sifry.common.activity.AbstractDecodeFragment;
+import cz.absolutno.sifry.common.history.DecodeHistory;
 import cz.absolutno.sifry.common.widget.ButtonView.OnInputListener;
+import cz.absolutno.sifry.common.widget.PlacedLayout;
 
-public final class MorseDFragment extends AbstractDFragment {
+public final class MorseDFragment extends AbstractDecodeFragment {
 
     private TextView vstup;
     private MorseLA adapter;
@@ -42,18 +44,9 @@ public final class MorseDFragment extends AbstractDFragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        FrameLayout fl = new FrameLayout(getActivity());
-        fl.addView(inflateView(inflater, fl));
-        return fl;
-    }
-
-    private View inflateView(LayoutInflater inflater, ViewGroup container) {
         View v = inflater.inflate(R.layout.morsed_layout, container, false);
 
         vstup = v.findViewById(R.id.tvMDVstup);
-        ImageView ivBsp = v.findViewById(R.id.ivBsp);
-        ivBsp.setOnClickListener(bspListener);
-        ivBsp.setOnLongClickListener(clearListener);
 
         ((MorseView) v.findViewById(R.id.mvMDVstup)).setOnInputListener(new OnInputListener() {
             public void onInput(int tag, String text) {
@@ -64,29 +57,78 @@ public final class MorseDFragment extends AbstractDFragment {
 
         ((ListView) v.findViewById(R.id.lvMDReseni)).setAdapter(adapter);
         ((ListView) v.findViewById(R.id.lvMDReseni)).setOnItemClickListener(Utils.copyItemClickListener);
+        ((PlacedLayout) v.findViewById(R.id.plMain)).setPlacer(placer);
         return v;
     }
 
-    @Override
-    public void onConfigurationChanged(Configuration newConfig) {
-        super.onConfigurationChanged(newConfig);
+    private final PlacedLayout.Placer placer = new PlacedLayout.Placer() {
+        public int place(PlacedLayout l, int w, int h) {
+            View inputCaption = l.findViewById(R.id.tvMDInputCaption), input = l.findViewById(R.id.llMDInput);
+            View results = l.findViewById(R.id.llMDResults), keysCaption = l.findViewById(R.id.tvMDKeysCaption);
+            MorseView keys = l.findViewById(R.id.mvMDVstup);
+            View delete = l.findViewById(R.id.btDelete);
+            boolean compact = l.isCompact(w, h);
+            int pad = l.dp(12), gap = l.dp(6), width = w - 2 * pad;
 
-        ViewGroup vp = (ViewGroup) getView();
-        assert vp != null;
-        CharSequence vstup = ((TextView) vp.findViewById(R.id.tvMDVstup)).getText();
-        vp.removeAllViews();
-        View v = inflateView(App.getInflater(), vp);
-        vp.addView(v);
-        ((TextView) vp.findViewById(R.id.tvMDVstup)).setText(vstup);
-    }
+            keys.setOneRow(compact);
+            int keysHeight = keys.getKeysHeight(), side = keys.getDeleteSide();
+            int keysWidth = compact ? width : Math.min(width, l.dp(600));
+            int keysLeft = (w - keysWidth) / 2, keysTop = h - l.dp(8) - keysHeight;
+            l.put(keys, keysLeft, keysTop, keysWidth, keysHeight);
+            l.put(delete, keysLeft + keysWidth - side, keysTop + keysHeight - side, side, side);
+            int captionHeight = l.heightOf(keysCaption, width);
+            int bottom = keysTop - gap - captionHeight;
+            l.put(keysCaption, pad, bottom, width, captionHeight);
+            bottom -= gap;
 
-    private final OnClickListener bspListener = new OnClickListener() {
-        public void onClick(View v) {
-            if (vstup.length() > 0)
-                vstup.setText(vstup.getText().subSequence(0, vstup.length() - 1));
-            adapter.removeLast();
+            int inputCaptionHeight = l.heightOf(inputCaption, width);
+            if (compact) {
+                int half = w / 2, top = l.dp(4), columnWidth = half - 2 * pad;
+                l.put(results, pad, top, columnWidth, bottom - top);
+                l.put(inputCaption, half + pad, top, columnWidth, inputCaptionHeight);
+                top += inputCaptionHeight;
+                l.put(input, half + pad, top, columnWidth, bottom - top);
+            } else {
+                int y = pad;
+                l.put(inputCaption, pad, y, width, inputCaptionHeight);
+                y += inputCaptionHeight;
+                // A long input scrolls when it would leave nothing for the solution.
+                int inputHeight = Math.min(l.heightOf(input, width), Math.max((bottom - y) * 2 / 5, l.dp(44)));
+                l.put(input, pad, y, width, inputHeight);
+                y += inputHeight + gap;
+                l.put(results, pad, y, width, bottom - y);
+            }
+            return h;
         }
     };
+
+    @Override
+    protected void backspace() {
+        if (vstup.length() > 0)
+            vstup.setText(vstup.getText().subSequence(0, vstup.length() - 1));
+        adapter.removeLast();
+    }
+
+    @Override
+    protected boolean hasDecodeInput() {
+        return adapter.hasInput();
+    }
+
+    @Override
+    protected void clearDecode() {
+        vstup.setText("");
+        adapter.clear();
+    }
+
+    @Override
+    protected List<DecodeHistory.Line> getSolutionLines() {
+        return adapter.getLines();
+    }
+
+    @Override
+    protected void showHistory(List<DecodeHistory.Entry> entries) {
+        adapter.setHistory(entries);
+    }
 
     @Override
     public void loadData(Bundle data) {
@@ -95,16 +137,8 @@ public final class MorseDFragment extends AbstractDFragment {
 
     @Override
     public boolean saveData(Bundle data) {
-        if (adapter.getCount() == 0)
-            return false;
-        data.putString(App.VSTUP, adapter.getItem(0));
+        data.putString(App.VSTUP, adapter.decodeRaw(false, false));
         return true;
-    }
-
-    @Override
-    protected void onClear() {
-        vstup.setText("");
-        adapter.clear();
     }
 
     @Override
@@ -125,10 +159,14 @@ public final class MorseDFragment extends AbstractDFragment {
     }
 
 
+    /** The variants of the solution and below them the deleted ones (all the variants of each), when they are shown. */
     private static final class MorseLA extends BaseAdapter {
 
         private final String[] varianty;
         private ArrayList<Integer> raw = new ArrayList<>();
+        private final ArrayList<DecodeHistory.Line> history = new ArrayList<>();
+        /** The positions in {@link #history} where another solution begins. */
+        private final ArrayList<Integer> starts = new ArrayList<>();
         private final MorseDecoder md = new MorseDecoder();
 
         MorseLA() {
@@ -136,12 +174,27 @@ public final class MorseDFragment extends AbstractDFragment {
         }
 
         void load(ArrayList<Integer> raw) {
-            this.raw = raw;
+            this.raw = raw != null ? raw : new ArrayList<Integer>();
             notifyDataSetChanged();
         }
 
+        void setHistory(List<DecodeHistory.Entry> entries) {
+            history.clear();
+            starts.clear();
+            if (entries != null)
+                for (DecodeHistory.Entry entry : entries) {
+                    starts.add(history.size());
+                    history.addAll(entry.lines);
+                }
+            notifyDataSetChanged();
+        }
+
+        boolean hasInput() {
+            return !raw.isEmpty();
+        }
+
         void clear() {
-            raw.clear();
+            raw = new ArrayList<>();
             notifyDataSetChanged();
         }
 
@@ -151,7 +204,6 @@ public final class MorseDFragment extends AbstractDFragment {
         }
 
         void removeLast() {
-            if (raw == null) return;
             int sz = raw.size();
             if (sz == 0) return;
             raw.remove(sz - 1);
@@ -162,20 +214,31 @@ public final class MorseDFragment extends AbstractDFragment {
             return raw;
         }
 
-
-        public int getCount() {
-            if (raw != null)
-                return varianty.length;
-            else
-                return 0;
+        List<DecodeHistory.Line> getLines() {
+            if (raw.isEmpty())
+                return Collections.emptyList();
+            ArrayList<DecodeHistory.Line> lines = new ArrayList<>();
+            for (int i = 0; i < varianty.length; i++)
+                lines.add(new DecodeHistory.Line(varianty[i], variant(i)));
+            return lines;
         }
 
-        private String getItemDesc(int position) {
-            return varianty[position];
+
+        private int liveCount() {
+            return raw.isEmpty() ? 0 : varianty.length;
+        }
+
+        public int getCount() {
+            return liveCount() + history.size();
+        }
+
+        private String variant(int ix) {
+            return decodeRaw((ix & 1) != 0, (ix & 2) != 0);
         }
 
         public String getItem(int position) {
-            return decodeRaw((position & 1) != 0, (position & 2) != 0);
+            int live = liveCount();
+            return position < live ? variant(position) : history.get(position - live).text;
         }
 
         public long getItemId(int position) {
@@ -184,16 +247,21 @@ public final class MorseDFragment extends AbstractDFragment {
 
         public View getView(int position, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.gen_list_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_list_item, parent, false);
             TextView tvDesc = convertView.findViewById(R.id.desc);
             TextView tvCont = convertView.findViewById(R.id.cont);
-            tvDesc.setText(getItemDesc(position));
+            int old = position - liveCount();
+            tvDesc.setText(old < 0 ? varianty[position] : history.get(old).caption);
             tvCont.setText(getItem(position));
+            tvCont.setTextColor(ContextCompat.getColor(parent.getContext(), old < 0 ? R.color.priColor : R.color.captionColor));
+            // A gap separates the deleted solutions from each other and from the current one.
+            int pad = Utils.dpToPix(7);
+            convertView.setPadding(0, pad + (starts.contains(old) ? Utils.dpToPix(14) : 0), 0, pad);
             return convertView;
         }
 
 
-        private String decodeRaw(boolean invert, boolean reverse) {
+        String decodeRaw(boolean invert, boolean reverse) {
             final int sz = raw.size();
             int l = 0, v = 0;
             StringBuilder sb = new StringBuilder();

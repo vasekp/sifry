@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="mainTextSize">12sp</dimen>
+    <dimen name="mainTileHeight">154dp</dimen>
     <dimen name="defTextSize">18sp</dimen>
 </resources>

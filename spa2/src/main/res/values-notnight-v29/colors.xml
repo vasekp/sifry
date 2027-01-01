@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The light colours, as in the iOS app (see values/colors.xml). What is not here is the same in both. -->
+<resources>
+
+    <bool name="lightTheme">true</bool>
+
+    <color name="backColor">#FFFFFFFF</color>
+    <color name="groupedColor">#FFF2F2F7</color>
+
+    <!-- The system blue, which the iOS app draws with -->
+    <color name="mainColor">#FF0088FF</color>
+    <color name="mainSoftColor">#400088FF</color>
+    <color name="mainStrongColor">#660088FF</color>
+    <color name="tintColor">#FF2976AD</color>
+
+    <color name="semaforB1Color">#FF737373</color>
+    <color name="semaforB2Color">#FF000000</color>
+
+    <color name="transUsedColor">#FF1A9E33</color>
+    <color name="transSelColor">#FFD97800</color>
+    <color name="transBothColor">#FF669400</color>
+
+    <color name="esubsOKColor">#FF1A9433</color>
+    <color name="esubsCollColor">#FFD12929</color>
+
+    <color name="kalendarAnchorColor">#FFDB1414</color>
+    <color name="kalendarHistColor">#FFC79E00</color>
+    <color name="kalendarBothColor">#FFEB6B00</color>
+    <color name="kalendarLineColor">#FF0D8CC7</color>
+    <color name="kalendarOtherColor">#FFADADAD</color>
+
+    <color name="keyColor">#29787880</color>
+    <color name="entryDelete">#FFFF3B30</color>
+    <color name="entryConfirm">#FF34C759</color>
+    <color name="captionColor">#FF8A8A8E</color>
+    <color name="dividerColor">#FFC6C6C8</color>
+    <color name="cardColor">#FFFFFFFF</color>
+    <color name="barColor">#FFF9F9F9</color>
+    <color name="fieldColor">#1F767680</color>
+    <color name="editColor">#FFFFFFFF</color>
+    <color name="editOffColor">#FFF2F2F7</color>
+    <color name="editOffLineColor">#FFE5E5EA</color>
+    <color name="switchOffColor">#FFD1D1D6</color>
+    <color name="iconColor">#FF3C3C43</color>
+    <color name="iconOffColor">#FF8A8A8E</color>
+    <color name="markColor">#FF000000</color>
+    <color name="onMarkColor">#FFFFFFFF</color>
+    <color name="splitBarColor">#FFF2F2F7</color>
+    <color name="splitLineColor">#FFC6C6C8</color>
+    <color name="splitHandleColor">#FFC7C7CC</color>
+    <color name="flagStripColor">#00000000</color>
+
+    <color name="priColor">@android:color/primary_text_light</color>
+    <color name="secColor">#FF8A8A8E</color>
+    <color name="terColor">#FF666666</color>
+
+</resources>

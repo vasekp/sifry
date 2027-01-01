@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseExpandableListAdapter;
@@ -17,6 +18,7 @@ import androidx.fragment.app.FragmentActivity;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 
 import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
@@ -44,14 +46,29 @@ public final class LicenceActivity extends FragmentActivity {
         }
     }
 
+    /** The arrow in the bar. */
+    @Override
+    public boolean onNavigateUp() {
+        onBackPressed();
+        return true;
+    }
+
     static final class LicenceELA extends BaseExpandableListAdapter {
 
         private final String[] groups;
         private final int[] groupIDs;
 
         LicenceELA() {
-            groups = App.getContext().getResources().getStringArray(R.array.saLicence);
-            groupIDs = Utils.getIdArray(R.array.iaLicence);
+            String[] baseGroups = App.getContext().getResources().getStringArray(R.array.saLicence);
+            int[] baseIDs = Utils.getIdArray(R.array.iaLicence);
+            // The first word list shown is the one of the interface language. The one of the other language is always
+            // listed too: the English one is part of the app, the Czech one is downloaded, and either can be chosen
+            // with any interface language.
+            boolean czech = "cs.canon".equals(App.getContext().getString(R.string.pref_re_dictionary_default));
+            groups = Arrays.copyOf(baseGroups, baseGroups.length + 1);
+            groupIDs = Arrays.copyOf(baseIDs, baseIDs.length + 1);
+            groups[baseGroups.length] = App.getContext().getString(R.string.tLicDictOther);
+            groupIDs[baseIDs.length] = czech ? R.raw.lic_dict_en : R.raw.lic_dict_cs;
         }
 
         public int getGroupCount() {
@@ -79,7 +96,7 @@ public final class LicenceActivity extends FragmentActivity {
 
         public View getGroupView(int groupPosition, boolean isExpanded, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.gen_group_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_group_item, parent, false);
             ((TextView) convertView).setText(getGroup(groupPosition));
             return convertView;
         }
@@ -109,7 +126,7 @@ public final class LicenceActivity extends FragmentActivity {
         public View getChildView(int groupPosition, int childPosition,
                                  boolean isLastChild, View convertView, ViewGroup parent) {
             if (convertView == null)
-                convertView = App.getInflater().inflate(R.layout.licence_item, parent, false);
+                convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.licence_item, parent, false);
             ((TextView) convertView).setText(getChild(groupPosition, childPosition));
             return convertView;
         }

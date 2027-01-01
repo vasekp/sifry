@@ -29,10 +29,10 @@ autokey ciphers, and many more systematic substitutions.</p>
 
 <h3>Basic usage</h3>
 
-<p>The input depends the cipher selected in the top menu. In any case, the ciphertext is expected,
+<p>The input depends on the cipher selected in the top menu. In any case, the ciphertext is
+expected,
 with some of the options, additional input (e.g., a keyword) is required. After filling all
-the necessary fields, the input can be processed using the <i>Enter</i> button or <i>Enter</i>
-key.</p>
+the necessary fields, the input can be processed using the paper plane button or the Enter key.</p>
 
 <p>There is no need to leave out punctuation and spaces from the ciphertext if present, or to
 convert all letters to a common case. The application will automatically perform the normalization
@@ -64,7 +64,8 @@ correspond to Caesar and Atbash ciphers, covered separately, so they are not fou
 
 <h5>Polyalphabetic ciphers</h5>
 
-<p>If <i>Polyalphabetic ciphers</i> are selected, the ciphertext needs to be accompanied by a keyword.
+<p>If <i>Polyalphabetic (Vigenère etc.)</i> is selected, the ciphertext needs to be accompanied by a
+keyword.
 The various transforms presented in the list of results include the Vigenère cipher, its inverse, the
 Beaufort cipher and a few more, conveniently represented using mathematical formulas instead of the
 popular names. Slight variations are possible due to 0- or 1-based numbering of the alphabet, so both
@@ -125,8 +126,10 @@ operation (Beaufort, 2A–B). In keyword and custom translation tables, both dir
 <h3>Tips and tricks</h3>
 
 <p>If the substitution gives unexpected results please refer to the Preferences. If the alphabet is altered
-by skipping some letters, the numbering will change and this will effect any shift within the alphabet. Also,
-the skipped letters are considered non-alphabetic characters as they do not have a numerical values.</p>
+by skipping some letters, the numbering will change and this will affect any shift within the
+alphabet. Also,
+the skipped letters are considered non-alphabetic characters as they do not have numerical
+values.</p>
 ]]></string>
 
 

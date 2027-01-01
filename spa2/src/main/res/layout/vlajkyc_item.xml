@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ImageView
+<cz.absolutno.sifry.vlajky.FlagImageView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/image"
-    android:background="#80000000"
+    android:background="@color/flagStripColor"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:paddingLeft="5dp"

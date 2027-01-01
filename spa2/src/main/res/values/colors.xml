@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    The dark colours. The light ones are in values-notnight-v29: the app follows the setting of the system, which is
+    there since Android 10. Older systems have nothing to switch, and the app stays dark there as it always was.
+-->
 <resources>
 
+    <bool name="lightTheme">false</bool>
+
+    <!-- The background of the screens, and the one around the cards of a list -->
+    <color name="backColor">#FF000000</color>
+    <color name="groupedColor">#FF000000</color>
+
     <color name="mainColor">#FF33B5E5</color>
+    <!-- The same colour see-through: under a finger and in a button that is on -->
+    <color name="mainSoftColor">#4033B5E5</color>
+    <color name="mainStrongColor">#6633B5E5</color>
     <color name="tintColor">#FF99CDF2</color>
     <color name="vlajkyFillColor">#66999999</color>
 
@@ -21,9 +34,45 @@
     <color name="kalendarAnchorColor">#FFFF0000</color>
     <color name="kalendarHistColor">#FFFFFF00</color>
     <color name="kalendarBothColor">#FFFF8000</color>
+    <color name="kalendarLineColor">@color/mainColor</color>
+    <!-- The days of the neighbouring months -->
+    <color name="kalendarOtherColor">@color/secColor</color>
+
+    <!-- Keys, bars and captions as in the iOS app (in its dark mode) -->
+    <color name="keyColor">#52787880</color>
+    <color name="entryDelete">#FFFF453A</color>
+    <color name="entryConfirm">#FF30D158</color>
+    <color name="captionColor">#FF98989F</color>
+    <color name="dividerColor">#FF48484A</color>
+    <color name="cardColor">#FF1C1C1E</color>
+    <color name="barColor">#FF161618</color>
+    <color name="fieldColor">#3D767680</color>
+    <color name="editColor">#FF1C1C1E</color>
+    <color name="editOffColor">#FF1C1C1E</color>
+    <color name="editOffLineColor">#FF2C2C2E</color>
+    <color name="switchOffColor">#FF48484A</color>
+    <!-- The symbols in the bars -->
+    <color name="iconColor">#FFC0C0C0</color>
+    <color name="iconOffColor">#FFA0A0A0</color>
+    <!-- A small round mark (the letter of a pane, the cross that deletes) and what is drawn on it -->
+    <color name="markColor">#FFFFFFFF</color>
+    <color name="onMarkColor">#FF000000</color>
+    <!-- The divider between two panes -->
+    <color name="splitBarColor">#FF1E1E1E</color>
+    <color name="splitLineColor">#FF404040</color>
+    <color name="splitHandleColor">#FF707070</color>
+    <color name="flagStripColor">#80000000</color>
+    <!-- The thin frame around a flag -->
+    <color name="flagFrameColor">#8C8E8E93</color>
 
     <color name="priColor">@android:color/primary_text_dark</color>
     <color name="secColor">@android:color/tertiary_text_dark</color>
     <color name="terColor">#FFC0C0C0</color>
 
+
+    <!-- Over the picture of the camera (the scanner of QR codes): the same in the light look -->
+    <color name="scanBackColor">#FF000000</color>
+    <color name="scanBoxColor">#99000000</color>
+    <color name="scanTextColor">#FFFFFFFF</color>
+    <color name="scanWarnColor">#FFFFCC00</color>
 </resources>

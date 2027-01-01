@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import androidx.core.content.ContextCompat;
 import android.util.SparseIntArray;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseExpandableListAdapter;
@@ -47,7 +48,6 @@ public final class FrekvExpListAdapter extends BaseExpandableListAdapter {
     private SortItem[] sortedPismena, sortedCislice, sortedAlnum, sortedVse,
             sortedDelky, sortedPrvni, sortedPosledni, sortedNezname;
 
-    private final int priColor, secColor;
     private static final int maxDS = 30;
 
     public FrekvExpListAdapter() {
@@ -58,8 +58,6 @@ public final class FrekvExpListAdapter extends BaseExpandableListAdapter {
         groupIDs = Utils.getIdArray(R.array.iaFDGroups);
         statIDs = Utils.getIdArray(R.array.iaFDStat);
         statPluralIDs = Utils.getIdArray(R.array.iaFDStatRuzne);
-        priColor = ContextCompat.getColor(ctx, R.color.priColor);
-        secColor = ContextCompat.getColor(ctx, R.color.secColor);
         formatString = res.getString(R.string.patFDRes);
         mezera = res.getString(R.string.tFDMezera);
         inter = res.getString(R.string.tFDInter);
@@ -352,7 +350,7 @@ public final class FrekvExpListAdapter extends BaseExpandableListAdapter {
     public View getGroupView(int groupPosition, boolean isExpanded,
                              View convertView, ViewGroup parent) {
         if (convertView == null)
-            convertView = App.getInflater().inflate(R.layout.gen_group_item, parent, false);
+            convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_group_item, parent, false);
         ((TextView) convertView).setText(getGroup(groupPosition));
         return convertView;
     }
@@ -527,17 +525,14 @@ public final class FrekvExpListAdapter extends BaseExpandableListAdapter {
     public View getChildView(int groupPosition, int childPosition,
                              boolean isLastChild, View convertView, ViewGroup parent) {
         if (convertView == null)
-            convertView = App.getInflater().inflate(R.layout.gen_list_item, parent, false);
+            convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_child_item, parent, false);
         TextView tvDesc = convertView.findViewById(R.id.desc);
         TextView tvCont = convertView.findViewById(R.id.cont);
         tvDesc.setText(getChildDesc(groupPosition, childPosition));
         Ret r = getChild(groupPosition, childPosition);
         assert r != null;
         tvCont.setText(r.s);
-        if (r.zero)
-            tvCont.setTextColor(secColor);
-        else
-            tvCont.setTextColor(priColor);
+        tvCont.setTextColor(ContextCompat.getColor(parent.getContext(), r.zero ? R.color.secColor : R.color.priColor));
         return convertView;
     }
 

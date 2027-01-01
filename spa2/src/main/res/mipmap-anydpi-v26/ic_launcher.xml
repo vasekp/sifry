@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    The icon of the app, the same as on iOS (see Tools/AppIcon in the iOS project). Both layers are drawn so that the whole
+    artwork fits into the circle of 66 dp that every launcher shape keeps; the background goes on to the edge of the
+    108 dp canvas. The monochrome layer is a one-colour silhouette for themed icons (Android 13 and later).
+-->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@drawable/ic_launcher_background" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground" />
-    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+    <background android:drawable="@mipmap/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
 </adaptive-icon>

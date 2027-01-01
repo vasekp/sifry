@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menu of components shown in a pane: 3 columns, 4 when the pane is wide (a phone in landscape, a tablet). -->
+<cz.absolutno.sifry.common.widget.FixedGridLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:sifry="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    sifry:maxRowHeight="@dimen/mainTileHeight"
+    sifry:numColumns="3"
+    sifry:numColumnsWide="4"
+    sifry:wideMinWidth="600dp" />

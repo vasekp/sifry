@@ -1,107 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!--
+  The solution on top, below it the suggestions of the second arm and at the bottom the wheel. The places:
+  SemaforDFragment.
+-->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:sifry="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tSmDTitul" />
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0">
-
-        <cz.absolutno.sifry.common.widget.AspectLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            sifry:relHeight="1.0"
-            sifry:relWidth="1.0">
-
-            <cz.absolutno.sifry.semafor.SemaforView
-                android:id="@+id/svSmDVstup"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="15dp" />
-
-        </cz.absolutno.sifry.common.widget.AspectLayout>
-
-        <LinearLayout
-            android:id="@+id/llSmDStav"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="right|bottom"
-            android:visibility="invisible"
-            tools:ignore="UseCompoundDrawables">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center_vertical"
-                android:src="@drawable/gradient_led_on"
-                tools:ignore="ContentDescription" />
-
-            <TextView
-                android:id="@+id/tvSmDStav"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_marginLeft="5dp"
-                android:textAppearance="?android:attr/textAppearanceLarge" />
-
-        </LinearLayout>
-
-    </FrameLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tSmDNavrhy" />
-
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <LinearLayout
-            android:id="@+id/llSmDNavrhy"
-            android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:orientation="horizontal" />
-
-    </HorizontalScrollView>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tRes" />
+    <include layout="@layout/inc_solution" />
 
     <LinearLayout
+        android:id="@+id/llSmDSuggestions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        tools:ignore="UseCompoundDrawables">
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvRes"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:padding="10dp"
-            android:textAppearance="?android:attr/textAppearanceLarge" />
+            style="@style/Caption"
+            android:text="@string/tSmDNavrhy" />
 
-        <ImageView
-            android:id="@+id/ivBsp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/ic_input_delete"
-            android:contentDescription="@string/tBsp"
-            android:clickable="true" />
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="4dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/llSmDNavrhy"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:orientation="horizontal" />
+
+        </HorizontalScrollView>
 
     </LinearLayout>
 
-</LinearLayout>
+    <cz.absolutno.sifry.semafor.SemaforView
+        android:id="@+id/svSmDVstup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <include layout="@layout/inc_state" />
+
+    <cz.absolutno.sifry.common.widget.EntryDeleteButton
+        android:id="@+id/btDelete"
+        style="@style/DeleteKey" />
+
+</cz.absolutno.sifry.common.widget.PlacedLayout>

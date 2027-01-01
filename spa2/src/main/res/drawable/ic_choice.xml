@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A choice from a list: an arrow up and an arrow down -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="14dp"
+    android:height="18dp"
+    android:viewportWidth="14"
+    android:viewportHeight="18">
+
+    <path
+        android:pathData="M3.5,7 L7,3.5 L10.5,7 M3.5,11 L7,14.5 L10.5,11"
+        android:strokeColor="@color/mainColor"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+</vector>

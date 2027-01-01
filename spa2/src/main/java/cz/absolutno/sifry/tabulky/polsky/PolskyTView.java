@@ -9,21 +9,29 @@ import android.graphics.Paint.Style;
 import android.util.AttributeSet;
 import android.view.View;
 
-import cz.absolutno.sifry.Utils;
-import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
+import androidx.core.content.ContextCompat;
 
-public final class PolskyTView extends View implements DrawOnWhiteView {
+import cz.absolutno.sifry.R;
+import cz.absolutno.sifry.Utils;
+import cz.absolutno.sifry.common.vector.VectorGlyph;
+import cz.absolutno.sifry.common.vector.VectorGlyphView;
+import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
+import cz.absolutno.sifry.tabulky.TabulkyGlyph;
+
+public final class PolskyTView extends View implements DrawOnWhiteView, VectorGlyphView {
 
     private final boolean[] steny = new boolean[4];
-    private int tecky;
+    private int x, y, tecky;
     private boolean alt;
+    private final int color;
     private final Paint pLine, pFill;
 
     public PolskyTView(Context ctx, AttributeSet as) {
         super(ctx, as);
 
+        color = isInEditMode() ? Color.WHITE : ContextCompat.getColor(ctx, R.color.priColor);
         pLine = new Paint();
-        pLine.setColor(Color.WHITE);
+        pLine.setColor(color);
         pLine.setStrokeWidth(Utils.dpToPix(1));
         pLine.setStrokeCap(Cap.ROUND);
         pLine.setAntiAlias(true);
@@ -34,6 +42,8 @@ public final class PolskyTView extends View implements DrawOnWhiteView {
     }
 
     public void setIn(int x, int y, int z, boolean alt) {
+        this.x = x;
+        this.y = y;
         steny[0] = (x >= 1);
         steny[1] = (x <= 1);
         steny[2] = (y >= 1);
@@ -41,6 +51,20 @@ public final class PolskyTView extends View implements DrawOnWhiteView {
         tecky = z;
         this.alt = alt;
         invalidate();
+    }
+
+    /** The symbol by its code: 9 · row + 3 · column + dot ({@code alt}: the number of dots, the row and the column). */
+    public void setCode(int x, boolean alt) {
+        int a = x / 9, b = (x / 3) % 3, c = x % 3;
+        if (alt)
+            setIn(c, b, a, true);
+        else
+            setIn(b, a, c, false);
+    }
+
+    @Override
+    public VectorGlyph vector() {
+        return TabulkyGlyph.large(x, y, tecky, alt);
     }
 
     @Override
@@ -69,8 +93,8 @@ public final class PolskyTView extends View implements DrawOnWhiteView {
         pLine.setColor(Color.BLACK);
         pFill.setColor(Color.BLACK);
         draw(c);
-        pLine.setColor(Color.WHITE);
-        pFill.setColor(Color.WHITE);
+        pLine.setColor(color);
+        pFill.setColor(color);
     }
 
 }

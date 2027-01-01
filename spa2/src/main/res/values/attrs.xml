@@ -14,11 +14,30 @@
     <declare-styleable name="FixedGridLayout">
         <attr name="numColumns" format="integer" />
         <attr name="alignLeft" format="boolean" />
+        <!-- Number of columns once the layout is at least wideMinWidth wide (a pane of the window can be narrow) -->
+        <attr name="numColumnsWide" format="integer" />
+        <attr name="wideMinWidth" format="dimension" />
+        <!-- The rows are not higher than this; the space that is left stays empty at the bottom -->
+        <attr name="maxRowHeight" format="dimension" />
     </declare-styleable>
 
-    <declare-styleable name="AspectLayout">
-        <attr name="relWidth" format="float" />
-        <attr name="relHeight" format="float" />
+    <!-- The radius of the corners of a key -->
+    <attr name="keyRadius" format="dimension" />
+
+    <declare-styleable name="ButtonView">
+        <attr name="keyRadius" />
+        <attr name="keyGap" format="dimension" />
+        <!-- The cells fill the whole area (otherwise they are squares) -->
+        <attr name="fillCells" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="EntryDeleteButton">
+        <attr name="keyRadius" />
+    </declare-styleable>
+
+    <declare-styleable name="SolutionScrollView">
+        <!-- The text whose end stays in sight (tvRes if not set) -->
+        <attr name="follow" format="reference" />
     </declare-styleable>
 
 </resources>

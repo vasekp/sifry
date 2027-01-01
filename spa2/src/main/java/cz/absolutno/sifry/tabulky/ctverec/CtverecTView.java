@@ -8,22 +8,30 @@ import android.graphics.Paint.Style;
 import android.util.AttributeSet;
 import android.view.View;
 
-import cz.absolutno.sifry.Utils;
-import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
+import androidx.core.content.ContextCompat;
 
-public final class CtverecTView extends View implements DrawOnWhiteView {
+import cz.absolutno.sifry.R;
+import cz.absolutno.sifry.Utils;
+import cz.absolutno.sifry.common.vector.VectorGlyph;
+import cz.absolutno.sifry.common.vector.VectorGlyphView;
+import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
+import cz.absolutno.sifry.tabulky.TabulkyGlyph;
+
+public final class CtverecTView extends View implements DrawOnWhiteView, VectorGlyphView {
 
     private final float wd;
     private int x, y;
     private boolean alt;
+    private final int color;
     private final Paint pLine, pFill;
 
     public CtverecTView(Context ctx, AttributeSet as) {
         super(ctx, as);
 
         wd = Utils.dpToPix(1);
+        color = isInEditMode() ? Color.WHITE : ContextCompat.getColor(ctx, R.color.priColor);
         pLine = new Paint();
-        pLine.setColor(Color.WHITE);
+        pLine.setColor(color);
         pLine.setStrokeWidth(wd);
         pLine.setAntiAlias(true);
         pLine.setStyle(Style.STROKE);
@@ -37,6 +45,11 @@ public final class CtverecTView extends View implements DrawOnWhiteView {
         this.y = y;
         this.alt = alt;
         invalidate();
+    }
+
+    @Override
+    public VectorGlyph vector() {
+        return TabulkyGlyph.square(x, y, alt);
     }
 
     @Override
@@ -57,7 +70,7 @@ public final class CtverecTView extends View implements DrawOnWhiteView {
         pLine.setColor(Color.BLACK);
         pFill.setColor(Color.BLACK);
         draw(c);
-        pLine.setColor(Color.WHITE);
-        pFill.setColor(Color.WHITE);
+        pLine.setColor(color);
+        pFill.setColor(color);
     }
 }

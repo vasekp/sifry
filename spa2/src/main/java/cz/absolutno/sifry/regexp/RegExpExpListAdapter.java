@@ -1,11 +1,11 @@
 package cz.absolutno.sifry.regexp;
 
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseExpandableListAdapter;
 import android.widget.TextView;
 
-import cz.absolutno.sifry.App;
 import cz.absolutno.sifry.R;
 
 final class RegExpExpListAdapter extends BaseExpandableListAdapter {
@@ -46,7 +46,7 @@ final class RegExpExpListAdapter extends BaseExpandableListAdapter {
 
     public View getGroupView(int groupPosition, boolean isExpanded, View convertView, ViewGroup parent) {
         if (convertView == null)
-            convertView = App.getInflater().inflate(R.layout.gen_group_item, parent, false);
+            convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_group_item, parent, false);
         ((TextView) convertView).setText(getGroup(groupPosition));
         return convertView;
     }
@@ -66,7 +66,7 @@ final class RegExpExpListAdapter extends BaseExpandableListAdapter {
 
     public View getChildView(int groupPosition, int childPosition, boolean isLastChild, View convertView, ViewGroup parent) {
         if (convertView == null)
-            convertView = App.getInflater().inflate(R.layout.simple_list_item, parent, false);
+            convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.simple_list_item, parent, false);
         ((TextView) convertView).setText(getChild(groupPosition, childPosition));
         return convertView;
     }

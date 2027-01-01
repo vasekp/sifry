@@ -14,9 +14,11 @@
 <string name="tHelpRegExp"><![CDATA[
 <h1>Databáze slov</h1>
 
-<p>Tato komponenta umožňuje vyhledávání ve speciálním slovníku zhruba 4 milionů českých slov pomocí
-regulárních výrazů. Je určena pro uživatele se zkušenostmi v jejich používání. Pro informace
+<p>Tato komponenta umožňuje vyhledávání ve slovníku českých nebo anglických slov pomocí regulárních
+výrazů. Je určena pro uživatele se zkušenostmi v jejich používání. Pro informace
 o formátu a významu regulárních výrazů doporučuji libovolný internetový zdroj.</p>
+<p>Český slovník má zhruba 4,3 milionu slov, anglický 89 tisíc. Přepnete je volbou <i>Slovník</i> v
+nastavení komponenty.</p>
 
 
 <h3>Základní ovládání</h3>
@@ -37,6 +39,13 @@ tečce i třídám <tt>[[:lower:]]</tt>, <tt>[[:upper:]]</tt> apod. Spřežka <
 ani není pokryta rozsahem <tt>[h-i]</tt>. Stejně tak rozsahy nepokrývají znaky s diakritikou.</p>
 
 
+<h3>Stažení českého slovníku</h3>
+<p>Český slovník se z licenčních důvodů nedodává s aplikací. Když je zvolený (v češtině je výchozí)
+a v zařízení ještě není, aplikace místo filtrů nabídne jeho stažení (asi 17 MB): stáhne se z
+internetu jen jednou, zkontroluje se a zůstane uložený v zařízení, takže dál internet nepotřebuje.
+Stahování lze zrušit a po chybě zopakovat. V <i>Nastavení</i> (nabídka vpravo nahoře) je položka
+<i>Český slovník</i>, kde lze slovník stáhnout, nebo ho smazat, aby se uvolnilo místo. Anglický
+slovník je součástí aplikace a stahovat se nemusí.</p>
 <h3>Formát slovníku</h3>
 
 <p>Každý záznam má následující strukturu:<br/>
@@ -103,5 +112,26 @@ Slova ze samých různých písmen:<br/>
     </string-array>
 
     <string name="pref_re_dictionary_default">cs.canon</string>
+
+    <!-- Český slovník se z licenčních důvodů nedodává s aplikací, ale stahuje se na požádání. -->
+    <string name="tDictCsTitle">Český slovník</string>
+    <string name="tDictNeedTitle">Český slovník není stažený</string>
+    <string name="tDictNeedBody">Z licenčních důvodů ho aplikace neobsahuje. Stáhne se z internetu jen jednou (%1$s) a zůstane uložený v zařízení.</string>
+    <string name="tDictDownload">Stáhnout (%1$s)</string>
+    <string name="tDictDownloading">Stahuji… %1$s z %2$s</string>
+    <string name="tDictVerifying">Kontroluji stažený soubor…</string>
+    <string name="tDictCancel">Zrušit</string>
+    <string name="tDictRetry">Zkusit znovu</string>
+    <string name="tDictInstalled">Stažený, v zařízení zabírá %1$s</string>
+    <string name="tDictNotInstalled">Zatím není stažený</string>
+    <string name="tDictDelete">Smazat z tohoto zařízení</string>
+    <string name="tDictDeleteQ">Smazat český slovník?</string>
+    <string name="tDictDeleteInfo">Uvolní se %1$s. Později ho můžete stáhnout znovu.</string>
+    <string name="tDictLicenseNote">Slovník vychází z českého slovníku pro ispell (Petr Kolář, Tomáš Čermák) a je pod licencí GNU GPL verze 2. Plné znění je v nabídce O aplikaci &gt; Licence.</string>
+    <string name="tDictErrOffline">Stažení se nepodařilo: nelze se spojit se serverem. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
+    <string name="tDictErrHttp">Stažení se nepodařilo: server odpověděl chybou (%1$d).</string>
+    <string name="tDictErrCorrupt">Stažený soubor je poškozený, nebo to není ten očekávaný. Zkuste to prosím znovu.</string>
+    <string name="tDictErrSpace">Stažení se nepodařilo: v zařízení není dost volného místa.</string>
+    <string name="tDictErrOther">Stažení se nepodařilo: %1$s</string>
 
 </resources>

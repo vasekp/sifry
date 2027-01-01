@@ -1,30 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="cptZapisnik">Checkpoint Logbook</string>
+    <string name="cptZapisnik">Logbook</string>
     <string name="tZNew">Add checkpoint…</string>
     <string name="tZPozn">…</string>
     <string name="tZClearQ">Delete all entries?</string>
+    <string name="tZNoName">(untitled)</string>
 
     <string name="tZOdchod">Check out</string>
-    <string name="tZZmena">Modify</string>
     <string name="tZSmaz">Delete</string>
+    <string name="tZDelQ">Delete the checkpoint?</string>
+    <string name="tZDelFilesOne">Its files will be deleted too</string>
+    <string name="tZDelFilesAll">All the files will be deleted too</string>
 
-    <string name="cptZDAdd">Add record</string>
-    <string name="cptZDModify">Edit record</string>
     <string name="tZDNazev">Checkpoint title:</string>
     <string name="tZDHeslo">Checkpoint code:</string>
     <string name="tZDRes">Result:</string>
     <string name="tZDUpres">Specification:</string>
     <string name="tZDPozn">Remark:</string>
     <string name="patZDDefault">Checkpoint %d</string>
-    <string name="tZDZobr">Display</string>
     <string name="tZDPrichod">Check-in time:</string>
     <string name="tZDOdchod">Check-out time:</string>
+    <string name="tZDGps">GPS location:</string>
+    <string name="tZTimeOff">off</string>
 
-	
+    <!-- Location -->
+    <string name="tZGpsLocate">Fill in the current location</string>
+    <string name="tZGpsLocating">Finding the location…</string>
+    <string name="tZGpsMap">Show on map</string>
+    <string name="tZGpsOverwrite">Overwrite with the current location</string>
+    <string name="tZGpsDenied">The app is not allowed to use your location.</string>
+    <string name="tZGpsFailed">The location could not be determined. Try again, preferably outdoors.</string>
+    <string name="tZGpsUnreadable">The coordinates are not understood. Write them like 50.08804N, 14.42076E.</string>
+    <string name="tZGpsSettings">Open app settings</string>
+    <string name="tZGpsHint">50.08804N, 14.42076E</string>
+    <string name="tZMapFailed">The map could not be opened.</string>
+
+    <!-- Files -->
+    <string name="tZFiles">Files</string>
+    <string name="tZFilesN">Files (%d)</string>
+    <string name="tZFileAdd">Add files</string>
+    <string name="tZFileNone">No files yet. Take a photo, choose one from the gallery, or add a PDF, audio, video or any other file.</string>
+    <string name="tZFileAddFailed">Some files could not be saved.</string>
+    <string name="tZFileDeleteQ">Delete this file?</string>
+    <string name="tZFileSaving">Saving files…</string>
+    <string name="tZFileMore">File actions</string>
+    <string name="tZFileOpen">Open</string>
+    <string name="tZFileShare">Share</string>
+    <string name="tZFileOpenFailed">No app on the device can open this file.</string>
+    <string name="tZFileDefaultName">file</string>
+    <string name="tZPhotoCamera">Camera</string>
+    <string name="tZPhotoLibrary">Choose from gallery</string>
+    <string name="tZFilePick">Choose files</string>
+    <string name="tZCameraFailed">The camera could not be started.</string>
+
+    <!-- Archive -->
+    <string name="tZArcFolder">Archive</string>
+    <string name="tZArcAction">Archive…</string>
+    <string name="tZArcArchiveN">Archive (%d)</string>
+    <string name="tZArcDo">Archive</string>
+    <string name="tZArcDone">Archived to the game “%s”</string>
+    <string name="tZArcEmpty">The archive is empty.</string>
+    <string name="tZArcGameEmpty">This game has no checkpoints.</string>
+    <string name="tZArcExistsNote">A game with this name is already in the archive; the checkpoints will be added to it.</string>
+    <string name="tZArcNameTaken">A game with this name already exists.</string>
+    <string name="tZArcNameCaption">Game name</string>
+    <string name="tZArcPickExisting">Games in the archive</string>
+    <string name="tZArcRename">Rename</string>
+    <string name="tZArcRenameTitle">Rename game</string>
+    <string name="tZArcRestore">Restore to the logbook</string>
+    <string name="tZArcRestoreAll">Restore the whole game to the logbook</string>
+    <string name="tZArcRestored">Restored to the logbook</string>
+    <string name="tZArcDelGame">Delete game</string>
+    <string name="tZArcDelGameQ">Delete the game and all its checkpoints?</string>
+    <string name="tZArcSelect">Select checkpoints</string>
+    <string name="tZArcSelectAll">Select all</string>
+    <string name="tZArcSelectNone">Deselect all</string>
+    <string name="tZArcSelectEnd">Stop selecting</string>
+    <string name="tZArcSheetTitle">Archive checkpoints</string>
+
+    <plurals name="tZArcStations">
+        <item quantity="one">%d checkpoint</item>
+        <item quantity="other">%d checkpoints</item>
+    </plurals>
+    <plurals name="tZArcGames">
+        <item quantity="one">%d game</item>
+        <item quantity="other">%d games</item>
+    </plurals>
+    <plurals name="tZArcFiles">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+
+
 <string name="tHelpZapisnik"><![CDATA[
-<h1>Checkpoint Logbook</h1>
+<h1>Logbook</h1>
 
 <p>You can use this component to log the arrivals, departures, solution etc. in multi–level
 puzzlehunt games. All the contents of the logbook are saved between sessions.</p>
@@ -32,35 +102,108 @@ puzzlehunt games. All the contents of the logbook are saved between sessions.</p
 
 <h3>Basic usage</h3>
 
-<p>When approaching a new checkpoint, or entering a new level of a puzzlehunt, click <i>Add
-checkpoint</i>. This opens a dialog with pre-filled arrival time and a checkpoint name, defaulting
-to \"Checkpoint\" and a ordinal number. Of course, the pre-filled fields can be edited just like
-any other ones.</p>
+<p>When approaching a new checkpoint, or entering a new level of a puzzlehunt, tap <i>Add
+checkpoint</i>. The checkpoint is created right away and its detail opens, showing all the fields
+at once with a pre-filled arrival time and a checkpoint name, defaulting to “Checkpoint” and an
+ordinal number. Of course, the pre-filled fields can be edited just like any other ones: they are
+edited right in the detail and every change is saved at once, nothing needs confirming. The
+arrival and departure times each take a single row: tap a time to pick the date and the time, and
+use the switch on the right to turn the time off (the entry is then saved without it) or on again
+with the current time.</p>
 
-<p>When a puzzle is finished, you can record the time of departure clicking the last added
-item in the checkpoint list. A slightly different dialog appears, now allowing to record the
-solution of the puzzle and optional comments along with the departure time.</p>
+<p>When you leave a checkpoint, swipe its entry in the list to the right: the current time is
+recorded as the departure right away and nothing opens. To write down the solution and any
+comments, tap the entry to open its detail and fill in the fields right there. The departure time
+is off at first, so you can also write the solution down before you leave the checkpoint; when you
+leave, turn the switch next to the departure time on and the current time is filled in.</p>
 
 <p>A previously closed checkpoint can also be revisited to review or change any piece of data
-associated with it. The full dialog comprises both the arrival- and departure-related fields
-together. <i>NB</i> that it is also possible to reveal the full version of the dialog at
-arrival using the <i>Unfold</i> button.</p>
+associated with it: tap it to open its detail with all the recorded data and the files, and change
+anything, including the arrival and departure times; changes are saved as you go. The trash button
+in the bar at the top deletes the checkpoint (the app asks first). Use the <i>Back</i> button or
+the arrow in the bar to return from the detail.</p>
+
+<p>Each checkpoint can also store its location. Type or paste the coordinates into the <i>GPS</i>
+field (decimal degrees, degrees and decimal minutes, or degrees, minutes and seconds, with or
+without the letters N, S, E, W), or tap the button next to the field: if the field is empty, the
+current location of the device is filled in as <i>50.08804N, 14.42076E</i>; if it is filled in,
+a map opens at that place. Press and hold the button of a filled-in field to overwrite it with the
+current location instead. The app asks for permission to use your location the first time it
+needs it.</p>
+
+<p>The detail of a checkpoint also holds its files, below the other data: photos and other files,
+for example the puzzle sheet as a PDF, an audio recording or a video. The big <i>Add files</i>
+button at the bottom offers <i>Camera</i> (takes one photo; take the next one the same way),
+<i>Choose from gallery</i> (photos from the gallery, several can be selected at once) and
+<i>Choose files</i> (several files of any kind can be selected at once). The files are stored
+only inside the app (photos in their original resolution) and do not get into the gallery of the
+device; the original you chose stays where it was. You find them in the detail in the
+<i>Files</i> section. Tap a file to open it in another app; the ⋮ button of a file (or a long
+press on the row) offers <i>Open</i>, <i>Share</i> and <i>Delete</i> (the app asks first). The
+list shows the number of files of a checkpoint as a paperclip with a number, and the files stay
+with their checkpoints in the archive too. Deleting a checkpoint, a game from the archive or
+using <i>Clear all</i> deletes the files as well; the app always asks first.</p>
+
+<p>A finished game can be put away into the archive, so that the list is free for the next game.
+The <i>Archive…</i> command in the menu at the top right moves all the checkpoints; <i>Select
+checkpoints</i> lets you tick only some of them and move them with the <i>Archive</i> button at
+the bottom. The app asks for the name of the game: if you leave it empty, the date of the first
+arrival is used, and if you enter the name of a game that is already in the archive, the
+checkpoints are added to it. Files stay with their checkpoints. Once something is stored in the
+archive, an <i>Archive</i> row with the list of games appears at the top of the list: tap a game
+to open its checkpoints (they are edited exactly as in the logbook, files included), swipe a game
+to the right to restore it to the logbook or to the left to delete it (files included; the app
+asks first), and press and hold it for <i>Rename</i> as well. The menu at the top right inside a
+game offers the same, and checkpoints can be restored or deleted one by one too. <i>Clear all</i>
+in the logbook never touches the archive.</p>
+
+
+<h3>Team game</h3>
+
+<p>A team game has its own checkpoints, separate from the rest of yours. The whole team sees them,
+including photos and files, and changes are merged as you go. Start a new game with the people
+icon in the bar at the top of the logbook: fill in the name and the end and tap <i>Start team
+game</i>. The others join by scanning the QR code or with the link you send them, on Android and on
+iPhone or iPad alike. Checkpoints you already have in the logbook can stay private or be added to
+the game.</p>
+
+<p>Every running game has a row below the archive; tap it to open the page with its checkpoints.
+Several games can run at the same time. The people icon on the page of a game shows who is in the
+team and the QR code for more players; you can also rename the game there, change its end or end
+it. Press and hold the row of the game in the logbook to open the same. Changes are sent while the app is open; without a signal they wait on the device. The content
+is encrypted; the server cannot read it. Your other checkpoints and the archive stay private.</p>
+
+<p><i>End the game for everyone</i> closes the game for the whole team and moves it to the archive
+on every device. <i>Leave the game (just me)</i> moves it to the archive only for you, and it goes
+on for the others. Files over 25 MB are not shared, and drawings made on photos in the iPhone and
+iPad version are kept but not shown here.</p>
 
 
 <h3>Preferences</h3>
 
 <p>In the component settings, you can enable or disable the automatic numbering of checkpoints as
-\"Checkpoint 1, 2, …\". If the automatic numbering is disabled, newly opened checkpoints will have
+“Checkpoint 1, 2, …”. If the automatic numbering is disabled, newly opened checkpoints will have
 no pre-filled name. Even if it is enabled, the pre-filled name can be edited, e.g., to reflect
-irregularities in the numbering like \"1A\", \"1B\". When determining the name for a new checkpoint,
-the app will look for the first empty slot following the prescribed pattern.</p>
+irregularities in the numbering like “1A”, “1B”. The next automatically numbered checkpoint gets a
+number one higher than the highest one that follows the prescribed pattern. The other switch,
+<i>Fill in GPS automatically</i>, makes a new checkpoint find its own location: the app starts
+looking for it as soon as the checkpoint is created and fills in the field as soon as it is known
+(even if you close the detail meanwhile).</p>
 
 
 <h3>Tips and tricks</h3>
 
-<p>If you fill in <i>Specification</i> or <i>Remark</i> in the checkpoint details, a \"…\" sign will
+<p>Checkpoints in the list can be handled by swiping: swipe to the right to record the departure
+(only for an unfinished entry; it records the current time as the departure without opening
+anything), or to the left to delete the checkpoint (the app asks first). Pressing and holding a
+checkpoint offers the same choices.</p>
+
+<p>If you fill in <i>Specification</i> or <i>Remark</i> in the checkpoint details, a “…” sign will
 appear next to it in the main list. This is a quick indication that there is further information
-available which is not readily visible in the overview.</p>
+available which is not readily visible in the overview. Likewise, a pin sign shows that the
+checkpoint has a GPS location, and a paperclip with a number shows how many files it has.</p>
 ]]></string>
 
+    <string name="tZChevron" translatable="false">›</string>
+    <string name="tZKebab" translatable="false">⋮</string>
 </resources>

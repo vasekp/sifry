@@ -33,10 +33,7 @@ a podobných vlastností textu. Může být použita i pro počítání jiných 
 
 <h3>Základní ovládání</h3>
 
-<p>Text ke zpracování frekvenční analýzou zadejte do pole <i>Vstupní text</i> a stiskněte tlačítko
-<i>Zpracovat</i> (ve tvaru šipky). Ve spodní části obrazovky se objeví různé statistické informace
-o textu. Nabídka funkcí se liší podle toho, zda text obsahuje či neobsahuje písmena, číslice, mezery,
-interpunkci apod. Zbytečné položky jsou skryty.</p>
+<p>Text ke zpracování frekvenční analýzou zadejte do pole <i>Vstupní text</i> a stiskněte tlačítko <i>Zpracovat</i> (s papírovou vlaštovkou). Pod polem se objeví různé statistické informace o textu. Nabídka funkcí se liší podle toho, zda text obsahuje či neobsahuje písmena, číslice, mezery, interpunkci apod. Zbytečné položky jsou skryty.</p>
 
 <p>Po každé změně textu je potřeba znovu stisknout <i>Zpracovat</i>, jinak zobrazené informace mohou
 být neaktuální.</p>
@@ -57,24 +54,20 @@ který lze nechat seřadit podle něj (<i>%</i>) nebo abecedně (<i>Abc</i>).</p
 
 <p>Pomocí pracovní plochy lze nechat nahrazovat výskyty jednotlivých písmen jinými písmeny. To se
 provádí kliknutím na požadované písmeno (v pracovní ploše nebo v seznamu naspod obrazovky) a
-zvolením jeho náhrady z nabídky. Pro pohodlnější trefování se je možno zvětšit velikost písmen
+zvolením jeho náhrady z nabídky. Volbou <i>…</i> můžete náhradu napsat sami, třeba i víc znaků. Pro
+pohodlnější trefování se je možno zvětšit velikost písmen
 pomocí dvou prstů. Každé písmeno, které již prošlo náhradou, je přebarveno zeleně. Pokud dva různé
 znaky byly převedeny na stejný, aplikace je obarví červeně, protože to často značí chybu. <b>Pozor</b>:
 případné změny jednou načteného textu způsobí ztrátu dříve zavedených substitucí.</p>
 
 <p>Opravy jednou přiřazených písmen lze provádět stejným způsobem jako původní přiřazení. Je také
-možno veškerý přiřazený význam písmeni odebrat, volbou <i>nic</i> z nabídky nebo pomocí červeného
-křížku, který se vedle písmene objeví ve spodní liště.</p>
+možno veškerý přiřazený význam písmeni odebrat, volbou <i>nic</i> z nabídky nebo pomocí křížku,
+který se vedle písmene objeví ve spodní liště.</p>
 
 
 <h3>Nastavení</h3>
 
-<p>Tlačítko <i>Slova / Písmena</i> v pravém horním rohu obrazovky slouží k rychlému přepínání, zda
-vstupní pole má podléhat kontrole pravopisu, predikci a automatickým návrhům slov či korekturám dle
-nastavení systému. Při zadávání textu, který nedává v češtině smysl, přepněte na <i>Písmena</i>, čímž
-se tyto funkce deaktivují. (Některé softwarové klávesnice mohou dále nabízet návrhy slov, ale nebudou
-se snažit nahradit vstup, který vypadá jako překlep.) Tato volba nemá žádný vliv na výsledek frekvenční
-analýzy, pouze na přívětivost zadávání textu.</p>
+<p>Tlačítko <i>Slova / Písm</i> vpravo nad vstupním polem slouží k rychlému přepínání, zda vstupní pole má podléhat kontrole pravopisu, predikci a automatickým návrhům slov či korekturám dle nastavení systému. Při zadávání textu, který nedává v češtině smysl, přepněte na <i>Písm</i>, čímž se tyto funkce deaktivují. (Některé softwarové klávesnice mohou dále nabízet návrhy slov, ale nebudou se snažit nahradit vstup, který vypadá jako překlep.) Tato volba nemá žádný vliv na výsledek frekvenční analýzy, pouze na přívětivost zadávání textu.</p>
 
 <p>V rámci hlavního nastavení lze doladit, jakým způsobem jsou jednotlivá písmena vstupu interpretována.
 Je možné zvolit, zda se má zachovat diakritika nebo převést všechna písmena na základní anglickou abecedu,

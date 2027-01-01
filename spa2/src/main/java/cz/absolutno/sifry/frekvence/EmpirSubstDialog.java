@@ -8,6 +8,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 import androidx.core.content.ContextCompat;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
@@ -63,7 +64,7 @@ public final class EmpirSubstDialog extends DialogFragment {
         abc = Alphabet.getPreferentialFullInstance();
         used = (HashMap<String, Integer>) getArguments().getSerializable(App.DATA);
 
-        layout = App.getInflater().inflate(R.layout.esubs_dialog, null);
+        layout = LayoutInflater.from(getActivity()).inflate(R.layout.esubs_dialog, null);
         ((TextView) layout.findViewById(R.id.tvESDPuv)).setText(item.ord >= 0 ? item.orig : Utils.getCharDesc(item.orig.charAt(0), mezera));
         GridView grid = layout.findViewById(R.id.gvESDialog);
         grid.setAdapter(new AlphabetLA(item.repl));
@@ -160,7 +161,7 @@ public final class EmpirSubstDialog extends DialogFragment {
         public View getView(int position, View convertView, ViewGroup parent) {
             TextView tv;
             if (convertView == null)
-                tv = (TextView) App.getInflater().inflate(R.layout.gen_letter_item, parent, false);
+                tv = (TextView) LayoutInflater.from(parent.getContext()).inflate(R.layout.gen_letter_item, parent, false);
             else
                 tv = (TextView) convertView;
             String chr = getItem(position);

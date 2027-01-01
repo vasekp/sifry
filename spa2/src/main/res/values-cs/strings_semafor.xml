@@ -2,7 +2,6 @@
 <resources>
 
     <string name="cptSemafor">Semaforová abeceda</string>
-    <string name="tSmDTitul">Zadejte znak označením dvou směrů:</string>
     <string name="tSmDNavrhy">Návrhy:</string>
 
     <string name="tSmVInv">inv </string>
@@ -24,6 +23,9 @@ na dvě z oblastí, současným kliknutím pomocí dvou prstů nebo přejetím o
 které mají jednu z vlajek v tomto směru. Čtvrtou možností zadání vstupu je vybrat kliknutím z této
 nabídky.</p>
 
+<p>Zadané znaky se ukazují v poli <i>Vstup</i> jako postavičky s vlajkami. Ťuknutím na ně je můžete
+zkopírovat, sdílet nebo uložit jako obrázek.</p>
+
 
 <h3>Varianty</h3>
 
@@ -38,8 +40,8 @@ pohledem vysílajícího a přijímajícího člověka), opět ve všech osmi mo
 <h3>Šifrování</h3>
 
 <p>V záložce <i>Zašifrovat</i> můžete text do semaforové abecedy zašifrovat. Nabízí se grafická
-reprezentace pomocí obrázků postavičky s vlajkami. Na černém pozadí obrazovky aplikace jsou bílé,
-ale při exportu (sdílení) se vykreslí jako černá na bílém. Aplikace dále nabízí
+reprezentace pomocí obrázků postavičky s vlajkami. Sdílet ji lze jako obrázek PNG nebo SVG, vždy
+černě na bílém. Aplikace dále nabízí
 reprezentaci pomocí dvojic číslic 1 až 8, kde 1 odpovídá směru dolů a další čísla postupují po
 směru hodinových ručiček (takže semaforovým znakům pro písmena A, B, C, …, G je přiřazeno označení
 12, 13, 14, …, 18).</p>
@@ -57,7 +59,7 @@ zobrazí jako otazník.</p>
 <h3>Tipy a triky</h3>
 
 <p>Jestliže se přepnete do číselného módu omylem a obtěžuje Vás jej deaktivovat prostřednictvím nastavení,
-použijte tlačítko <i>BackSpace</i>.</p>
+smažte číselný znak červenou klávesou.</p>
 ]]></string>
 
 

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QR codes and barcodes -->
+<resources>
+    <string name="cptKody">QR and barcodes</string>
+    <string name="tKodyEncode">Encode</string>
+    <string name="tKodyDecode">Decode</string>
+    <string name="tKodyEmpty">Read a code with the camera, or from a photo or screenshot.</string>
+    <string name="tKodyEmptyNoCamera">Read a code from a photo or screenshot.</string>
+    <string name="tKodyFromImage">Picture</string>
+    <string name="tKodyScanHint">Point the frame at a QR code or barcode.</string>
+    <string name="tKodyNoImage">The picture could not be loaded.</string>
+    <string name="tKodyNothing">There is no readable code in the picture.</string>
+    <string name="tKodyBinary">The code contains no text, only data:</string>
+    <string name="tKodyOpen">Open the link in the browser</string>
+    <string name="tKodyJoin">Join the team game</string>
+    <string name="tKodyDetails">Details</string>
+    <string name="tKodyCount">Characters</string>
+    <string name="tKodyVersion">Version</string>
+    <string name="tKodySize">Size</string>
+    <string name="tKodyCorrection">Error correction</string>
+    <string name="tKodyMask">Mask</string>
+    <string name="tKodyCheckDigit">Check digit</string>
+    <string name="tKodyPrefix">Registered in</string>
+    <string name="tKodyStore">internal number of a shop</string>
+    <string name="tKodyBook">book (ISBN)</string>
+    <string name="tKodyMusic">sheet music (ISMN)</string>
+    <string name="tKodyMagazine">magazine (ISSN)</string>
+    <string name="tKodyCoupon">coupon or receipt</string>
+    <string name="tKodySupplement">Add-on code</string>
+    <string name="tKodyColours">Colours</string>
+    <string name="tKodyInverted">inverted</string>
+    <string name="tKodyHex">Content in hexadecimal</string>
+    <string name="tKodyRaw">Stored data in hexadecimal</string>
+    <string name="tKodyType">Type of code</string>
+    <string name="tKodyContent">The code contains: %1$s</string>
+    <string name="tKodyImage">Picture of the %1$s code</string>
+    <string name="tKodyErrChars">%1$s cannot contain: %2$s</string>
+    <string name="tKodyErrDigits">%1$s has %2$d digits. The last one is a check digit, so %3$d are enough.</string>
+    <string name="tKodyErrUpce">UPC-E has 6 digits. They can be preceded by 0 or 1 and followed by a check digit.</string>
+    <string name="tKodyErrCheck">The check digit is wrong, it should be %1$d.</string>
+    <string name="tKodyErrLong">The text is too long for this type of code.</string>
+    <string name="tKodyRefMatrix">Matrix codes</string>
+    <string name="tKodyRefBars">Barcodes</string>
+    <string name="tKodyRefInfo">For information only</string>
+    <string name="tKodyRefInfoNote">The app cannot create these types. They are here so that you can identify them.</string>
+    <string name="tKodyRefHolds">Holds: %1$s</string>
+    <string name="tKodyRefUse">Used for: %1$s</string>
+    <string name="tKodyRefTry">Tap a code to try it on the Encode tab.</string>
+    <string name="tKodyRefReadOnly">The app can only read this type.</string>
+    <string name="tKodyErrItf">%1$s needs at least one digit.</string>
+    <string name="tKodyRefUnreadable">The app can neither create nor read this type.</string>
+    <string name="tKodyNoBrowser">There is no browser on the device.</string>
+    <string name="tKodyRef_qr" formatted="false">Three large squares in the corners.|any text, up to 7089 digits or 2953 bytes|links, payments, tickets, joining a Wi-Fi network</string>
+    <string name="tKodyRef_microQR" formatted="false">Only one large square, in the top left corner.|short text, up to 35 digits or 15 bytes|places too small for an ordinary QR code</string>
+    <string name="tKodyRef_aztec" formatted="false">Nested squares exactly in the middle.|any text, up to 3832 digits or 1914 bytes|mobile boarding passes, train tickets in Germany, France and Britain</string>
+    <string name="tKodyRef_dataMatrix" formatted="false">A solid line on the left and at the bottom, a dashed one on the right and at the top.|any text, up to 3116 digits or 1556 bytes|boxes of medicines, electronic components, small parts</string>
+    <string name="tKodyRef_pdf417" formatted="false">A wide rectangle of low rows, with bars over the whole height at both ends.|any text, up to 2710 digits or 1108 bytes|paper boarding passes, driving licences in the USA</string>
+    <string name="tKodyRef_ean13" formatted="false">The bars at the ends and in the middle are usually longer. The first digit stands before the code, two groups of six below it.|13 digits, the last one is a check digit|goods in shops, books and magazines</string>
+    <string name="tKodyRef_ean8" formatted="false">Narrower than EAN-13, with two groups of four digits below it.|8 digits, the last one is a check digit|small packages such as chewing gum or pencils</string>
+    <string name="tKodyRef_upca" formatted="false">Like EAN-13, but there is one digit before the code and one after it.|12 digits, the last one is a check digit|goods in the USA and Canada</string>
+    <string name="tKodyRef_upce" formatted="false">Narrow, without the longer bars in the middle. There are only six digits below it.|6 digits, a shortened form of UPC-A|small packages in the USA and Canada</string>
+    <string name="tKodyRef_code128" formatted="false">Dense bars of four different widths.|English letters, digits and punctuation|labels on parcels and pallets</string>
+    <string name="tKodyRef_code39" formatted="false">Only narrow and wide bars. It starts and ends the same way, the caption often has asterisks: *ABC*.|capital letters, digits, space and - . $ / + %|industry, asset labels, the US military</string>
+    <string name="tKodyRef_code93" formatted="false">Starts and ends the same way like Code 39, but it is denser and the bars have four widths.|English letters, digits and punctuation|rare, mainly the Canadian post</string>
+    <string name="tKodyRef_itf" formatted="false">Only narrow and wide bars and spaces. On cartons there is often a thick frame around it.|an even number of digits|cartons and multipacks</string>
+    <string name="tKodyRef_codabar" formatted="false">Only narrow and wide bars. The caption may start and end with a letter from A to D.|digits and - $ : / . +|libraries, blood banks</string>
+    <string name="tKodyRef_dataBar" formatted="false">Short, often low or made of two rows above each other.|14 digits, longer variants also weight, date or batch|stickers on fruit and vegetables, coupons in the USA</string>
+    <string name="tKodyRef_msi" formatted="false">Narrow and wide bars start at equal distances.|only digits|shelves and containers in warehouses</string>
+    <string name="tHelpKody"><![CDATA[
+<h1>QR and barcodes</h1>
+
+<p>This component creates QR codes and barcodes from a text, and reads them. It does not need the
+internet.</p>
+
+<h3>Encode</h3>
+
+<p>Choose the type of code and type, the code is drawn at once. Tap the picture to enlarge, copy, share or
+save it to a checkpoint. When sharing, choose between a PNG picture and an SVG vector file, which can be enlarged
+without blurring, for example for printing.</p>
+
+<p>Accented letters are possible only in QR, Aztec, Data Matrix and PDF417. In Aztec, Data Matrix and PDF417,
+however, some other readers show them wrong. Code 128 and Code 93 can contain English letters, digits and
+punctuation, Code 39 only capital letters, digits and a few signs, Codabar digits and a few signs, and the
+others only digits. For EAN and UPC the check digit is calculated. <b>Error correction</b> of a QR code tells
+how much of the code can be covered so that it can still be read.</p>
+
+<h3>Decode</h3>
+
+<p><i>Camera</i> opens the reader: point the frame at a code and it is read by itself. When there are more
+codes in view, the one in the frame counts. <i>Picture</i> reads all the codes in a photo, a screenshot
+or a picture on the clipboard.</p>
+
+<p>Codes with inverted colours, mirrored and rotated codes are tried as well. These types can be read: QR,
+Aztec, Data Matrix, PDF417, Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, UPC-E, ITF, Codabar, GS1 DataBar
+and MSI Plessey.</p>
+
+<p>Tap the content to copy or share it, or to save it to a checkpoint. A link is never opened by
+itself. If the code is an invitation to a team game, you can also join the game here. Swipe
+left or press and hold to remove a code from the list; the list disappears when you close the component.</p>
+
+<h3>Details</h3>
+
+<p><b>Content in hexadecimal</b> shows the characters of the text in UTF-8, <b>stored data</b> are the data as
+they really are in the code, including padding. For a QR code there is also the version (size), the error
+correction level and the mask. <b>Registered in</b> for EAN and UPC tells in which country the company
+registered the number, not where the goods were made.</p>
+
+<h3>Reference</h3>
+
+<p>An overview of the types of codes: what they look like, how much they hold and where they are used. Tap a
+code to try it on the <i>Encode</i> tab; the text you have typed is kept. The types the app cannot create are
+at the bottom under <i>For information only</i>: it can only read GS1 DataBar and MSI Plessey, and it does not
+support Micro QR at all.</p>
+]]></string>
+</resources>

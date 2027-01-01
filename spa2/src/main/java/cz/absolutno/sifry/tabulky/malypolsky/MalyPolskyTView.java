@@ -9,21 +9,30 @@ import android.graphics.Paint.Style;
 import android.util.AttributeSet;
 import android.view.View;
 
-import cz.absolutno.sifry.Utils;
-import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
+import androidx.core.content.ContextCompat;
 
-public final class MalyPolskyTView extends View implements DrawOnWhiteView {
+import cz.absolutno.sifry.R;
+import cz.absolutno.sifry.Utils;
+import cz.absolutno.sifry.common.vector.VectorGlyph;
+import cz.absolutno.sifry.common.vector.VectorGlyphView;
+import cz.absolutno.sifry.common.widget.DrawOnWhiteView;
+import cz.absolutno.sifry.tabulky.TabulkyGlyph;
+
+public final class MalyPolskyTView extends View implements DrawOnWhiteView, VectorGlyphView {
 
     private final boolean[] steny = new boolean[4];
+    private int x, y;
     private boolean rot;
     private boolean tecka;
+    private final int color;
     private final Paint pLine, pFill;
 
     public MalyPolskyTView(Context ctx, AttributeSet as) {
         super(ctx, as);
 
+        color = isInEditMode() ? Color.WHITE : ContextCompat.getColor(ctx, R.color.priColor);
         pLine = new Paint();
-        pLine.setColor(Color.WHITE);
+        pLine.setColor(color);
         pLine.setStrokeWidth(Utils.dpToPix(1));
         pLine.setAntiAlias(true);
         pLine.setStyle(Style.STROKE);
@@ -34,6 +43,8 @@ public final class MalyPolskyTView extends View implements DrawOnWhiteView {
     }
 
     private void setIn(int x, int y, int xq, int yq) {
+        this.x = x;
+        this.y = y;
         if (yq == 0) {
             steny[0] = (x >= 0);
             steny[1] = (x <= 0);
@@ -52,6 +63,11 @@ public final class MalyPolskyTView extends View implements DrawOnWhiteView {
 
     public void setIn(int[] s) {
         setIn(s[0], s[1], s[2], s[3]);
+    }
+
+    @Override
+    public VectorGlyph vector() {
+        return TabulkyGlyph.small(x, y, tecka ? 1 : 0, rot ? 1 : 0);
     }
 
     @Override
@@ -90,7 +106,7 @@ public final class MalyPolskyTView extends View implements DrawOnWhiteView {
         pLine.setColor(Color.BLACK);
         pFill.setColor(Color.BLACK);
         draw(c);
-        pLine.setColor(Color.WHITE);
-        pFill.setColor(Color.WHITE);
+        pLine.setColor(color);
+        pFill.setColor(color);
     }
 }

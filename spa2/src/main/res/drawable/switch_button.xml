@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A check box that looks as a switch (the settings) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:width="52dp" android:height="28dp" />
+                    <solid android:color="@color/entryConfirm" />
+                    <corners android:radius="14dp" />
+                </shape>
+            </item>
+            <item android:bottom="2dp" android:left="26dp" android:right="2dp" android:top="2dp">
+                <shape android:shape="oval">
+                    <solid android:color="#FFFFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:width="52dp" android:height="28dp" />
+                    <solid android:color="@color/switchOffColor" />
+                    <corners android:radius="14dp" />
+                </shape>
+            </item>
+            <item android:bottom="2dp" android:left="2dp" android:right="26dp" android:top="2dp">
+                <shape android:shape="oval">
+                    <solid android:color="#FFFFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

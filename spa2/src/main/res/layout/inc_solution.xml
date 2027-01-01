@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What was decoded, with the round cross that deletes it, and below it the deleted solutions (when they are shown). Above
+  it the entered symbols as pictures in the components that have them (AbstractDecodeFragment.setInputRow).
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/llSolution"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <cz.absolutno.sifry.common.widget.SolutionScrollView
+        android:id="@+id/svSolution"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/llInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvInputCaption"
+                    style="@style/Caption"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/tVstup" />
+
+                <FrameLayout
+                    android:id="@+id/flInput"
+                    style="@style/PictureInput">
+
+                    <cz.absolutno.sifry.common.widget.FixedGridLayout
+                        android:id="@+id/fglInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:alignLeft="true" />
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvResCaption"
+                style="@style/Caption"
+                android:text="@string/tRes" />
+
+            <TextView
+                android:id="@+id/tvRes"
+                style="@style/Solution" />
+
+            <cz.absolutno.sifry.common.history.DecodeHistoryView
+                android:id="@+id/dhvHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+    </cz.absolutno.sifry.common.widget.SolutionScrollView>
+
+    <!-- The cross is level with the first line below the caption. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvClearCaption"
+            style="@style/Caption"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/ivClear"
+            style="@style/ClearCircle" />
+
+    </LinearLayout>
+
+</LinearLayout>

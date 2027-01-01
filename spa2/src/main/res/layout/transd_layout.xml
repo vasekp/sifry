@@ -1,72 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!--
+  The text, the solution and the choice of the shape on top, the working area below them; on a phone on its side the
+  working area is on the right. The places: TransDFragment.
+-->
+<cz.absolutno.sifry.common.widget.PlacedLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/plMain"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tTTitle" />
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:orientation="horizontal"
+        android:id="@+id/llInput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/etTVstup"
-            android:layout_width="0dp"
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tTTitle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:maxLines="5"
-            android:layout_gravity="center_vertical"
-            android:imeOptions="flagNoExtractUi"
-            android:inputType="textMultiLine|textNoSuggestions"
-            android:singleLine="true">
+            android:gravity="bottom"
+            android:orientation="horizontal">
 
-            <requestFocus />
+            <EditText
+                android:id="@+id/etTVstup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:maxLines="3" />
 
-        </EditText>
+            <ImageView
+                android:id="@+id/ivGo"
+                style="@style/SendButton" />
 
-        <ImageView
-            android:id="@+id/ivGo"
-            android:layout_width="wrap_content"
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llOutput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tRes" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:src="@drawable/ic_menu_send"
-            android:contentDescription="@string/tGo"
-            android:clickable="true" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvRes"
+                style="@style/Solution"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="3" />
+
+            <ImageView
+                android:id="@+id/ivTClearSol"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/press_circle_bg"
+                android:clickable="true"
+                android:contentDescription="@string/tBsp"
+                android:scaleType="center"
+                android:src="@drawable/ic_backspace" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Caption"
+            android:text="@string/tTTvar" />
+
+        <Spinner
+            android:id="@+id/spTTvar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/saTTvary"
+            tools:listitem="@android:layout/simple_spinner_item" />
 
     </LinearLayout>
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tTTvar" />
-
-    <Spinner
-        android:id="@+id/spTTvar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:entries="@array/saTTvary"
-        tools:listitem="@android:layout/simple_spinner_item" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:id="@+id/tvTTab"
+        style="@style/Caption"
         android:text="@string/tTTab" />
 
     <FrameLayout
         android:id="@+id/flTFocus"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_margin="5dp"
-        android:layout_weight="1.0"
+        android:layout_height="match_parent"
+        android:background="@drawable/frame_bg"
         android:focusable="true"
-        android:focusableInTouchMode="true">
+        android:focusableInTouchMode="true"
+        android:defaultFocusHighlightEnabled="false"
+        android:padding="1dp"
+        tools:ignore="UnusedAttribute">
 
         <cz.absolutno.sifry.transpozice.LineTransView
             android:id="@+id/trvTVstupLine"
@@ -78,6 +126,7 @@
             android:id="@+id/ctvTLine"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_margin="5dp"
             android:visibility="visible" />
 
         <cz.absolutno.sifry.transpozice.ObdelnikTransView
@@ -105,72 +154,52 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|right"
+            android:layout_margin="4dp"
             android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/ivTButClearTrf"
-                android:layout_width="@dimen/butSize"
-                android:layout_height="@dimen/butSize"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/field_bg"
                 android:clickable="true"
                 android:contentDescription="@string/tTClearTrf"
                 android:scaleType="center"
-                android:src="@drawable/ic_menu_revert" />
+                android:src="@drawable/ic_menu_revert"
+                android:tint="@color/iconColor" />
 
             <TextView
                 android:id="@+id/tvTButRevDiag"
-                android:layout_width="@dimen/butSize"
-                android:layout_height="@dimen/butSize"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/field_bg"
                 android:clickable="true"
                 android:gravity="center"
-                android:text="@string/tTRevDiag" />
+                android:text="@string/tTRevDiag"
+                android:textColor="@color/priColor" />
 
             <TextView
                 android:id="@+id/tvTButRevX"
-                android:layout_width="@dimen/butSize"
-                android:layout_height="@dimen/butSize"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/field_bg"
                 android:clickable="true"
                 android:gravity="center"
-                android:text="@string/tTRevX" />
+                android:text="@string/tTRevX"
+                android:textColor="@color/priColor" />
 
             <TextView
                 android:id="@+id/tvTButRevY"
-                android:layout_width="@dimen/butSize"
-                android:layout_height="@dimen/butSize"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/field_bg"
                 android:clickable="true"
                 android:gravity="center"
-                android:text="@string/tTRevY" />
+                android:text="@string/tTRevY"
+                android:textColor="@color/priColor" />
 
         </LinearLayout>
 
     </FrameLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/tRes" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        tools:ignore="UseCompoundDrawables">
-
-        <TextView
-            android:id="@+id/tvRes"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.0"
-            android:padding="10dp"
-            android:textAppearance="?android:attr/textAppearanceLarge" />
-
-        <ImageView
-            android:id="@+id/ivTClearSol"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:contentDescription="@string/tTClearSol"
-            android:src="@drawable/ic_input_delete" />
-
-    </LinearLayout>
-
-</LinearLayout>
+</cz.absolutno.sifry.common.widget.PlacedLayout>

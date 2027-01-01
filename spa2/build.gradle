@@ -4,15 +4,16 @@ plugins {
 
 android {
     namespace 'cz.absolutno.sifry'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId 'cz.absolutno.sifry'
         minSdk 21
-        targetSdk 35
+        targetSdk 36
         externalNativeBuild {
             cmake {
-                arguments '-DANDROID_STL=c++_shared'
+                // 16 KB page size support (Google Play requires it for updates targeting Android 15+)
+                arguments '-DANDROID_STL=c++_shared', '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
             }
         }
     }
@@ -21,6 +22,13 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        // Tester build (assembleAlfa): own application ID, so it installs next to the Google Play
+        // version without replacing it or its data; version name and code are set below.
+        alfa {
+            initWith debug
+            applicationIdSuffix '.test'
+            matchingFallbacks = ['debug']
         }
     }
     compileOptions {
@@ -36,7 +44,22 @@ android {
     }
 }
 
+androidComponents {
+    onVariants(selector().withBuildType('alfa')) { variant ->
+        variant.outputs.each { output ->
+            output.versionName.set('3.0-alfa15')
+            output.versionCode.set(2915)
+        }
+    }
+}
+
 dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.preference:preference:1.2.1'
+    // Back handling through OnBackPressedDispatcher must reach the system's predictive back (API 36 targets).
+    implementation 'androidx.activity:activity:1.10.1'
+    // Reading QR codes (team games). The newer versions of ZXing need Android 7 or a desugared Java library.
+    implementation 'com.google.zxing:core:3.3.3'
+
+    testImplementation 'junit:junit:4.13.2'
 }

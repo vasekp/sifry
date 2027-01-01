@@ -1,29 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
-    <cz.absolutno.sifry.mainscreen.AlphaBitmapCacheView
-        android:id="@+id/icon"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0"
-        android:padding="5dp"
-        android:contentDescription="@string/icon"
-        android:scaleType="fitCenter"
-        android:layerType="none"
-        tools:ignore="UnusedAttribute" />
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
+        <cz.absolutno.sifry.mainscreen.AlphaBitmapCacheView
+            android:id="@+id/icon"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.0"
+            android:padding="@dimen/mainIconPadding"
+            android:contentDescription="@string/icon"
+            android:scaleType="fitCenter"
+            android:layerType="none"
+            tools:ignore="UnusedAttribute" />
+
+        <TextView
+            android:id="@+id/text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:lines="2"
+            android:gravity="center_horizontal|top"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:textSize="@dimen/mainTextSize" />
+
+    </LinearLayout>
+
+    <!-- The tile is greyed out when the component is open in the other pane; the letter says which one. -->
     <TextView
-        android:id="@+id/text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:lines="2"
-        android:gravity="center_horizontal|top"
-        android:textAppearance="?android:attr/textAppearanceMedium"
-        android:textSize="@dimen/mainTextSize" />
+        android:id="@+id/badge"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:background="@drawable/pane_badge_bg"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textColor="@color/onMarkColor"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
-</LinearLayout>
+</FrameLayout>

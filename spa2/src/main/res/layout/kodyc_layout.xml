@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tab "Encode" of the QR codes and barcodes. The places of the parts: AbstractCFragment. -->
+<cz.absolutno.sifry.common.widget.PlacedLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/plMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/llOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.5"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Caption"
+                android:labelFor="@+id/spKCType"
+                android:text="@string/tKodyType" />
+
+            <Spinner
+                android:id="@id/spKCType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:listitem="@android:layout/simple_spinner_item" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llKCCorrection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_weight="0.5"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Caption"
+                android:labelFor="@+id/spKCCorrection"
+                android:text="@string/tKodyCorrection" />
+
+            <Spinner
+                android:id="@id/spKCCorrection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:listitem="@android:layout/simple_spinner_item" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <include layout="@layout/inc_c_input" />
+
+    <View
+        android:id="@+id/vDivider"
+        style="@style/ThinLine" />
+
+    <LinearLayout
+        android:id="@+id/llOutput"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <cz.absolutno.sifry.kody.CodeView
+            android:id="@+id/cvKCPicture"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="8dp"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvKCContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/priColor"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvKCError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textColor="@color/captionColor"
+            android:textSize="17sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</cz.absolutno.sifry.common.widget.PlacedLayout>

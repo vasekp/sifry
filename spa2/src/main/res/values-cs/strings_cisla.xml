@@ -4,8 +4,6 @@
     <string name="cptCisla">Čísla písmen</string>
     <string name="tCDSoust">Soustava:</string>
     <string name="tCDInterp">Interpretace:</string>
-    <string name="tCDVstup">Vstup – potvrďte kliknutím:</string>
-    <string name="tCDKlav">Číselník:</string>
 
     <string name="tCRSeznam">Tabulka:</string>
     <string name="tCRPismeno">Pís.</string>
@@ -30,10 +28,11 @@ v abecedě, případně v tabulce znaků ASCII.</p>
 <p>Pomocí nabídek v horní části okna zvolte číselnou soustavu, ve které budete zadávat vstup.
 Je také možné zadat, zda se má hodnota interpretovat jako pořadí písmene přímo, s cyklickým
 přetečením …-Y-Z-A-B-C-… nebo jako hodnota kódu ASCII. Těmto volbám se přizpůsobí vzhled
-číselníku, pomocí nějž se čísla zadávají. Ve spodní části obrazovky se zobrazuje hodnota
-aktuálně zadaného čísla v abecedě. Kliknutím na ni se přidá na konec pole <i>Řešení</i>
-a vstup se vynuluje. K jednou zadaným písmenům se program již nevrací, ani je nevymaže či
-nepřepočítá při změně číselné soustavy nebo interpretace v průběhu zadávání.</p>
+číselníku, pomocí nějž se čísla zadávají. U číselníku se v poli <i>Vstup</i> zobrazuje zadávané
+číslo a jeho hodnota v abecedě. Zelenou klávesou ✓ nebo kliknutím na toto pole se písmeno přidá na
+konec pole <i>Řešení</i> a vstup se vynuluje. Červená klávesa maže zadávané číslo po číslicích, a
+když je vstup prázdný, poslední písmeno řešení. Při změně číselné soustavy nebo interpretace se už
+přijatá písmena nepřepočítávají.</p>
 
 
 <h3>Vysvětlivky nabízených variant</h3>
@@ -72,6 +71,10 @@ způsobem. Jestliže zadání šifry navádí na použití permutací a jeden ze
 výsledky, vyzkoušejte tuto možnost.</p>
 
 
+<h3>Šifrování</h3>
+<p>Záložka <i>Zašifrovat</i> převede text na čísla ve všech nabízených soustavách najednou. Výsledky
+jsou rozdělené do skupin: <i>Číslování od 1</i>, <i>Číslování od 0</i> a <i>ASCII kódy</i>. Skupinu
+rozbalíte kliknutím, kliknutím na řádek ho zkopírujete nebo sdílíte.</p>
 <h3>Nastavení</h3>
 
 <p>Tato komponenta respektuje globální nastavení číslování abecedy. Může tak počítat spřežku <b>ch</b>

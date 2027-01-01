@@ -36,6 +36,11 @@ public final class BrailleCFragment extends AbstractCFragment {
     }
 
     @Override
+    protected String pictureName() {
+        return getString(R.string.cptBraille);
+    }
+
+    @Override
     public void packData(Bundle data) {
         data.putIntegerArrayList(App.DATA, adapter.getData());
     }
@@ -133,7 +138,7 @@ public final class BrailleCFragment extends AbstractCFragment {
         }
 
         public View getView(int position, View convertView, ViewGroup parent) {
-            LayoutInflater inflater = App.getInflater();
+            LayoutInflater inflater = LayoutInflater.from(parent.getContext());
             if (getItemId(position) == R.id.idBCPrimo) {
                 convertView = inflater.inflate(R.layout.grid_list_item, parent, false);
                 ((TextView) convertView.findViewById(R.id.desc)).setText(getItemDesc(position));

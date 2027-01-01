@@ -8,9 +8,13 @@ import android.graphics.Paint.Style;
 import android.util.AttributeSet;
 import android.view.View;
 
-public final class BrailleTView extends View {
+import cz.absolutno.sifry.common.vector.VectorGlyph;
+import cz.absolutno.sifry.common.vector.VectorGlyphView;
+
+public final class BrailleTView extends View implements VectorGlyphView {
 
     private final boolean[] in = {false, false, false, false, false, false};
+    private int value;
     private final Paint p;
 
     public BrailleTView(Context ctx, AttributeSet as) {
@@ -23,9 +27,15 @@ public final class BrailleTView extends View {
     }
 
     public void setIn(int x) {
+        value = x;
         for (int i = 0; i < 6; i++)
             in[i] = ((x & (1 << i)) != 0);
         invalidate();
+    }
+
+    @Override
+    public VectorGlyph vector() {
+        return BrailleGlyph.vector(value);
     }
 
     @Override

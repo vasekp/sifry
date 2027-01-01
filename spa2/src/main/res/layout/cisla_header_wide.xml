@@ -12,7 +12,9 @@
         android:layout_height="match_parent"
         android:gravity="center"
         android:text="@string/tCRPismeno"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="0dp"
@@ -20,7 +22,9 @@
         android:layout_weight="0.10"
         android:gravity="center"
         android:text="@string/tCRs10"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="0dp"
@@ -28,7 +32,9 @@
         android:layout_weight="0.20"
         android:gravity="center"
         android:text="@string/tCRs2"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="0dp"
@@ -36,7 +42,9 @@
         android:layout_weight="0.15"
         android:gravity="center"
         android:text="@string/tCRs3"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="0dp"
@@ -44,7 +52,9 @@
         android:layout_weight="0.10"
         android:gravity="center"
         android:text="@string/tCRs8"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="0dp"
@@ -52,7 +62,9 @@
         android:layout_weight="0.10"
         android:gravity="center"
         android:text="@string/tCRs16"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="0dp"
@@ -60,7 +72,9 @@
         android:layout_weight="0.15"
         android:gravity="center"
         android:text="@string/tCRRim"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="0dp"
@@ -68,6 +82,8 @@
         android:layout_weight="0.20"
         android:gravity="center"
         android:text="@string/tCRPerm"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textColor="@color/priColor"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
 </LinearLayout>
