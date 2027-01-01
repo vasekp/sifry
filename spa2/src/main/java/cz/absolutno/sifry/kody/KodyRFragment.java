@@ -23,6 +23,7 @@ public final class KodyRFragment extends AbstractRFragment {
         View v = inflater.inflate(R.layout.kodyr_layout, container, false);
         fill(inflater, v.findViewById(R.id.krMatrix), CodeSample.MATRIX);
         fill(inflater, v.findViewById(R.id.krBars), CodeSample.BARS);
+        fill(inflater, v.findViewById(R.id.krInfoOnly), CodeSample.INFO_ONLY);
         return v;
     }
 

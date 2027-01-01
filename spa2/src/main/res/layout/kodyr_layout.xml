@@ -52,6 +52,30 @@
             android:clipToOutline="true"
             android:orientation="vertical" />
 
+        <TextView
+            style="@style/Caption"
+            android:accessibilityHeading="true"
+            android:layout_marginLeft="14dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/tKodyRefInfo"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Caption"
+            android:layout_marginLeft="14dp"
+            android:layout_marginRight="14dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="6dp"
+            android:text="@string/tKodyRefInfoNote" />
+
+        <LinearLayout
+            android:id="@+id/krInfoOnly"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:clipToOutline="true"
+            android:orientation="vertical" />
+
     </LinearLayout>
 
 </ScrollView>

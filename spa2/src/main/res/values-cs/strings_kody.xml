@@ -41,6 +41,8 @@
     <string name="tKodyErrLong">Na tento druh kódu je text příliš dlouhý.</string>
     <string name="tKodyRefMatrix">Plošné kódy</string>
     <string name="tKodyRefBars">Čárové kódy</string>
+    <string name="tKodyRefInfo">Jen pro informaci</string>
+    <string name="tKodyRefInfoNote">Tyto druhy aplikace neumí vytvořit. Jsou tu, abyste je poznali.</string>
     <string name="tKodyRefHolds">Obsah: %1$s</string>
     <string name="tKodyRefUse">Použití: %1$s</string>
     <string name="tKodyRefTry">Klepnutím na kód ho vyzkoušíte v záložce Zakódovat.</string>
@@ -104,7 +106,8 @@ u EAN a UPC říká, ve které zemi si výrobce číslo zaregistroval, ne kde se
 <h3>Reference</h3>
 
 <p>Přehled druhů kódů: jak vypadají, co se do nich vejde a kde se používají. Klepnutím na kód ho vyzkoušíte v
-záložce <i>Zakódovat</i>; váš rozepsaný text zůstane zachovaný. GS1 DataBar a MSI Plessey umí aplikace jen
-přečíst, Micro QR neumí vůbec.</p>
+záložce <i>Zakódovat</i>; váš rozepsaný text zůstane zachovaný. Dole v části <i>Jen pro
+informaci</i> jsou druhy, které aplikace neumí vytvořit: GS1 DataBar a MSI Plessey umí jen přečíst, s Micro QR
+neumí pracovat vůbec.</p>
 ]]></string>
 </resources>

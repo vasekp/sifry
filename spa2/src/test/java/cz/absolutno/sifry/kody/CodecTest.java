@@ -109,6 +109,22 @@ public class CodecTest {
         assertEquals(new HashSet<>(CodeType.CREATABLE), created);
     }
 
+    /** What the app cannot create is at the bottom, and what it cannot even read is the last. */
+    @Test
+    public void kindsForInformationAreLast() {
+        for (CodeSample sample : CodeSample.MATRIX)
+            assertTrue(sample.type.title, sample.type.isCreatable());
+        for (CodeSample sample : CodeSample.BARS)
+            assertTrue(sample.type.title, sample.type.isCreatable());
+        boolean readable = true;
+        for (CodeSample sample : CodeSample.INFO_ONLY) {
+            assertFalse(sample.type.title, sample.type.isCreatable());
+            assertTrue(sample.type.title, readable || !sample.type.isReadable());
+            readable = sample.type.isReadable();
+        }
+        assertFalse(readable);
+    }
+
     @Test
     public void accentsAndLongTexts() {
         for (String text : new String[]{"Příliš žluťoučký kůň", "š", "🙂 A"})

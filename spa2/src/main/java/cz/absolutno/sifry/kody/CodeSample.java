@@ -27,13 +27,16 @@ final class CodeSample {
     private static final String DATA_BAR = ".#.....#.#.....#.#..#######....#.####...#.#.##..##....#.#...#..#.#####.....###...#....#..#.###.#";
     private static final String MSI = "##.#..#..#..##.#..#..##.#..#..#..##.##.#..##.#..#..#..##.#..##.#..##.##.#..#..##.##.##.#..##.#..#..#..#";
 
-    static final List<CodeSample> MATRIX = samples(CodeType.QR, CodeType.MICRO_QR, CodeType.AZTEC, CodeType.DATA_MATRIX, CodeType.PDF417);
+    static final List<CodeSample> MATRIX = samples(CodeType.QR, CodeType.AZTEC, CodeType.DATA_MATRIX, CodeType.PDF417);
     static final List<CodeSample> BARS = samples(CodeType.EAN_13, CodeType.EAN_8, CodeType.UPC_A, CodeType.UPC_E, CodeType.CODE_128,
-            CodeType.CODE_39, CodeType.CODE_93, CodeType.ITF, CodeType.CODABAR, CodeType.DATA_BAR, CodeType.MSI);
+            CodeType.CODE_39, CodeType.CODE_93, CodeType.ITF, CodeType.CODABAR);
+    /** The kinds the app cannot create, at the bottom of the Reference; the one it cannot even read is the last. */
+    static final List<CodeSample> INFO_ONLY = samples(CodeType.DATA_BAR, CodeType.MSI, CodeType.MICRO_QR);
 
     static List<CodeSample> all() {
         List<CodeSample> all = new ArrayList<>(MATRIX);
         all.addAll(BARS);
+        all.addAll(INFO_ONLY);
         return all;
     }
 

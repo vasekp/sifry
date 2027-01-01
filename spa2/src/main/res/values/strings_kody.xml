@@ -41,6 +41,8 @@
     <string name="tKodyErrLong">The text is too long for this type of code.</string>
     <string name="tKodyRefMatrix">Matrix codes</string>
     <string name="tKodyRefBars">Barcodes</string>
+    <string name="tKodyRefInfo">For information only</string>
+    <string name="tKodyRefInfoNote">The app cannot create these types. They are here so that you can identify them.</string>
     <string name="tKodyRefHolds">Holds: %1$s</string>
     <string name="tKodyRefUse">Used for: %1$s</string>
     <string name="tKodyRefTry">Tap a code to try it on the Encode tab.</string>
@@ -106,7 +108,8 @@ registered the number, not where the goods were made.</p>
 <h3>Reference</h3>
 
 <p>An overview of the types of codes: what they look like, how much they hold and where they are used. Tap a
-code to try it on the <i>Encode</i> tab; the text you have typed is kept. The app can only read GS1 DataBar
-and MSI Plessey, and it does not support Micro QR.</p>
+code to try it on the <i>Encode</i> tab; the text you have typed is kept. The types the app cannot create are
+at the bottom under <i>For information only</i>: it can only read GS1 DataBar and MSI Plessey, and it does not
+support Micro QR at all.</p>
 ]]></string>
 </resources>
