@@ -26,7 +26,6 @@ import cz.absolutno.sifry.common.activity.AbstractDecodeFragment;
 import cz.absolutno.sifry.common.decoder.StatefulDecoder;
 import cz.absolutno.sifry.common.decoder.StatefulDecoder.OnStateChangedListener;
 import cz.absolutno.sifry.common.history.DecodeHistory;
-import cz.absolutno.sifry.common.widget.FixedGridLayout;
 import cz.absolutno.sifry.common.widget.PlacedLayout;
 
 public final class BrailleDFragment extends AbstractDecodeFragment {
@@ -38,7 +37,6 @@ public final class BrailleDFragment extends AbstractDecodeFragment {
     private BrailleTView bt;
     /** The green button and what is in it: the cell that is being entered and its meaning. */
     private View transfer, thumb;
-    private FixedGridLayout fglVstup;
     private StatefulDecoder bd;
 
     private boolean space = false;
@@ -79,7 +77,6 @@ public final class BrailleDFragment extends AbstractDecodeFragment {
         bt.setClipToOutline(true);
         thumb = v.findViewById(R.id.llBDThumb);
         transfer = v.findViewById(R.id.flBDThumb);
-        fglVstup = v.findViewById(R.id.fglBDVstup);
         letterSize = Utils.dpToPix(24);
 
         bvVstup.setOnChangeListener(brailleListener);
@@ -92,7 +89,7 @@ public final class BrailleDFragment extends AbstractDecodeFragment {
 
     private final PlacedLayout.Placer placer = new PlacedLayout.Placer() {
         public int place(PlacedLayout l, int w, int h) {
-            View display = l.findViewById(R.id.svBDDisplay), delete = l.findViewById(R.id.btDelete);
+            View display = l.findViewById(R.id.svSolution), delete = l.findViewById(R.id.btDelete);
             boolean compact = l.isCompact(w, h);
             int pad = l.dp(12), gap = l.dp(10), space = l.dp(12);
 
@@ -204,16 +201,22 @@ public final class BrailleDFragment extends AbstractDecodeFragment {
     private void submit() {
         int x = bvVstup.getVal();
         if (x == 0 && !space) return;
-        addCell(x);
         raw.add(x);
+        showInput(raw);
         reseni.append(bd.decode(x));
         bvVstup.clear();
     }
 
-    private void addCell(int x) {
-        BrailleTView v = (BrailleTView) LayoutInflater.from(fglVstup.getContext()).inflate(R.layout.braillec_item, fglVstup, false);
-        v.setIn(x);
-        fglVstup.addView(v);
+    @Override
+    protected String pictureName() {
+        return getString(R.string.cptBraille);
+    }
+
+    @Override
+    protected View createSymbol(LayoutInflater inflater, ViewGroup parent, Object symbol) {
+        BrailleTView v = (BrailleTView) inflater.inflate(R.layout.braillec_item, parent, false);
+        v.setIn((Integer) symbol);
+        return v;
     }
 
     /** First the cell that is being entered, then the last one of the input. */
@@ -226,7 +229,7 @@ public final class BrailleDFragment extends AbstractDecodeFragment {
             }
         if (raw.size() == 0) return;
         raw.remove(raw.size() - 1);
-        fglVstup.removeViewAt(fglVstup.getChildCount() - 1);
+        showInput(raw);
         reseni.setText(bd.decode(raw));
     }
 
@@ -263,8 +266,8 @@ public final class BrailleDFragment extends AbstractDecodeFragment {
         if (bd != null) bd.clearState();
         bvVstup.clear();
         reseni.setText("");
-        fglVstup.removeAllViews();
         raw.clear();
+        showInput(raw);
     }
 
     @Override
@@ -290,9 +293,7 @@ public final class BrailleDFragment extends AbstractDecodeFragment {
         bvVstup.setTah(tah);
         brailleListener.onChange(bvVstup.getVal(), true);
 
-        fglVstup.removeAllViews();
-        for (int i = 0; i < raw.size(); i++)
-            addCell(raw.get(i));
+        showInput(raw);
     }
 
     @Override

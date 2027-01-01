@@ -14,6 +14,11 @@ final class TabulkyDecodeLayout {
     static final float DIGITS = 46, DIGITS_MARGIN = 5;
     /** The solution with its caption keeps at least two lines. */
     static final float MIN_SOLUTION = 90;
+    /**
+     * The same for the tables that show the entered symbols above the solution: their row (at most 46) and a line of the
+     * solution, both with their captions. It yields down to {@link #MIN_SOLUTION} when a small board would not fit.
+     */
+    static final float MIN_INPUT_SOLUTION = 144;
     /** With a lower board the delete key goes beside it rather than below it. */
     static final float MIN_STACKED_BOARD = 120;
     /** The part of the width for the choice and the solution when they are on the left. */
@@ -33,11 +38,12 @@ final class TabulkyDecodeLayout {
      * @param relWidth  the ratio of the sides of the board
      * @param minHeight the smallest height of the board
      * @param digits    the table can be entered by coordinates too
+     * @param input     the entered symbols are above the solution
      * @param selectors the height of the choice of the table
      * @param caption   the height of a caption
      */
     TabulkyDecodeLayout(float w, float h, boolean compact, float relWidth, float relHeight, float minHeight,
-                        boolean digits, float selectors, float caption) {
+                        boolean digits, boolean input, float selectors, float caption) {
         side = w > h;
         digitsAside = side && compact && digits;
         float sour = digits ? SPACING + caption + DIGITS + 2 * DIGITS_MARGIN : 0;
@@ -59,7 +65,9 @@ final class TabulkyDecodeLayout {
             deleteBeside = false;
             entryWidth = Math.max(column - 2 * PADDING, 0);
             left = 0;
-            right = PADDING + selectors + SPACING + MIN_SOLUTION + SPACING + caption + SPACING + sour + SPACING + DELETE_HEIGHT + BOTTOM;
+            float rest = PADDING + selectors + SPACING + SPACING + caption + SPACING + sour + SPACING + DELETE_HEIGHT + BOTTOM;
+            float room = h - rest - Math.max(minHeight, MIN_STACKED_BOARD);
+            right = rest + (input ? Math.max(Math.min(MIN_INPUT_SOLUTION, room), MIN_SOLUTION) : MIN_SOLUTION);
             height = h - right;
         }
         float unit = Math.min(entryWidth / relWidth, Math.max(height, minHeight) / relHeight);

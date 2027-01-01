@@ -14,7 +14,30 @@ public class TabulkyDecodeLayoutTest {
     private static final float[][] BOARDS = {{3, 1}, {1, 1}, {1.2f, 1}, {2.5f, 1}};
 
     private static TabulkyDecodeLayout layout(float w, float h, boolean compact, float[] board, boolean digits) {
-        return new TabulkyDecodeLayout(w, h, compact, board[0], board[1], MIN, digits, SELECTORS, CAPTION);
+        return layout(w, h, compact, board, digits, true);
+    }
+
+    private static TabulkyDecodeLayout layout(float w, float h, boolean compact, float[] board, boolean digits, boolean input) {
+        return new TabulkyDecodeLayout(w, h, compact, board[0], board[1], MIN, digits, input, SELECTORS, CAPTION);
+    }
+
+    /** What is left for the solution of an upright phone; the board is a square entered by coordinates too. */
+    private static float solution(TabulkyDecodeLayout l, float h) {
+        return h - l.boardHeight - TabulkyDecodeLayout.PADDING - SELECTORS - 5 * TabulkyDecodeLayout.SPACING - 2 * CAPTION
+                - TabulkyDecodeLayout.DIGITS - 2 * TabulkyDecodeLayout.DIGITS_MARGIN
+                - TabulkyDecodeLayout.DELETE_HEIGHT - TabulkyDecodeLayout.BOTTOM;
+    }
+
+    /** The entered symbols get their room, but only while the board does not get too small. */
+    @Test
+    public void enteredSymbolsYieldToASmallBoard() {
+        TabulkyDecodeLayout l = layout(360, 620, false, BOARDS[1], true);
+        assertEquals(TabulkyDecodeLayout.MIN_INPUT_SOLUTION, solution(l, 620), EPS);
+        assertEquals(TabulkyDecodeLayout.MIN_SOLUTION, solution(layout(360, 620, false, BOARDS[1], true, false), 620), EPS);
+        l = layout(360, 485, false, BOARDS[1], true);
+        assertEquals(TabulkyDecodeLayout.MIN_STACKED_BOARD, l.boardHeight, EPS);
+        assertTrue(solution(l, 485) > TabulkyDecodeLayout.MIN_SOLUTION && solution(l, 485) < TabulkyDecodeLayout.MIN_INPUT_SOLUTION);
+        assertEquals(485, l.contentHeight, EPS);
     }
 
     @Test

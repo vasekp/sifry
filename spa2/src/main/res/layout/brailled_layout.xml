@@ -11,7 +11,7 @@
     android:layout_height="match_parent">
 
     <cz.absolutno.sifry.common.widget.SolutionScrollView
-        android:id="@+id/svBDDisplay"
+        android:id="@+id/svSolution"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
@@ -33,13 +33,20 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <cz.absolutno.sifry.common.widget.FixedGridLayout
-                    android:id="@+id/fglBDVstup"
+                <FrameLayout
+                    android:id="@+id/flInput"
+                    style="@style/PictureInput"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:minHeight="46dp"
-                    app:alignLeft="true" />
+                    android:layout_weight="1">
+
+                    <cz.absolutno.sifry.common.widget.FixedGridLayout
+                        android:id="@+id/fglInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="46dp"
+                        app:alignLeft="true" />
+
+                </FrameLayout>
 
                 <ImageView
                     android:id="@+id/ivClear"

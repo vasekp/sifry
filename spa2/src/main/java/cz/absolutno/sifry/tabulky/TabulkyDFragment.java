@@ -12,6 +12,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import cz.absolutno.sifry.App;
@@ -21,10 +22,14 @@ import cz.absolutno.sifry.common.activity.AbstractDecodeFragment;
 import cz.absolutno.sifry.common.history.DecodeHistory;
 import cz.absolutno.sifry.common.widget.ButtonView;
 import cz.absolutno.sifry.common.widget.PlacedLayout;
+import cz.absolutno.sifry.tabulky.ctverec.CtverecTView;
 import cz.absolutno.sifry.tabulky.ctverec.CtverecView;
+import cz.absolutno.sifry.tabulky.malypolsky.MalyPolskyKrizDecoder;
+import cz.absolutno.sifry.tabulky.malypolsky.MalyPolskyTView;
 import cz.absolutno.sifry.tabulky.malypolsky.MalyPolskyView;
 import cz.absolutno.sifry.tabulky.mobil.MobilView;
 import cz.absolutno.sifry.tabulky.polsky.PolskyKlasView;
+import cz.absolutno.sifry.tabulky.polsky.PolskyTView;
 import cz.absolutno.sifry.tabulky.polsky.PolskyTransView;
 import cz.absolutno.sifry.tabulky.polsky.PolskyView;
 
@@ -125,6 +130,11 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
         return selLayout == R.id.idTDVPolsky || selLayout == R.id.idTDCtverec;
     }
 
+    /** The keypad of a mobile phone has no graphic symbols. */
+    private boolean hasPictures() {
+        return selLayout != 0 && selLayout != R.id.idTDMobil;
+    }
+
     private final PlacedLayout.Placer placer = new PlacedLayout.Placer() {
         public int place(PlacedLayout l, int w, int h) {
             View selectors = l.findViewById(R.id.llOptions), solution = l.findViewById(R.id.llSolution);
@@ -151,7 +161,14 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
             int captionHeight = l.heightOf(caption, w);
             int selectorsHeight = l.heightOf(selectors, w > h ? Math.round(w * TabulkyDecodeLayout.LEFT_SHARE) - 2 * pad : w - 2 * pad);
             TabulkyDecodeLayout d = new TabulkyDecodeLayout(w / dp, h / dp, l.isCompact(w, h), relWidth, relHeight, minHeight,
-                    hasDigits(), selectorsHeight / dp, captionHeight / dp);
+                    hasDigits(), hasPictures(), selectorsHeight / dp, captionHeight / dp);
+            // On a phone on its side the digits are below the solution; with the captions the symbols would not fit there.
+            for (int id : new int[]{R.id.tvInputCaption, R.id.tvResCaption, R.id.tvClearCaption}) {
+                View v = solution.findViewById(id);
+                int visibility = d.digitsAside ? View.GONE : View.VISIBLE;
+                if (v.getVisibility() != visibility)
+                    v.setVisibility(visibility);
+            }
             int height = Math.max(l.dp(d.contentHeight), h), bottom = height - l.dp(TabulkyDecodeLayout.BOTTOM);
             int bw = l.dp(d.boardWidth), bh = l.dp(d.boardHeight), entry = l.dp(d.entryWidth);
             int dw = l.dp(TabulkyDecodeLayout.DELETE_WIDTH), dh = l.dp(TabulkyDecodeLayout.DELETE_HEIGHT);
@@ -234,6 +251,7 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
         }
         int[] boards = {R.id.avTDPolskyKlas, R.id.avTDPolskyTrans, R.id.avTDMobil, R.id.avTDMaly, R.id.avTDCtverec};
         View board = board();
+        setInputRow(!hasPictures() ? 0 : selLayout == R.id.idTDCtverec ? 46 : 36);
         for (int id : boards) {
             View v = view.findViewById(id);
             v.setVisibility(v == board ? View.VISIBLE : View.GONE);
@@ -256,6 +274,7 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
             tvRes.setText(reseni);
             tvSour.setText("");
             raw.add(x);
+            showInput();
         }
     };
 
@@ -269,6 +288,7 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
             tvRes.setText(reseni);
             tvSour.setText("");
             raw.add(x);
+            showInput();
         }
     };
 
@@ -282,6 +302,7 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
             tvRes.setText(reseni);
             tvSour.setText("");
             raw.add(x);
+            showInput();
         }
     };
 
@@ -345,6 +366,7 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
             reseni = reseni.substring(0, reseni.length() - 1);
             tvRes.setText(reseni);
         }
+        showInput();
     }
 
     @Override
@@ -374,6 +396,42 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
         }
         reseni = sb.toString();
         tvRes.setText(reseni);
+        showInput();
+    }
+
+    /** The entered symbols; each is told by its kind and its code, so that another table or variant draws them again. */
+    private void showInput() {
+        List<List<Integer>> symbols = new ArrayList<>();
+        if (hasPictures())
+            for (Integer x : raw)
+                symbols.add(Arrays.asList(selLayout, polsky instanceof PolskyTransView ? 1 : 0, x));
+        showInput(symbols);
+    }
+
+    /** The selected table. */
+    @Override
+    protected String pictureName() {
+        return String.valueOf(spVar.getSelectedItem());
+    }
+
+    /** The same picture as in the tab "Zašifrovat". */
+    @Override
+    protected View createSymbol(LayoutInflater inflater, ViewGroup parent, Object symbol) {
+        List<?> key = (List<?>) symbol;
+        int table = (Integer) key.get(0), x = (Integer) key.get(2);
+        if (table == R.id.idTDVPolsky) {
+            PolskyTView v = (PolskyTView) inflater.inflate(R.layout.polskyc_item, parent, false);
+            v.setCode(x, (Integer) key.get(1) == 1);
+            return v;
+        } else if (table == R.id.idTDMPolsky) {
+            MalyPolskyTView v = (MalyPolskyTView) inflater.inflate(R.layout.mpolskyc_item, parent, false);
+            v.setIn(MalyPolskyKrizDecoder.parseInt(x));
+            return v;
+        } else {
+            CtverecTView v = (CtverecTView) inflater.inflate(R.layout.ctverecc_item, parent, false);
+            v.setIn(x % 5, x / 5, false);
+            return v;
+        }
     }
 
     @Override
@@ -431,6 +489,7 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
         tvRes.setText("");
         tvSour.setText("");
         raw.clear();
+        showInput();
     }
 
     @Override
@@ -447,6 +506,7 @@ public final class TabulkyDFragment extends AbstractDecodeFragment {
         super.onResume();
         tvRes.setText(reseni);
         tvSour.setText(sour);
+        showInput();
         polsky.updateActiveFlag();
         maly.updateActiveFlag();
         mobil.updateActiveFlag();

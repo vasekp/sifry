@@ -22,6 +22,9 @@ import cz.absolutno.sifry.common.widget.PlacedLayout;
 
 public final class SemaforDFragment extends AbstractDecodeFragment {
 
+    /** The free space above and below an entered figure and the height of their row (dp). */
+    private static final int FIGURE_MARGIN = 4, FIGURE_HEIGHT = 50 + 2 * FIGURE_MARGIN;
+
     private TextView reseni;
     private ArrayList<Integer> raw = new ArrayList<>();
     private SemaforView sv;
@@ -78,10 +81,10 @@ public final class SemaforDFragment extends AbstractDecodeFragment {
                 y = h - bottom;
                 l.put(delete, w - pad - deleteWidth, h - bottom - deleteHeight, deleteWidth, deleteHeight);
             } else {
-                // The biggest wheel that leaves room for the solution and the suggestions; its circles are far from
-                // the corner, where the delete key is.
+                // The biggest wheel that leaves room for the figures, the solution and the suggestions; its circles are
+                // far from the corner, where the delete key is.
                 int column = Math.min(w, l.dp(640)), x = (w - column) / 2;
-                wheel = Math.min(Math.min(column, Math.max(h - l.dp(200), l.dp(200))), l.dp(520));
+                wheel = Math.min(Math.min(column, Math.max(h - l.dp(244), l.dp(200))), l.dp(520));
                 wheelLeft = (w - wheel) / 2;
                 wheelTop = h - wheel;
                 left = x + pad;
@@ -125,8 +128,7 @@ public final class SemaforDFragment extends AbstractDecodeFragment {
                     }
                     break;
                 case 2:
-                    reseni.append(sd.decode(x));
-                    raw.add(x);
+                    add(x);
                     break;
             }
         }
@@ -134,13 +136,32 @@ public final class SemaforDFragment extends AbstractDecodeFragment {
 
     private final OnClickListener clickListener = new OnClickListener() {
         public void onClick(View v) {
-            int x = (Integer) v.getTag();
-            reseni.append(sd.decode(x));
-            raw.add(x);
+            add((Integer) v.getTag());
             sv.clear();
             llOdhady.removeAllViews();
         }
     };
+
+    private void add(int x) {
+        reseni.append(sd.decode(x));
+        raw.add(x);
+        showInput(raw);
+    }
+
+    @Override
+    protected String pictureName() {
+        return getString(R.string.cptSemafor);
+    }
+
+    @Override
+    protected View createSymbol(LayoutInflater inflater, ViewGroup parent, Object symbol) {
+        SemaforTView v = (SemaforTView) inflater.inflate(R.layout.semaforc_item, parent, false);
+        int margin = Utils.dpToPix(FIGURE_MARGIN);
+        v.setPadding(v.getPaddingLeft(), margin, v.getPaddingRight(), margin);
+        v.setMinimumHeight(Utils.dpToPix(FIGURE_HEIGHT));
+        v.setIn((Integer) symbol);
+        return v;
+    }
 
     /** First the arm that is already chosen, then the last letter. */
     @Override
@@ -154,6 +175,7 @@ public final class SemaforDFragment extends AbstractDecodeFragment {
         if (sz == 0) return;
         raw.remove(sz - 1);
         reseni.setText(sd.decode(raw));
+        showInput(raw);
     }
 
     @Override
@@ -178,6 +200,7 @@ public final class SemaforDFragment extends AbstractDecodeFragment {
         sv.clear();
         reseni.setText("");
         raw.clear();
+        showInput(raw);
         sd.clearState();
         llOdhady.removeAllViews();
     }
@@ -215,6 +238,8 @@ public final class SemaforDFragment extends AbstractDecodeFragment {
         sd = new StatefulDecoder(R.xml.semafor_decoder);
         sd.setOnStateChangedListener(stateListener);
         reseni.setText(sd.decode(raw));
+        setInputRow(FIGURE_HEIGHT);
+        showInput(raw);
         sv.setVal(vstup);
     }
 

@@ -43,10 +43,15 @@ public final class SolutionScrollView extends ScrollView {
             }
 
             public void afterTextChanged(Editable s) {
-                pending = true;
-                requestLayout();
+                showEnd();
             }
         });
+    }
+
+    /** Scrolls to the end of the text as soon as the content is laid out. */
+    public void showEnd() {
+        pending = true;
+        requestLayout();
     }
 
     @Override

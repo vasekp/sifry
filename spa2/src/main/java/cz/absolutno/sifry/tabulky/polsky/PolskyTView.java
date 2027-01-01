@@ -53,6 +53,15 @@ public final class PolskyTView extends View implements DrawOnWhiteView, VectorGl
         invalidate();
     }
 
+    /** The symbol by its code: 9 · row + 3 · column + dot ({@code alt}: the number of dots, the row and the column). */
+    public void setCode(int x, boolean alt) {
+        int a = x / 9, b = (x / 3) % 3, c = x % 3;
+        if (alt)
+            setIn(c, b, a, true);
+        else
+            setIn(b, a, c, false);
+    }
+
     @Override
     public VectorGlyph vector() {
         return TabulkyGlyph.large(x, y, tecky, alt);

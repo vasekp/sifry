@@ -30,8 +30,8 @@ public class VlajkyDecodeLayoutTest {
 
     @Test
     public void areaShrinksOnAShortScreenButLeavesTheSolutionItsMinimum() {
-        VlajkyDecodeLayout l = layout(400, 440);
-        assertEquals(440 - VlajkyDecodeLayout.PADDING - VlajkyDecodeLayout.MIN_SOLUTION - below(), l.gestureHeight, EPS);
+        VlajkyDecodeLayout l = layout(400, 480);
+        assertEquals(480 - VlajkyDecodeLayout.PADDING - VlajkyDecodeLayout.MIN_SOLUTION - below(), l.gestureHeight, EPS);
         assertTrue(l.gestureHeight > VlajkyDecodeLayout.MIN_GESTURE && l.gestureWidth < 400);
     }
 

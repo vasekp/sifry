@@ -140,11 +140,31 @@ public final class VlajkyDFragment extends AbstractDecodeFragment implements Ges
 
     private final OnClickListener listener = new OnClickListener() {
         public void onClick(View v) {
-            reseni += (String) v.getTag();
-            tvRes.setText(reseni);
+            show(reseni + v.getTag());
             llOdhady.removeAllViews();
         }
     };
+
+    private void show(String s) {
+        reseni = s;
+        tvRes.setText(s);
+        List<Character> flags = new ArrayList<>();
+        for (char c : s.toCharArray())
+            flags.add(c);
+        showInput(flags);
+    }
+
+    @Override
+    protected String pictureName() {
+        return getString(R.string.cptVlajky);
+    }
+
+    @Override
+    protected View createSymbol(LayoutInflater inflater, ViewGroup parent, Object symbol) {
+        FlagImageView v = (FlagImageView) inflater.inflate(R.layout.vlajkyc_item, parent, false);
+        v.setFlag((Character) symbol);
+        return v;
+    }
 
     /** First the guesses of the last sketch, then the last letter. */
     @Override
@@ -154,8 +174,7 @@ public final class VlajkyDFragment extends AbstractDecodeFragment implements Ges
             return;
         }
         if (reseni.length() == 0) return;
-        reseni = reseni.substring(0, reseni.length() - 1);
-        tvRes.setText(reseni);
+        show(reseni.substring(0, reseni.length() - 1));
     }
 
     @Override
@@ -187,8 +206,7 @@ public final class VlajkyDFragment extends AbstractDecodeFragment implements Ges
 
     @Override
     protected void clearDecode() {
-        reseni = "";
-        tvRes.setText(reseni);
+        show("");
         llOdhady.removeAllViews();
     }
 
@@ -196,7 +214,8 @@ public final class VlajkyDFragment extends AbstractDecodeFragment implements Ges
     @Override
     public void onResume() {
         super.onResume();
-        tvRes.setText(reseni);
+        setInputRow(VlajkyDecodeLayout.FLAG_ROW);
+        show(reseni);
         SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(getActivity());
         if (sp != null)
             ((GestureOverlayView) getView().findViewById(R.id.gestVD)).setFadeOffset(sp.getInt("pref_vlajky_delay", getResources().getInteger(R.integer.pref_vlajky_delay_default)));

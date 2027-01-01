@@ -144,6 +144,14 @@
         <item name="android:background">@drawable/press_bg</item>
     </style>
 
+    <!-- The entered symbols as pictures; a tap offers to copy, share or save them. -->
+    <style name="PictureInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/press_bg</item>
+        <item name="android:contentDescription">@string/tVstup</item>
+    </style>
+
     <!-- The round cross that deletes the whole line. -->
     <style name="ClearCircle">
         <item name="android:layout_width">@dimen/clearSize</item>

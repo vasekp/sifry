@@ -91,12 +91,9 @@ public final class PolskyCAdapter extends TabulkyCListAdapter {
         if (getItemId(position) == R.id.idTCPrimo) {
             FixedGridLayout fgl = v.findViewById(R.id.cont);
             LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-            for (int[] triple : triples) {
+            for (int x : getData()) {
                 PolskyTView t = (PolskyTView) inflater.inflate(R.layout.polskyc_item, fgl, false);
-                if (alt)
-                    t.setIn(triple[2], triple[1], triple[0], true);
-                else
-                    t.setIn(triple[1], triple[0], triple[2], false);
+                t.setCode(x, alt);
                 fgl.addView(t);
             }
         }
