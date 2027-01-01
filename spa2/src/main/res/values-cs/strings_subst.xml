@@ -26,7 +26,7 @@ sama sebe (např. součty sousedních písmen) a podobné systematické substitu
 <h3>Základní ovládání</h3>
 
 <p>Zadávání šifry se liší podle jejího typu. Překlad se spustí po zadání všech potřebných údajů
-tlačítkem se symbolem šipky (<i>Přijmout</i>), případně klávesou Enter.</p>
+tlačítkem s papírovou vlaštovkou, případně klávesou Enter.</p>
 
 <p>V zadání šifry <b>není třeba</b> vynechávat mezery, interpunkci, diakritiku, ani převádět vše na
 stejnou velikost písmen. Aplikace sama provede odstranění diakritiky a normalizaci písmen. Nepísmenné
@@ -54,8 +54,9 @@ Caesarově šifře a Atbaši a nejsou tedy znovu nabízeny.</p>
 
 <h5>Polyalfabetické šifry</h5>
 
-<p>V případě šifer s heslem je potřeba zadat kódový text i heslo. Pod záložkou <i>Vigenèrova šifra</i>
-se kromě sčítání písmen nabízí odčítání hesla od šifry (reverzní Vigenèrovo šifrování), šifry od hesla
+<p>V případě šifer s heslem je potřeba zadat kódový text i heslo. U typu <i>S heslem (Vigenère
+apod.)</i> se kromě sčítání písmen nabízí odčítání hesla od šifry (reverzní Vigenèrovo šifrování),
+šifry od hesla
 (Beaufortova šifra) a další podobné transformace. Protože pro účely očíslování znaků v abecedě je
 obvyklé číslovat od jedničky i od nuly, ukazují se výsledky obou možností. Další nabízené možnosti
 souvisí s tím, jakým způsobem pokračovat v případě, že heslo je kratší než šifra – nabízí se začít

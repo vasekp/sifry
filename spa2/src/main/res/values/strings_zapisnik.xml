@@ -104,7 +104,7 @@ puzzlehunt games. All the contents of the logbook are saved between sessions.</p
 
 <p>When approaching a new checkpoint, or entering a new level of a puzzlehunt, tap <i>Add
 checkpoint</i>. The checkpoint is created right away and its detail opens, showing all the fields
-at once with a pre-filled arrival time and a checkpoint name, defaulting to “Checkpoint” and a
+at once with a pre-filled arrival time and a checkpoint name, defaulting to “Checkpoint” and an
 ordinal number. Of course, the pre-filled fields can be edited just like any other ones: they are
 edited right in the detail and every change is saved at once, nothing needs confirming. The
 arrival and departure times each take a single row: tap a time to pick the date and the time, and
@@ -142,8 +142,7 @@ device; the original you chose stays where it was. You find them in the detail i
 press on the row) offers <i>Open</i>, <i>Share</i> and <i>Delete</i> (the app asks first). The
 list shows the number of files of a checkpoint as a paperclip with a number, and the files stay
 with their checkpoints in the archive too. Deleting a checkpoint, a game from the archive or
-using <i>Clear all</i> deletes the files as well; for a checkpoint that has files the app asks
-first.</p>
+using <i>Clear all</i> deletes the files as well; the app always asks first.</p>
 
 <p>A finished game can be put away into the archive, so that the list is free for the next game.
 The <i>Archive…</i> command in the menu at the top right moves all the checkpoints; <i>Select
@@ -185,8 +184,8 @@ iPad version are kept but not shown here.</p>
 <p>In the component settings, you can enable or disable the automatic numbering of checkpoints as
 “Checkpoint 1, 2, …”. If the automatic numbering is disabled, newly opened checkpoints will have
 no pre-filled name. Even if it is enabled, the pre-filled name can be edited, e.g., to reflect
-irregularities in the numbering like “1A”, “1B”. When determining the name for a new checkpoint,
-the app will look for the first empty slot following the prescribed pattern. The other switch,
+irregularities in the numbering like “1A”, “1B”. The next automatically numbered checkpoint gets a
+number one higher than the highest one that follows the prescribed pattern. The other switch,
 <i>Fill in GPS automatically</i>, makes a new checkpoint find its own location: the app starts
 looking for it as soon as the checkpoint is created and fills in the field as soon as it is known
 (even if you close the detail meanwhile).</p>

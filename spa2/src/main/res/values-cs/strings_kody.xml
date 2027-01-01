@@ -91,7 +91,8 @@ schránce.</p>
 <p>Zkouší se i kódy s obrácenými barvami, zrcadlené a natočené. Čte tyto druhy: QR, Aztec, Data Matrix,
 PDF417, Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, UPC-E, ITF, Codabar, GS1 DataBar a MSI Plessey.</p>
 
-<p>Klepnutím na obsah ho zkopírujete, pošlete nebo uložíte ke stanovišti. Odkaz se nikdy neotevře sám.
+<p>Klepnutím na obsah ho zkopírujete, pošlete nebo uložíte ke stanovišti. Odkaz se nikdy neotevře
+sám. Je-li v kódu pozvánka do týmové hry, můžete se tu k ní i připojit.
 Přetažením doleva nebo podržením prstu kód ze seznamu odstraníte; seznam zmizí po zavření komponenty.</p>
 
 <h3>Podrobnosti</h3>

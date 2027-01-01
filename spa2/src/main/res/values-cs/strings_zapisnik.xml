@@ -145,8 +145,8 @@ zůstane tam, kde byl. V detailu je najdete v části <i>Soubory</i>. Klepnutím
 v jiné aplikaci, tlačítko ⋮ u souboru (nebo dlouhé stisknutí řádku) nabídne <i>Otevřít</i>,
 <i>Sdílet</i> a <i>Smazat</i> (aplikace se předtím zeptá). Počet souborů u stanoviště ukazuje
 v seznamu sponka s číslem a soubory zůstávají u svých stanovišť i v archivu. Smazáním stanoviště,
-hry z archivu nebo příkazem <i>Smazat vše</i> se smažou i soubory; u stanoviště, které má soubory,
-se aplikace před smazáním zeptá.</p>
+hry z archivu nebo příkazem <i>Smazat vše</i> se smažou i soubory; aplikace se předtím vždy
+zeptá.</p>
 
 <p>Hotovou hru odložíte do archivu, aby seznam zůstal volný pro další hru. Příkaz
 <i>Archivovat…</i> v nabídce vpravo nahoře přesune všechna stanoviště; příkaz <i>Vybrat
@@ -200,7 +200,7 @@ u nedokončeného záznamu; do záznamu se zapíše aktuální čas, aniž by se
 přejetím doleva se stanoviště smaže (aplikace se předtím zeptá). Totéž nabízí i dlouhé stisknutí
 záznamu.</p>
 
-<p>Jestliže byl ke stanovišti zadáno upřesnění nebo poznámky, zobrazí se vedle něj v seznamu
+<p>Jestliže bylo ke stanovišti zadáno upřesnění nebo poznámky, zobrazí se vedle něj v seznamu
 značka „…“. Takto je možno si snadno připomenout, že je k dispozici nějaká dodatečná informace,
 která se v seznamu nezobrazuje přímo. Podobně špendlík ukazuje, že je u stanoviště zapsaná poloha
 GPS, a sponka s číslem ukazuje počet souborů u stanoviště.</p>

@@ -27,13 +27,14 @@ kalendáři včetně referenčního seznamu.</p>
 <p>Při spuštění komponenty se zobrazí kalendář nastavený na aktuální datum a jméno, které má
 svátek (případně název státního svátku). Změnou zobrazených polí lze libovolný údaj změnit
 a nechat přepočítat ostatní. Pro přechod o měsíc či rok dopředu či dozadu je možno také
-využít zkratková tlačítka označená šipkami, přesun o měsíc lze také provést přejetím prstem
-po ploše kalendáře nahoru nebo dolů.</p>
+využít zkratková tlačítka označená šipkami, přesun o měsíc lze také provést přejetím prstem po ploše
+kalendáře nahoru nebo dolů. Na dnešní datum se vrátíte ťuknutím na značku ⊙ v levém horním rohu
+kalendáře.</p>
 
 <p>Při každé aktualizaci kalendáře se také zobrazí jméno odpovídající novému vybranému dni.
-Naopak je možno přepsat pole <i>Svátek</i> a tím najít den spjatý s daným jménem. Jméno není
-nutné zadávat s diakritikou, ale <b>je potřeba</b> výběr potvrdit mezi nabízenými možnostmi,
-i když jméno napíšete celé.</p>
+Naopak je možno přepsat pole <i>Svátek</i> a tím najít den spjatý s daným jménem. Jméno není nutné
+zadávat s diakritikou. Vyberte ho z nabízených možností, nebo ho napište celé a potvrďte na
+klávesnici.</p>
 
 <p>K vyhledávání svátků je také možno využít dvě různé referenční tabulky (viz záložky ve
 spodním řádku) – seznam všech svátků v roce seřazený podle data nebo všech jmenin podle abecedy.</p>

@@ -27,10 +27,11 @@ in the alphabetical order. ASCII encoding is also available.</p>
 <p>Use the two menus in the top to choose the desired base (radix) and the way the numbers
 are to be interpreted (1- or 0-based, cyclical, or as an ASCII code). These affect the look
 and feel of the main input field. Use the number pad displayed to input the numbers forming
-the ciphertext. The lower part of the screen displays the current numeric value and its
-corresponding letter. Tap it to append it to the <i>Plaintext</i> field below and reset
-the input. Note that the plaintext is only kept for your convenience, the letters have no
-other use once they are accepted, nor does the app recompute them should the numbering change.</p>
+the ciphertext. The <i>Input</i> field next to the number pad displays the current numeric value and
+its corresponding letter. Use the green ✓ key, or tap the field, to append the letter to the
+<i>Plaintext</i> field and reset the input. The red key deletes the number digit by digit and, once
+the input is empty, the last letter of the plaintext. Letters already accepted are not recomputed
+should the numbering change.</p>
 
 
 <h3>Meaning of the options offered</h3>
@@ -66,7 +67,7 @@ permutation is DCBA, which then corresponds to the letter Z.</p>
 
 <p>As the number of distinct letters in the English alphabet is larger than 24, two letters
 need to be left out before permutation encoding is used. For this purpose, two of the least used
-letters, Q and X, are invariably chosen. The <i>Meaning</i> field is ignored when permutation
+letters, Q and X, are invariably chosen. The <i>Assignment</i> menu is hidden when permutation
 indexing is chosen.</p>
 
 <p>Permutation indexing is offered in two slightly different flavours, explained by the mathematical
@@ -75,6 +76,10 @@ indexing is the key to the cipher yet <i>Permutations</i> results in strangely d
 plaintext, consider trying <i>Inverse permutations</i>.</p>
 
 
+<h3>Encryption</h3>
+<p>The <i>Encrypt</i> tab converts a text to numbers in all the available bases at once. The results
+are divided into groups: <i>1-based</i>, <i>0-based</i> and <i>ASCII codes</i>. Tap a group to
+unfold it, and tap a row to copy or share it.</p>
 <h3>Preferences</h3>
 
 <p>This component uses the global settings of alphabet. These can be used to alter the letter numbering

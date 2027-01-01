@@ -16,12 +16,14 @@
 
 <p>This component offers searching for words matching a set of criteria, given by regular
 expressions. Some prior knowledge of regular expression syntax is expected of the user.</p>
+<p>The English dictionary has about 89 thousand words, the Czech one 4.3 million. Switch between
+them with the <i>Dictionary data</i> option in the settings of the component.</p>
 
 
 <h3>Basic usage</h3>
 
-<p>There can be up to three concurrent criteria set to filter the overall database counting ca.
-90 thousand English words. Words matching all of the expressions simultaneously will be sought.
+<p>There can be up to three concurrent criteria set to filter the words of the dictionary. Words
+matching all of the expressions simultaneously will be sought.
 The regular expressions should <i>not</i> be enclosed between a pair of slashes (as is usual in
 some contexts). A toggle button next to each filter can be used to negate the action of the
 regular expression (i.e. to search for words not matching it). In order to remove a filter,
@@ -38,6 +40,14 @@ etc. characters classes accordingly.</p>
 <p>If the number of results is too large, only the first 10000 matches will be shown in the list.</p>
 
 
+<h3>Downloading the Czech dictionary</h3>
+<p>Because of its licence, the Czech dictionary does not ship with the app. When it is selected (the
+default for Czech) and is not on the device yet, the app offers to download it (about 17 MB) instead
+of the filters: it is downloaded from the internet only once, checked, and kept on the device, so no
+internet connection is needed afterwards. A download can be cancelled and repeated after an error.
+The <i>Settings</i> (menu at the top right) have a <i>Czech dictionary</i> item for downloading the
+dictionary or deleting it to free up space. The English dictionary is part of the app and does not
+need to be downloaded.</p>
 <h3>Format of the dictionary</h3>
 
 <p>Every entry of the dictionary follows the pattern:<br/>

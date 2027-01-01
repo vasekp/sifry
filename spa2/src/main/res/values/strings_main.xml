@@ -89,7 +89,7 @@ tables etc. These actions are represented by a set of tabs in the lower row of y
 The tabs can be switched by a fling or a tap.</p>
 
 <p>The <i>Back</i> button returns to a previously opened tab or the main menu. Some transitions
-(e.g. <i>Encrypt</i> → <i>Decrypt</i> induce a transfer of text entered in the tab being closed
+(e.g. <i>Encrypt</i> → <i>Decrypt</i>) induce a transfer of text entered in the tab being closed
 even when using the <i>Back</i> button. However, passive tabs like <i>Reference</i> never alter
 or lose your previously entered data.</p>
 
@@ -98,18 +98,21 @@ there is one. All the settings can also be reached from the main screen.</p>
 
 <p>The <i>Clear all</i> command in the menu re-initializes the component:
 any input and user-made changes are reverted to their state when the component was opened.
-Finally, the menu provides shortcuts to Copy and Paste commands.</p> 
+Finally, the menu provides shortcuts to Copy and Paste commands.</p>
+<p>When entering characters, the red key deletes the last one, and carries on one by one while you
+hold it. The circled cross at the solution clears the whole solution at once.</p>
 
 <p>Any obtained piece of plaintext or list entry can also be copied by clicking it (a menu
-appears which also offers sharing the text with another app). Where a problems results into
-the generation of a picture, this can be shared with another app or saved the same way, as a PNG
+appears which also offers sharing the text with another app). Where the result is a picture, it can
+be shared with another app or saved the same way, as a PNG
 picture or as an SVG vector file, which can be enlarged without blurring. <i>Save</i> adds the solution to a checkpoint in the Logbook: a text to its note, a picture to its
 files.</p>
 
 
 <h3>Preferences</h3>
 
-<p>All the app preferences are reachable from the main screen (using <i>Menu</i> or the action bar)
+<p>All the app preferences are reachable from the main screen (<i>Settings</i> in the menu at the
+top right)
 or from the individual components. The settings are kept between app restarts. Some of the
 preference groups are general, affecting more than one component at a time. This is the case
 for preferences which deal with various alphabet tweaks as this is usually specific to the game
@@ -118,7 +121,10 @@ plain English alphabet for all purposes.</p>
 
 <p>Some of the encryption techniques display minor differences with the locale (currently English
 and Czech locales are supported). If English is not your preferred locale, you can override the
-system default in the overall preferences. Note that all labels and messages will also be affected.</p>
+system default with the <i>Locale</i> option in the settings. Note that all labels and messages will
+also be affected.</p>
+<p>The light or dark look of the app follows the settings of your device. On Android older than 10
+it is always dark.</p>
 
 
 <h3>Tips and tricks</h3>
@@ -154,6 +160,9 @@ once: its tile in the main menu is dimmed and a letter shows which pane it is op
 visible, tapping such a tile switches straight to that pane. The <i>Back</i> button always acts on the pane you
 used last.</p>
 
+<h5>Team game</h5>
+<p>The checkpoints in the Logbook can be shared with your whole team in a <i>team game</i>,
+including players with an iPhone or iPad. The help of the Logbook describes it.</p>
 <h5>Small displays</h5>
 
 <p>The app has been designed with displays of many sizes in mind. Sometimes the amount of information
@@ -206,9 +215,11 @@ please do not hesitate to write to the author personally at <tt>vasek.potocek@gm
 <string name="patNewVersion"><![CDATA[
 <h5><i>Welcome to version %s!</i></h5>
 
-<p>The <i>Dictionary Search</i> data are now a part of the application package. If you
-have been experiencing problems downloading the external file, you can now explore the
-component directly.</p>
+<p>The app has a new interface, two panes, the <i>QR and barcodes</i> component and a new
+<i>Logbook</i> with team games. All the changes are listed in <i>About…</i> under the <i>Release
+notes</i> button.</p>
+<p>The Czech dictionary for <i>Dictionary Search</i> is no longer part of the app. The component
+offers to download it from the internet.</p>
 ]]></string>
 
 
@@ -234,12 +245,25 @@ component directly.</p>
 	
 	
 <string name="tHelpNews"><![CDATA[
-<h1>Changes in v2.3</h1>
-– Fixed application language setting
-– Minor graphics fixes
-
+<h1>Changes in v3.0</h1>
+– New interface: the solution is at the top, entering characters at the bottom within reach, text
+fields above the output<br/>
+– Light and dark look following the settings of the device (since Android 10)<br/>
+– Two panes, side by side on a tablet, to work with two components at the same time<br/>
+– History of cleared solutions<br/>
+– Encrypted and entered graphical characters can be shared as PNG or SVG<br/>
+– A solution can be saved to a checkpoint in the Logbook<br/>
+– New component: <i>QR and barcodes</i>, reading and creating<br/>
+– <i>Logbook</i>: new look, GPS location, photos and files, archive of games and team games<br/>
+– <i>Braille</i>: the dots can always be marked by a swipe too<br/>
+– <i>Dictionary Search</i>: the Czech dictionary is downloaded from the internet, it is no longer
+part of the app<br/>
+– New icon and intro animation<br/>
+– Minimum Android version bumped to 5.0 (Lollipop)<br/>
 <h3>Older versions</h3>
-
+<h5>Version 2.3 (25 Aug 2023)</h5>
+– Fixed application language setting<br/>
+– Minor graphics fixes<br/>
 <h5>Version 2.2 (6 May 2018)</h5>
 – Minimum Android version bumped to 4.0.1 (Ice Cream Sandwich)<br/>
 – Morse transmission and file export no longer supported (app no more requires any extra permissions)<br/>

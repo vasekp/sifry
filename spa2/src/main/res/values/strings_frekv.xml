@@ -44,9 +44,9 @@ word lengths, and further text statistics. It can also be used to count other ki
 
 <h3>Basic usage</h3>
 
-<p>Enter the text to be analyzed into the <i>Input</i> field and tap the arrow-like <i>Enter</i> button (or press <i>Enter</i> on the keyboard). The area below the input field will display a multitude of numerical data collected from the text. The information displayed varies with the input text, e.g., the counts of digits 0 to 9 will not be displayed if there are no digits in the text whatsoever.</p>
+<p>Enter the text to be analyzed into the <i>Input</i> field and tap the paper plane button (or press <i>Enter</i> on the keyboard). The area below the input field will display a multitude of numerical data collected from the text. The information displayed varies with the input text, e.g., the counts of digits 0 to 9 will not be displayed if there are no digits in the text whatsoever.</p>
 
-<p>When altering the input text please make sure to finish by using the <i>Enter</i> button again,
+<p>When altering the input text please make sure to finish by tapping the button again,
 otherwise the statistical information presented to you may not be up to date.</p>
 
 
@@ -68,7 +68,8 @@ characters used in the ciphertext along with their absolute and relative frequen
 can be sorted by their frequency (<i>%</i>) or alphabetically (<i>Abc</i>).</p>
 
 <p>The workspace can be used to replace ciphertext letters by guessed plaintext ones. You can
-do so by clicking the appropriate letter in the ciphertext or in the list below. To reach individual
+do so by clicking the appropriate letter in the ciphertext or in the list below. The <i>…</i> option
+lets you type a replacement of your own, even a longer one. To reach individual
 letters more easily, the font can be enlarged using pinch-zoom. Any letter which has been already
 replaced is drawn in green, to distinguish it from the potentially equal letters of the remaining
 ciphertext. If two letters of the ciphertext are being replaced by the same letter, they are drawn
@@ -77,7 +78,7 @@ in red to warn about the probably unwanted collision.</p>
 <p>Corrections of already remapped letters can be done the same way as the original replacements.
 It is also possible to revert any remapping of a specific letter and return it to the original
 unassigned state, denoted by grey. This is done by choosing <i>clr</i> in the context menu or
-clicking a red cross next to the letter in the bottom bar.</p>
+clicking the cross next to the letter in the bottom bar.</p>
 
 
 <h3>Preferences</h3>
